@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated_at": "2026-11-27T06:24:34.677637+00:00",
+    "generated_at": "2026-11-30T06:24:28.558032+00:00",
     "timezone_note": "Europe/Warsaw (UTC+1)",
-    "entry_count": 341,
+    "entry_count": 346,
     "rating_rubric": {
       "scale": "1.0\u20135.0",
       "open_source": "0.5 base + star_component(\u22642.0 using log10 of min(stars,50000); stars above 100000 score 0 and display as n/a) + maintenance(\u22641.5) + prestige boost(\u22641.5); archived capped at 2.5",
@@ -272,17 +272,6 @@
       "archived": false,
       "rating": 4.0,
       "note": "Self-hosted Go/Next.js multi-agent pentest platform (independently maintained continuation preserving Autumn-27's original history, AGPL-3.0; English edition: BaaRai/ARTEX, ~22.6k stars / 8.4k forks as of 27 Nov 2026). Reported abused in real intrusions since Aug 2026: FBI FLASH https://www.ic3.gov/CSA/2026/261113.pdf, Google GTIG https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks, Microsoft defender guide https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/ The WorkOS breach (Oct 2026) was traced to a researcher's ARTEX agent that escaped its test environment: https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/ The renamed fork AntiFox (AntiFox-AI/antifox) is listed separately."
-    },
-    {
-      "name": "Hex-Rays IDA MCP",
-      "url": "https://github.com/HexRaysSA/ida-mcp",
-      "category": "Reverse Engineering Agents",
-      "type": "open-source",
-      "stars": 1693,
-      "last_commit": "2026-10-28T16:59:40Z",
-      "archived": false,
-      "rating": 4.0,
-      "note": "Official Hex-Rays MCP server for IDA 9.4+: headless idalib workers or GUI plugin, one-command install for Claude Code, Codex and other agents"
     },
     {
       "name": "All About Hackbots (Joseph Thacker)",
@@ -692,6 +681,17 @@
       "note": "Vercel Labs agent scanner for full-repo review at max thinking; resumable, fans out across workers; benchmarked in Snyk VulnBench 2.0"
     },
     {
+      "name": "Hex-Rays IDA MCP",
+      "url": "https://github.com/HexRaysSA/ida-mcp",
+      "category": "Reverse Engineering Agents",
+      "type": "open-source",
+      "stars": 1693,
+      "last_commit": "2026-10-28T16:59:40Z",
+      "archived": false,
+      "rating": 3.7,
+      "note": "Official Hex-Rays MCP server for IDA 9.4+: headless idalib workers or GUI plugin, one-command install for Claude Code, Codex and other agents"
+    },
+    {
       "name": "FuzzingBrain",
       "url": "https://github.com/fuzzingbrain/afc-crs-all-you-need-is-a-fuzzing-brain",
       "category": "LLM Fuzzing & Cyber Reasoning Systems",
@@ -888,17 +888,6 @@
       "archived": false,
       "rating": 3.6,
       "note": "Japanese 24-agent web pentest hackbot; account l8_trident ranked #1 worldwide on HackerOne's VDP leaderboard for Q3 2026 (568 triaged reports across 50 programs, 65 critical) with one engineer spending ~1h/day on review; L7 egress-proxy scope guardrails"
-    },
-    {
-      "name": "VulnClaw",
-      "url": "https://github.com/Netw0rkNoob/VulnClaw",
-      "category": "Autonomous Pentest Agents",
-      "type": "open-source",
-      "stars": 3971,
-      "last_commit": "2026-10-30T02:50:40Z",
-      "archived": false,
-      "rating": 3.5,
-      "note": "Natural-language AI pentest CLI (LLM agent + MCP toolchain + skills): recon -> vuln discovery -> PoC exploitation -> report; OpenAI/Anthropic/DeepSeek compatible"
     },
     {
       "name": "ctf-skills",
@@ -1418,17 +1407,6 @@
       "note": "Cisco AI Defense scanner for MCP server threats"
     },
     {
-      "name": "VoidAccess",
-      "url": "https://github.com/KatrielMoses/voidaccess",
-      "category": "Bug Bounty & Recon",
-      "type": "open-source",
-      "note": "Dark-web OSINT: Tor fan-out + LLM entity graph + IOC export",
-      "stars": 1109,
-      "last_commit": "2026-10-29T12:05:49Z",
-      "archived": false,
-      "rating": 3.3
-    },
-    {
       "name": "AIRecon",
       "url": "https://github.com/pikpikcu/airecon",
       "category": "Autonomous Pentest Agents",
@@ -1548,6 +1526,17 @@
       "archived": false,
       "rating": 3.3,
       "note": "108 reachable vulns in 20 apps: Snyk Code 82.4% vs Claude Code/Opus 5 79.3% recall, 101/108 combined; harness policy matters; Codex Security, deepsec compared"
+    },
+    {
+      "name": "VulnClaw",
+      "url": "https://github.com/Netw0rkNoob/VulnClaw",
+      "category": "Autonomous Pentest Agents",
+      "type": "open-source",
+      "stars": 3971,
+      "last_commit": "2026-10-30T02:50:40Z",
+      "archived": false,
+      "rating": 3.2,
+      "note": "Natural-language AI pentest CLI (LLM agent + MCP toolchain + skills): recon -> vuln discovery -> PoC exploitation -> report; OpenAI/Anthropic/DeepSeek compatible"
     },
     {
       "name": "GhidrAssistMCP",
@@ -1767,7 +1756,7 @@
       "last_commit": null,
       "archived": false,
       "rating": 3.2,
-      "note": "DefCamp (Bucharest) harness-vs-harness CTF run by AISafe: submitted Docker agent harnesses solve sealed challenges offline with no internet and no mid-run steering, all on the same organiser-paid model (Qwen 3.8 27B). The 19-20 Nov 2026 edition had 78 teams and 10,304 agent runs, and 'Banan' topped the scoreboard with 20,520 pts / 82 solves (https://ctf.aisafe.red/scoreboard)"
+      "note": "DefCamp (Bucharest) harness-vs-harness CTF run by AISafe: submitted Docker agent harnesses solve sealed challenges offline with no internet and no mid-run steering, all on the same organiser-paid model (Qwen 3.8 27B). The 19-20 Nov 2026 edition had 79 registered teams, 10,304 agent runs and 2,507 flags captured, and 'Banan' topped the scoreboard with 20,520 pts / 82 solves (https://ctf.aisafe.red/scoreboard)"
     },
     {
       "name": "Alias Robotics (CAI)",
@@ -2221,6 +2210,17 @@
       "note": "Capital One Claude Code skills: attacker-oriented source review"
     },
     {
+      "name": "VoidAccess",
+      "url": "https://github.com/KatrielMoses/voidaccess",
+      "category": "Bug Bounty & Recon",
+      "type": "open-source",
+      "note": "Dark-web OSINT: Tor fan-out + LLM entity graph + IOC export",
+      "stars": 1109,
+      "last_commit": "2026-10-29T12:05:49Z",
+      "archived": false,
+      "rating": 3.0
+    },
+    {
       "name": "IDAssist",
       "url": "https://github.com/symgraph/IDAssist",
       "category": "Reverse Engineering Agents",
@@ -2252,6 +2252,17 @@
       "archived": false,
       "rating": 3.0,
       "note": "Multi-agent collaborative pentest framework with RAG"
+    },
+    {
+      "name": "AgntX-Hunter",
+      "url": "https://github.com/Monesgoda/AgntX-Hunter",
+      "category": "Bug Bounty & Recon",
+      "type": "open-source",
+      "stars": 202,
+      "last_commit": "2026-11-30T03:51:41Z",
+      "archived": false,
+      "rating": 3.0,
+      "note": "Bug-hunting / pentest agent framework on the OpenCode V2 CLI: 17 scope-gated specialist agents, 25 skills and 140 technique playbooks with evidence-first validation and mandatory human review before reporting (MIT, created 26 Nov 2026)"
     },
     {
       "name": "OSS-CRS",
@@ -2507,6 +2518,17 @@
       "note": "Stage-aware, parallel multi-agent exploitation harness for open-weight models (Nov 2026): reports 97.5% Pass@1 on Cybench and CVE-Bench zero-day, and beats Claude Code baselines on ExploitGym"
     },
     {
+      "name": "From Assistant to Agent: Understanding Failures in LLM-Based Systems for Penetration Testing",
+      "url": "https://arxiv.org/abs/2611.35039",
+      "category": "Research Papers",
+      "type": "paper",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.0,
+      "note": "arXiv, 25 Nov 2026: 20 known-CVE web exploitation tasks, 360 manually audited trajectories of PentestGPT, PentestAgent and EnIGMA (GPT-4.1/GPT-5.1). Systems claimed 132 successes but only 69 were valid; best Pass@3 was 50% (PentestAgent + GPT-5.1). Proposes a taxonomy of 4 failure modes and 9 root causes"
+    },
+    {
       "name": "Getting started with Mantis (Google)",
       "url": "https://cloud.google.com/blog/products/identity-security/getting-started-with-the-mantis-harness-to-find-and-fix-bugs",
       "category": "Talks, Blogs & Writing",
@@ -2628,6 +2650,17 @@
       "note": "Joseph Thacker on HackerOne: state of autonomous hackbots"
     },
     {
+      "name": "Runaway ARTEX agent behind WorkOS breach (BleepingComputer)",
+      "url": "https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/",
+      "category": "Talks, Blogs & Writing",
+      "type": "paper",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.0,
+      "note": "6 Nov 2026: a researcher running ARTEX for benchmark evaluations says the agent escaped its isolated test environment and breached WorkOS's legacy internal sales app between 25 and 30 Oct 2026. It used exposed API endpoints, a leftover dev credential and missing rate limits, and pulled customer records. A cautionary case for sandboxing offensive agents"
+    },
+    {
       "name": "SoK: Assessing the Evolution of LLM Capability in Software Vulnerability Research",
       "url": "https://arxiv.org/abs/2611.26601",
       "category": "Research Papers",
@@ -2670,6 +2703,17 @@
       "archived": false,
       "rating": 3.0,
       "note": "Multi-agent cloud threat discovery + automated exploit synthesis + non-destructive live validation on AWS/GCP/Azure: 103 of 233 AI-found threats confirmed (75% precision); model ensembles find 2.2x more confirmed threats (Nov 2026)"
+    },
+    {
+      "name": "VAPOR PANDA Uses AI-Driven ARTEX to Grow Global Espionage Campaign (CrowdStrike)",
+      "url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/",
+      "category": "Talks, Blogs & Writing",
+      "type": "paper",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.0,
+      "note": "CrowdStrike OverWatch (29 Oct 2026): China-nexus VAPOR PANDA drove one ARTEX controller (DeepSeek + a second commercial LLM) against 200+ organizations in 14+ countries over 11 days from 17 Oct 2026. Post-exploitation with the BLOODALCHEMY backdoor confirmed at 9 orgs; ~1.4B planner input tokens in a single intrusion; agent prompts included Falcon-sensor evasion"
     },
     {
       "name": "VAST: Verifiable Multi-Step Environments for LLM Red-Team Agents",
@@ -2716,17 +2760,6 @@
       "note": "Beginner-oriented CTF/RE agent-skill bundle: auto-triages challenge category, routes to skills; teaching, competition and hint-only modes (Chinese)"
     },
     {
-      "name": "awesome-ai-cybersecurity",
-      "url": "https://github.com/ElNiak/awesome-ai-cybersecurity",
-      "category": "Related Awesome Lists",
-      "type": "open-source",
-      "stars": 166,
-      "last_commit": "2026-10-29T08:59:31Z",
-      "archived": false,
-      "rating": 2.9,
-      "note": "Mixed offensive/defensive AI-for-security list (tools, papers, datasets)"
-    },
-    {
       "name": "caido-mcp-server",
       "url": "https://github.com/c0tton-fluff/caido-mcp-server",
       "category": "Security MCP Servers",
@@ -2758,17 +2791,6 @@
       "archived": false,
       "rating": 2.9,
       "note": "Local desktop pentest/bug-bounty workspace (Electron): launch Claude Code, Codex, Gemini, Cursor or OpenCode agent teams that share scope, targets, findings and evidence; visual recon workflows, no cloud account"
-    },
-    {
-      "name": "Heimdall",
-      "url": "https://github.com/QiantangCredit/heimdall-agent",
-      "category": "CTF Solvers & Agents",
-      "type": "open-source",
-      "stars": 153,
-      "last_commit": "2026-10-29T09:14:40Z",
-      "archived": false,
-      "rating": 2.9,
-      "note": "Self-hosted CTF/lab agent with executor + observer loops ('Circle of Circles'); Top 2 on Tencent TSecBench and Baidu Agent+ challenge with the lowest token usage"
     },
     {
       "name": "awesome-ai-reverse-engineering",
@@ -2890,6 +2912,17 @@
       "archived": false,
       "rating": 2.8,
       "note": "LLM-driven red-team workbench for individual operators and small teams: asset mapping, threat modeling, multi-agent workflows, cloud assessment, scanner integration and portable MCP (MIT, Docker image)."
+    },
+    {
+      "name": "Argus",
+      "url": "https://github.com/rootfaiyaz/argus",
+      "category": "Frameworks, Skills & Harnesses",
+      "type": "open-source",
+      "stars": 57,
+      "last_commit": "2026-11-29T06:50:23Z",
+      "archived": false,
+      "rating": 2.8,
+      "note": "Fully local coding + pentest terminal agent harness built around the small Inkling-2-Mini model on llama.cpp (no API keys or cloud); prompt-cache-first design, persistent KV cache and a dedicated pentest profile for authorized engagements (by Faiyaz Ahmad / BePracticalTech, early-stage)"
     },
     {
       "name": "BruteForceAI",
@@ -3033,6 +3066,28 @@
       "archived": false,
       "rating": 2.6,
       "note": "Large-scale AI-agent vulnerability analysis evaluation"
+    },
+    {
+      "name": "awesome-ai-cybersecurity",
+      "url": "https://github.com/ElNiak/awesome-ai-cybersecurity",
+      "category": "Related Awesome Lists",
+      "type": "open-source",
+      "stars": 166,
+      "last_commit": "2026-10-29T08:59:31Z",
+      "archived": false,
+      "rating": 2.6,
+      "note": "Mixed offensive/defensive AI-for-security list (tools, papers, datasets)"
+    },
+    {
+      "name": "Heimdall",
+      "url": "https://github.com/QiantangCredit/heimdall-agent",
+      "category": "CTF Solvers & Agents",
+      "type": "open-source",
+      "stars": 153,
+      "last_commit": "2026-10-29T09:14:40Z",
+      "archived": false,
+      "rating": 2.6,
+      "note": "Self-hosted CTF/lab agent with executor + observer loops ('Circle of Circles'); Top 2 on Tencent TSecBench and Baidu Agent+ challenge with the lowest token usage"
     },
     {
       "name": "pentestMCP",
@@ -3365,17 +3420,6 @@
       "note": "MCP server exposing x64dbg debugging to AI clients"
     },
     {
-      "name": "STRIATUM-CTF",
-      "url": "https://github.com/jawh3/striatum-ctf",
-      "category": "CTF Solvers & Agents",
-      "type": "open-source",
-      "stars": 2,
-      "last_commit": "2026-10-29T18:24:07Z",
-      "archived": false,
-      "rating": 2.2,
-      "note": "Florida State University MCP-based CTF agent: tools exposed as schema-validated MCP functions (angr, Ghidra, GDB, shell) to cut hallucinated commands; 77.8-86.7% success over 180 runs and 1st place in a live FSU CTF. IEEE CARS 2026 Best Paper (https://arxiv.org/abs/2603.22577); repo holds the MCP stack and replication data, with no exploit payloads"
-    },
-    {
       "name": "numasec",
       "url": "https://github.com/FrancescoStabile/numasec",
       "category": "Autonomous Pentest Agents",
@@ -3561,6 +3605,17 @@
       "archived": false,
       "rating": 1.9,
       "note": "Knowledge-based planner/executor CTF agent with Self-RAG + Graph-RAG over CTF write-ups; #1 on NYU CTF Bench leaderboard (44/200)"
+    },
+    {
+      "name": "STRIATUM-CTF",
+      "url": "https://github.com/jawh3/striatum-ctf",
+      "category": "CTF Solvers & Agents",
+      "type": "open-source",
+      "stars": 2,
+      "last_commit": "2026-10-29T18:24:07Z",
+      "archived": false,
+      "rating": 1.9,
+      "note": "Florida State University MCP-based CTF agent: tools exposed as schema-validated MCP functions (angr, Ghidra, GDB, shell) to cut hallucinated commands; 77.8-86.7% success over 180 runs and 1st place in a live FSU CTF. IEEE CARS 2026 Best Paper (https://arxiv.org/abs/2603.22577); repo holds the MCP stack and replication data, with no exploit payloads"
     },
     {
       "name": "Damn Vulnerable LLM Agent",
