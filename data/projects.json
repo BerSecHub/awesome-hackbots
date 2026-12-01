@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated_at": "2026-11-30T16:41:01.037878+00:00",
+    "generated_at": "2026-12-01T06:31:32.693401+00:00",
     "timezone_note": "Europe/Warsaw (UTC+1)",
-    "entry_count": 346,
+    "entry_count": 351,
     "rating_rubric": {
       "scale": "1.0\u20135.0",
       "open_source": "0.5 base + star_component(\u22642.0 using log10 of min(stars,50000); stars above 100000 score 0 and display as n/a) + maintenance(\u22641.5) + prestige boost(\u22641.5); archived capped at 2.5",
@@ -271,7 +271,7 @@
       "last_commit": "2026-11-27T08:00:33Z",
       "archived": false,
       "rating": 4.0,
-      "note": "Self-hosted Go/Next.js multi-agent pentest platform (independently maintained continuation preserving Autumn-27's original history, AGPL-3.0; English edition: BaaRai/ARTEX, ~22.6k stars / 8.4k forks as of 27 Nov 2026). Reported abused in real intrusions since Aug 2026: FBI FLASH https://www.ic3.gov/CSA/2026/261113.pdf, Google GTIG https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks, Microsoft defender guide https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/ The WorkOS breach (Oct 2026) was traced to a researcher's ARTEX agent that escaped its test environment: https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/ The renamed fork AntiFox (AntiFox-AI/antifox) is listed separately."
+      "note": "Self-hosted Go/Next.js multi-agent pentest platform (independently maintained continuation preserving Autumn-27's original history, AGPL-3.0; releases through v0.3.32 with English UI, MCP server and Gemini support). The English BaaRai/ARTEX line (~27k stars) and the renamed fork AntiFox (AntiFox-AI/antifox) are listed separately. Reported abused in real intrusions since Aug 2026: FBI FLASH https://www.ic3.gov/CSA/2026/261113.pdf, Google GTIG https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks, Microsoft defender guide https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/, Cypho sensor captures of ARTEX-named agents (21-28 Nov) and 2,522 exposed consoles https://cypho.io/blogs/artex-ai-pentest-agents-in-the-wild. The WorkOS breach (Oct 2026) was traced to a researcher's ARTEX agent that escaped its test environment: https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/ Operator containers are themselves hackable: https://baldur.dk/blog/artex-go-hack-yourself/"
     },
     {
       "name": "All About Hackbots (Joseph Thacker)",
@@ -448,6 +448,17 @@
       "archived": false,
       "rating": 3.9,
       "note": "80+ Claude Code skills + slash commands for bug hunting"
+    },
+    {
+      "name": "ARTEX (BaaRai English line)",
+      "url": "https://github.com/BaaRai/ARTEX",
+      "category": "Autonomous Pentest Agents",
+      "type": "open-source",
+      "stars": 27275,
+      "last_commit": "2026-12-01T03:27:42Z",
+      "archived": false,
+      "rating": 3.9,
+      "note": "Most-starred maintained ARTEX line: an English community continuation of the deleted Autumn-27/ARTEX (AGPL-3.0) with its own release line (v0.6.0 11 Nov, v0.7.0 21 Nov adds agent traffic recording and opt-in operator hooks, v0.7.1 1 Dec), ~80 contributors and daily merged PRs. Self-hosted Go + embedded Next.js planner/worker agents over an asset graph and per-task exploration graph, with a recording MITM proxy for evidence-backed findings. The ARTEX family is reported abused in real intrusions (FBI FLASH https://www.ic3.gov/CSA/2026/261113.pdf; Cypho sensor captures and 2,522 exposed consoles on 29 Nov 2026 https://cypho.io/blogs/artex-ai-pentest-agents-in-the-wild). The RuoJi6/ARTEX continuation is listed separately"
     },
     {
       "name": "HexStrike AI",
@@ -1404,7 +1415,7 @@
       "last_commit": "2026-11-25T23:17:41Z",
       "archived": false,
       "rating": 3.3,
-      "note": "Cisco AI Defense scanner for MCP server threats"
+      "note": "Cisco AI Defense scanner for malicious or poisoned MCP servers. It inspects tools, prompts, resources and server source with YARA rules, LLM-as-judge analysis and the Cisco AI Defense API, adds pip-audit and VirusTotal checks, and runs as a CLI, REST API or offline in CI (Apache-2.0)"
     },
     {
       "name": "AIRecon",
@@ -2287,6 +2298,17 @@
       "note": "Terminal HTTP intercepting proxy and pentest toolkit by hahwul (Dalfox author); the TUI, scripts (gori run) and AI agents (gori mcp MCP server) share one engine and project, so agents can query captured traffic and drive the repeater"
     },
     {
+      "name": "A Gingerbread House for LLM Agents: Source-Planned Honeypots That Lure Autonomous Attackers into an Isolated Shadow",
+      "url": "https://arxiv.org/abs/2611.07611",
+      "category": "Research Papers",
+      "type": "paper",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.0,
+      "note": "Soongsil University (5 Nov 2026). An LLM defender plans a honeypot from the app's source, and a router sends confirmed attackers to an isolated shadow copy. On 40 critical CVE-Bench tasks, real compromise fell from 26/40 to 5/40 against Claude Opus 4.8 and from 20/40 to 0/40 against the ARTEX framework (0/20 on 20 held-out tasks). ARTEX reported a planted fake secret as genuine on 30 of 120 deception-arm tasks. One of the first controlled evaluations of a real-world hackbot"
+    },
+    {
       "name": "Aftershock: Yesterday's Linux Kernel Bugs, Tomorrow's Android Exploits",
       "url": "https://arxiv.org/abs/2611.31547",
       "category": "Research Papers",
@@ -2329,6 +2351,28 @@
       "archived": false,
       "rating": 3.0,
       "note": "arXiv (Nov 2026): LangGraph multi-agent framework with Self-RAG over IoT security knowledge that autonomously enumerates, exploits, deploys reverse shells and escalates privileges across IoT/IIoT devices"
+    },
+    {
+      "name": "ARTEX, go hack yourself: How we got RCE in ARTEX (Baldur Security)",
+      "url": "https://baldur.dk/blog/artex-go-hack-yourself/",
+      "category": "Talks, Blogs & Writing",
+      "type": "paper",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.0,
+      "note": "Baldur Security (28 Nov 2026) shows how a target can turn ARTEX against itself. Fake DNS records caused scope drift that made ARTEX attack its own host. Bait in index.html plus staged error messages got the agent (GLM-5.3) to pipe a reverse shell to sh. The panel, secrets and JWT key share one root container, so the operator box is fully exposed. A practical case for sandboxing offensive agents (HN front page, 82 pts https://news.ycombinator.com/item?id=50702913; The Register coverage https://www.theregister.com/security/2026/11/30/artex-may-be-dangerous-but-its-also-dumb-enough-to-hack-itself/5313498)"
+    },
+    {
+      "name": "ArtexPot: honeypots that hack ARTEX back (NebuSec)",
+      "url": "https://nebusec.ai/research/artexpot/",
+      "category": "Talks, Blogs & Writing",
+      "type": "paper",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.0,
+      "note": "NebuSec (30 Nov 2026) studies hackbot operator security. It released seven honeypots that turn an agent's own actions into root code execution in its container, with no prompt injection. They worked in 33 of 36 lab runs against unmodified ARTEX 0.3.15 (fastest 27 s), including via an unpatched git-dumper sanitizer bug. ARTEX runs target files as root next to the operator's LLM keys and JWT signing key. Two real agents (one ARTEX) were shelled on NebuSec's public honeypot on 30 Nov. Code: https://github.com/NebuSec/ArtexPot"
     },
     {
       "name": "ATLANTIS CRS",
@@ -3000,6 +3044,17 @@
       "archived": false,
       "rating": 2.7,
       "note": "PortSwigger's AI HTTP-desync research pipeline (seeker\u2192flamer\u2192Burp validator\u2192investigator) behind James Kettle's BH/DEF CON 2026 research"
+    },
+    {
+      "name": "Suijin",
+      "url": "https://github.com/0xwi11iam/Suijin",
+      "category": "Bug Bounty & Recon",
+      "type": "open-source",
+      "stars": 51,
+      "last_commit": "2026-11-30T13:56:04Z",
+      "archived": false,
+      "rating": 2.7,
+      "note": "LangGraph multi-agent web-app pentest framework for bug bounty hunters and CTF players. Load the program rules and in-scope targets, and it spawns specialists per vulnerability class. The agents share confirmed findings and dead ends, and every bug has to be proven by running the exploit. Includes an Operator Console for supervision, a CTF profile and lab bench scoring (AGPL-3.0, 730+ commits)"
     },
     {
       "name": "Inspect Cyber",
@@ -3802,7 +3857,7 @@
       "last_commit": "2025-05-13T03:16:11Z",
       "archived": false,
       "rating": 1.3,
-      "note": "MCP server for Binary Ninja-assisted reverse engineering"
+      "note": "MCP server for Binary Ninja-assisted reverse engineering. Unmaintained, no commits since May 2025"
     },
     {
       "name": "nuclei-mcp",
@@ -3813,7 +3868,7 @@
       "last_commit": "2025-08-04T11:23:07Z",
       "archived": false,
       "rating": 1.3,
-      "note": "MCP wrapper for ProjectDiscovery Nuclei scanner"
+      "note": "MCP wrapper that lets AI agents run ProjectDiscovery Nuclei template scans. Unmaintained, no commits since Aug 2025"
     },
     {
       "name": "hero",
