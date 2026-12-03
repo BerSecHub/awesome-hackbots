@@ -158,6 +158,15 @@ BOOSTS = {
     "acn.gov.it/portale/w/impiego-di-agenti-di-ia": 0.5,
     "bacs.admin.ch/en/26-ki-agenten": 0.3,
     "elastic.co/security-labs/threat-command/agentic-offensive-frameworks": 0.5,
+    # 2026-12-03 verified additions (modest; same 0.4-1.5 rubric).
+    # Sec-ACE is +0.6 so the verified 2.9 holds (formula alone ~2.3: new repo, 3 stars); Cisco Foundation AI, 1,294 envs, 28-model leaderboard.
+    "cisco-foundation-ai/sec-ace": 0.6,
+    # CyberDualEval, NeurIPS 2026 E&D; paper base 3.0 + 0.3 = 3.3.
+    "arxiv.org/abs/2611.30533": 0.3,
+    # Microsoft CyberStrikeAI Linux report; paper base 3.0 + 0.5 = 3.5 (same band as the 25 Nov Microsoft ARTEX guide).
+    "microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework": 0.5,
+    # Only if optional entry C2 (SCAN-MCP, ICSE 2027) is added; paper base 3.0 + 0.3 = 3.3.
+    "arxiv.org/abs/2611.36552": 0.3,
 }
 
 # Above this, a star total is not credible adoption for this list (REA: ~393k
