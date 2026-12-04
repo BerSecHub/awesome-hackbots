@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Refresh GitHub stars / last_commit / archived for awesome-hackbots and regenerate README.md.
+"""Refresh GitHub stars / last_commit / archived for awesome-hackbots.
+
+Rewrites ratings in data/projects.json, then regenerates README.md and
+docs/methodology.md. The README layout lives in this file; do not hand-edit
+README.md — a scheduled workflow overwrites it.
 
 Usage:
   python3 scripts/update_stats.py              # fetch + rate + write README
@@ -27,6 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "projects.json"
 README = ROOT / "README.md"
+METHODOLOGY = ROOT / "docs" / "methodology.md"
 GH_PAT = re.compile(r"^https?://github\.com/([^/]+)/([^/#?]+)", re.I)
 
 # Prestige boosts keyed by lowercase URL substring
@@ -207,12 +212,35 @@ LEADERBOARD_CATEGORIES = {
     "CTF Solvers & Agents",
 }
 
-TYPE_LEGEND = {
-    "open-source": "🟢 open-source",
-    "commercial": "🟠 commercial",
-    "event": "🟣 event / community",
-    "paper": "🔵 paper / writing",
+TYPE_LABEL = {
+    "open-source": "open source",
+    "commercial": "commercial",
+    "event": "event",
+    "paper": "paper",
 }
+
+# Notes at or under this length stay on the entry line. Longer notes keep a
+# short lead on the line and the rest in a footnote or a collapsed block.
+INLINE_MAX = 220
+# A finished sentence can stay on the entry line even when the rest of the note
+# is folded. Longer sentences are previewed at ELLIPSIS_AT and the full note
+# is kept in the collapsed block.
+LEAD_MAX = 220
+ELLIPSIS_AT = 140
+LEAD_MIN = 48
+FOOTNOTE_MAX = 260
+TOP_PICK_LEAD = 110
+TOP_PICKS = 15
+
+_ABBREV = {"e", "g", "i", "vs", "dr", "mr", "st", "jr", "sr", "etc", "al", "fig", "eq"}
+_INACTIVE_NOTE = re.compile(
+    r"\[ARCHIVED\]|\bunmaintained\b|\bhistorical\b|\bno longer maintained\b",
+    re.I,
+)
+_REPORT_NOTE = re.compile(
+    r"\b(reported|real attack|real attacks|abused|advisory|advisories)\b",
+    re.I,
+)
 
 
 def now_utc() -> datetime:
@@ -318,14 +346,6 @@ def compute_rating(p: dict, now: datetime) -> float:
     return round(min(5.0, max(1.0, total)), 1)
 
 
-def stars_badge(p: dict) -> str:
-    m = GH_PAT.match(p["url"])
-    if not m:
-        return "—"
-    owner, repo = m.group(1), m.group(2)
-    return f"![stars](https://img.shields.io/github/stars/{owner}/{repo}?style=flat-square)"
-
-
 def fmt_stars(n: int | None) -> str:
     if n is None:
         return "—"
@@ -336,16 +356,408 @@ def fmt_stars(n: int | None) -> str:
     return str(n)
 
 
-def fmt_date(iso: str | None) -> str:
-    if not iso:
-        return "—"
-    return iso[:10]
+def md_text(s: str) -> str:
+    """Keep literal '<' from being parsed as an HTML tag (for example '<3h')."""
+    return s.replace("<", "&lt;")
 
 
-def rating_stars(r: float) -> str:
-    full = int(r)
-    half = 1 if (r - full) >= 0.5 else 0
-    return "★" * full + ("½" if half else "") + "☆" * (5 - full - half)
+def md_link_text(name: str) -> str:
+    return md_text(name).replace("[", "\\[").replace("]", "\\]")
+
+
+def heading_anchor(text: str) -> str:
+    # Same slug GitHub uses: drop punctuation, collapse whitespace to one hyphen.
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def is_inactive(p: dict) -> bool:
+    if p.get("archived"):
+        return True
+    return bool(_INACTIVE_NOTE.search(p.get("note") or ""))
+
+
+def fmt_meta(p: dict) -> str:
+    rating = f"★ {p['rating']:.1f}"
+    stars = p.get("stars")
+    if stars is None:
+        return rating
+    shown = fmt_stars(stars)
+    if shown == "n/a":
+        return f"{rating} · n/a"
+    return f"{rating} · {shown}⭐"
+
+
+def _is_abbrev(note: str, dot: int) -> bool:
+    k = dot - 1
+    while k >= 0 and note[k].isalpha():
+        k -= 1
+    word = note[k + 1 : dot]
+    return len(word) <= 1 or word.lower() in _ABBREV
+
+
+def _cut_points(note: str) -> list[int]:
+    """Indexes where a sentence can end: after . ! or ?, before the whitespace."""
+    points: list[int] = []
+    depth = 0
+    for i, c in enumerate(note):
+        if c == "(":
+            depth += 1
+            continue
+        if c == ")" and depth:
+            depth -= 1
+            continue
+        if depth != 0 or c not in ".!?" or i + 1 >= len(note):
+            continue
+        if c == "." and _is_abbrev(note, i):
+            continue
+        j = i + 1
+        while j < len(note) and note[j] in "\"')]":
+            j += 1
+        if j >= len(note) or not note[j].isspace():
+            continue
+        k = j
+        while k < len(note) and note[k].isspace():
+            k += 1
+        if k >= len(note):
+            continue
+        nxt = note[k]
+        if nxt.isupper() or nxt.isdigit() or note.startswith(("http://", "https://", "www."), k):
+            points.append(j)
+    reported = re.search(r"\s(?=Reported\b)", note)
+    if reported:
+        points.append(reported.start())
+    return sorted(set(points))
+
+
+def presentation(note: str, lead_max: int = LEAD_MAX) -> tuple[str, str | None, str]:
+    """Split a note into a scan line and optional extra text.
+
+    Returns (lead, extra, mode). mode is 'inline', 'tail', or 'full'.
+    'tail' means lead + whitespace + extra reconstructs the note.
+    'full' means the scan line is a shortened prefix and extra is the whole note.
+    """
+    note = note.strip()
+    if not note or len(note) <= INLINE_MAX:
+        return note, None, "inline"
+    for cut in _cut_points(note):
+        if LEAD_MIN <= cut <= lead_max:
+            lead = note[:cut].rstrip()
+            extra = note[cut:].strip()
+            if lead and extra:
+                return lead, extra, "tail"
+    chunk = note[:ELLIPSIS_AT]
+    sp = chunk.rfind(" ")
+    if sp >= LEAD_MIN:
+        chunk = chunk[:sp]
+    lead = chunk.rstrip(" ,;:.") + "…"
+    return lead, note, "full"
+
+
+def clip_lead(lead: str, limit: int) -> str:
+    """Shorten a lead for the top-picks board. The category line keeps the full lead."""
+    if len(lead) <= limit:
+        return lead
+    sp = lead.rfind(" ", 0, limit)
+    clipped = lead[:sp] if sp >= 40 else lead[:limit]
+    return clipped.rstrip(" ,;:.") + "…"
+
+
+def _fold_label(extra: str, mode: str) -> str:
+    if mode == "full":
+        return "Full note"
+    if _REPORT_NOTE.search(extra):
+        return "Real-world reports"
+    return "More detail"
+
+
+def render_fold(extra: str, mode: str) -> list[str]:
+    body = md_text(extra)
+    # Short tails stay visible as a footnote. Walls of text collapse.
+    if mode == "tail" and len(extra) <= FOOTNOTE_MAX:
+        return [f"  <sub>{body}</sub>"]
+    label = _fold_label(extra, mode)
+    return [
+        "  <details>",
+        f"  <summary>{label}</summary>",
+        "",
+        f"  {body}",
+        "",
+        "  </details>",
+    ]
+
+
+def render_entry(
+    p: dict,
+    *,
+    bullet: str,
+    majority: str | None = None,
+    with_category: bool = False,
+    fold: bool = True,
+) -> list[str]:
+    note = (p.get("note") or "").strip()
+    lead, extra, mode = presentation(note)
+    shown = clip_lead(lead, TOP_PICK_LEAD) if with_category else lead
+    line = f"{bullet} **[{md_link_text(p['name'])}]({p['url']})** - {md_text(shown)}"
+    if majority and p.get("type") != majority:
+        line += f" · {TYPE_LABEL.get(p.get('type'), p.get('type'))}"
+    line += f" {fmt_meta(p)}"
+    if with_category:
+        line += f" · {p['category']}"
+    lines = [line]
+    if fold and extra:
+        lines.extend(render_fold(extra, mode))
+    return lines
+
+
+def majority_type(items: list[dict]) -> str:
+    return Counter(p.get("type") for p in items).most_common(1)[0][0]
+
+
+def render_methodology() -> str:
+    return """# How Awesome Hackbots is scored
+
+The README is generated from [`data/projects.json`](../data/projects.json) by [`scripts/update_stats.py`](../scripts/update_stats.py). Edit the data or the script, then regenerate. Hand-edits to `README.md` are overwritten on the next run.
+
+## What is a hackbot?
+
+A **hackbot** is an automated system that uses AI (typically LLMs, often with tools, sandboxes, fuzzers, and traditional scanners) in a meaningful way to find and/or exploit vulnerabilities in real targets — bug-bounty programs, production apps, CTF challenges, or source code.
+
+This list covers pentesting, bug bounty, recon, vulnerability discovery, exploitation, CTF solving, code auditing, LLM-guided fuzzing, and red-team operations, plus the surrounding ecosystem of benchmarks, MCP servers, papers, competitions, and writing.
+
+It prioritizes **verified, notable, actively maintained** projects. Every GitHub entry was checked via the GitHub API; dead or 404 links are dropped.
+
+## How to read an entry
+
+Each project is one line:
+
+**[Name](url)** - What it is. ★ 4.3 · 12.1k⭐
+
+- **★ 4.3** is the 1.0–5.0 rating defined below.
+- **12.1k⭐** is the GitHub star count from the last script run. Papers, companies, and events have no star count. A count shown as **n/a** was above 100,000 and is excluded from the rating (it is not credible adoption for this list).
+- A word in front of the rating (`commercial`, `paper`, `event`, `open source`) appears only when that entry's type is unusual for its category.
+- Notes longer than a couple of lines keep a short lead on the entry. The rest sits in a smaller footnote, or under **More detail**, **Real-world reports**, or **Full note**. Those blocks are the complete note from `projects.json`, including real-attack reports and advisories.
+- Archived projects, and notes marked unmaintained or historical, are grouped in a collapsed block at the bottom of the category. They stay in the list.
+
+## Entry types
+
+| Type | Rated as | What it is |
+|------|----------|------------|
+| `open-source` | Stars + maintenance + prestige, base 0.5 | A tool, agent, repo, or dataset |
+| `commercial` | Base **3.2** + prestige | A company or product. No GitHub stars required |
+| `event` | Same as commercial (base **3.2**) | A competition, conference, or community site |
+| `paper` | Base **3.0** + prestige | A paper, blog post, or long-form write-up |
+
+`event` uses the commercial base on purpose. Competitions are not GitHub repos, and scoring them like one would collapse them to about 1.0.
+
+## Rating rubric
+
+Every entry gets a **1.0–5.0** score, stored in `data/projects.json` and recomputed by the script. It is not a star ranking.
+
+| Signal | How it scores |
+|--------|---------------|
+| **Stars** (open-source) | `log10(min(stars, 50000))` scaled to **0–2.0**. The cap limits star inflation. Counts above 100,000 score **0**, display as n/a, and cannot lead the top picks on stars. |
+| **Maintenance** | Last push ≤30d → 1.5; ≤90d → 1.2; ≤180d → 0.8; ≤365d → 0.4; older → 0.1. **Archived → 0**, and the overall score is capped at 2.5. |
+| **Prestige boost** | A manual +0.4–1.5 for AIxCC placements, USENIX/ICML/NDSS papers, Project Zero, XBOW, Cybench/CVE-Bench, and similar. The table is `BOOSTS` in `scripts/update_stats.py`. The longest matching URL key wins. |
+| **Open-source base** | +0.5, then stars + maintenance + prestige. |
+| **Commercial / event** | Base **3.2** + prestige. |
+| **Paper / writing** | Base **3.0** + prestige. |
+
+Last-push dates are not printed on each line. They are stored on the entry and already folded into the rating.
+
+The top picks are the highest-rated **open-source** projects in autonomous pentest, code auditing, LLM fuzzing / cyber reasoning, and CTF solvers. Archived, unmaintained, and anomalous-star entries are left out. Lists, blogs, and commercial products are not on that board; they are rated in their own categories.
+
+## Refreshing the list
+
+```bash
+python3 scripts/update_stats.py          # needs network; set GITHUB_TOKEN for higher rate limits
+python3 scripts/update_stats.py --offline  # regenerate README and this page from data/projects.json
+```
+
+GitHub Actions runs the script on a schedule and pushes the result to `main`.
+"""
+
+
+CATEGORY_BLURBS = {
+    "Autonomous Pentest Agents": "End-to-end or multi-agent systems that plan and execute offensive assessments with LLMs.",
+    "Commercial Hackbots": "Vendors shipping autonomous or AI-assisted offensive testing / AppSec products.",
+    "Frameworks, Skills & Harnesses": "Agent skills, harnesses, and scaffolding that turn coding agents into security operators.",
+    "Code Auditing & SAST Agents": "LLM agents and neurosymbolic tools that hunt vulnerabilities in source code.",
+    "LLM Fuzzing & Cyber Reasoning Systems": "LLM-guided fuzzers and DARPA AIxCC-style cyber reasoning systems (find + prove + patch).",
+    "Security MCP Servers": "Model Context Protocol servers that expose offensive security tools to AI clients.",
+    "Reverse Engineering Agents": "LLM assistants and MCP bridges for IDA, Ghidra, Binary Ninja, JADX, and friends.",
+    "CTF Solvers & Agents": "Agents that autonomously solve CTF challenges and interactive exploit tasks.",
+    "Bug Bounty & Recon": "AI-assisted recon, scanning, reporting, and bounty workflows.",
+    "Benchmarks & Datasets": "Evaluation suites for measuring hackbot / cyber-agent capability.",
+    "Research Papers": "Foundational and recent papers on autonomous hacking, CTF agents, and CRS.",
+    "Talks, Blogs & Writing": "Essays, vendor write-ups, and research blogs that define the space.",
+    "Competitions": "AI-for-offense competitions and challenge series.",
+    "People & Communities": "Researchers, labs, and orgs shaping the hackbot ecosystem.",
+    "Related Awesome Lists": "Sibling curated lists and closely related resources (we write our own descriptions).",
+}
+
+
+def render_readme(doc: dict) -> str:
+    projects = doc["projects"]
+    meta = doc.get("meta", {})
+    by_cat: dict[str, list] = defaultdict(list)
+    for p in projects:
+        by_cat[p["category"]].append(p)
+
+    gen = meta.get("generated_at", now_utc().isoformat())
+    gen_day = gen[:10]
+    n = len(projects)
+
+    lines: list[str] = [
+        "# Awesome Hackbots [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)",
+        "",
+        "> A curated list of hackbots: AI agents and LLM-powered tools for offensive security, "
+        "plus the benchmarks, papers, and competitions around them.",
+        "",
+        "Curated by [Rafael Gacek](https://bersec.me)",
+        "",
+        f"[![entries](https://img.shields.io/badge/entries-{n}-blue?style=flat-square)](#contents) "
+        "[![license](https://img.shields.io/badge/license-CC0-lightgrey?style=flat-square)](LICENSE)",
+        "",
+        "## Contents",
+        "",
+        "- [Top picks](#top-picks)",
+        "- [How ratings work](docs/methodology.md)",
+    ]
+    for cat in CATEGORY_ORDER:
+        items = by_cat.get(cat)
+        if items:
+            lines.append(f"- [{cat}](#{heading_anchor(cat)}) ({len(items)})")
+    lines += [
+        "- [Contributing](#contributing)",
+        "- [Disclaimer](#disclaimer)",
+        "",
+        "## Top picks",
+        "",
+        "Highest-rated open-source pentest agents, code auditors, fuzzers, and CTF solvers "
+        "that are still maintained. The score follows the [rating rubric](docs/methodology.md), "
+        "not star count alone.",
+        "",
+    ]
+    picks = [
+        p
+        for p in projects
+        if p["type"] == "open-source"
+        and p["category"] in LEADERBOARD_CATEGORIES
+        and not is_inactive(p)
+        and not stars_anomalous(p.get("stars"))
+    ][:TOP_PICKS]
+    for i, p in enumerate(picks, 1):
+        lines.extend(
+            render_entry(p, bullet=f"{i}.", with_category=True, fold=False)
+        )
+    lines.append("")
+
+    for cat in CATEGORY_ORDER:
+        items = by_cat.get(cat)
+        if not items:
+            continue
+        items = sorted(items, key=_sort_key)
+        active = [p for p in items if not is_inactive(p)]
+        inactive = [p for p in items if is_inactive(p)]
+        majority = majority_type(items)
+        lines += [f"## {cat}", ""]
+        blurb = CATEGORY_BLURBS.get(cat)
+        if blurb:
+            lines += [blurb, ""]
+        if active:
+            for p in active:
+                lines.extend(render_entry(p, bullet="-", majority=majority))
+            lines.append("")
+        if inactive and active:
+            lines += [
+                "<details>",
+                f"<summary>Archived and unmaintained ({len(inactive)})</summary>",
+                "",
+            ]
+            for p in inactive:
+                lines.extend(render_entry(p, bullet="-", majority=majority))
+            lines += ["", "</details>", ""]
+        elif inactive:
+            lines.append("Every entry in this category is archived or unmaintained.")
+            lines.append("")
+            for p in inactive:
+                lines.extend(render_entry(p, bullet="-", majority=majority))
+            lines.append("")
+
+    lines += [
+        "## Contributing",
+        "",
+        "See [CONTRIBUTING.md](CONTRIBUTING.md). PRs welcome for new verified agents, benchmarks, "
+        "and MCP servers. Add the entry to `data/projects.json` and regenerate the README; "
+        "a hand-edit of this file is overwritten on the next run. Please do not submit unverified, "
+        "low-effort, or purely defensive-only tools (those belong in LLM-security lists).",
+        "",
+        "```bash",
+        "python3 scripts/update_stats.py          # needs network; set GITHUB_TOKEN for higher rate limits",
+        "python3 scripts/update_stats.py --offline  # regenerate README from existing data/projects.json",
+        "```",
+        "",
+        "## Disclaimer",
+        "",
+        "This list is for **authorized** security testing, research, and education only. "
+        "Many tools can cause damage if misused. Always obtain explicit permission before testing systems you do not own. "
+        "Maintainers are not responsible for misuse. Inclusion does not endorse legality, safety, or quality.",
+        "",
+        "## License",
+        "",
+        "[CC0 1.0 Universal](LICENSE) — public domain dedication.",
+        "",
+        "---",
+        "",
+        f"<sub>Maintained by [Rafael Gacek](https://bersec.me) ([BerSec](https://github.com/BerSecHub)) · "
+        f"Polish pentester (OSCP / BSCP / AIRTP+) · Stats generated {gen_day} UTC · {n} entries</sub>",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def assert_readme_complete(doc: dict, text: str) -> None:
+    """Fail the run if the generated README drops an entry, URL, rating, or note."""
+    projects = doc["projects"]
+    problems: list[str] = []
+    bullets = re.findall(r"(?m)^- \*\*\[", text)
+    if len(bullets) != len(projects):
+        problems.append(f"entry lines {len(bullets)} != {len(projects)}")
+    urls = [p["url"] for p in projects]
+    if len(urls) != len(set(urls)):
+        problems.append("duplicate URLs in projects.json")
+    if doc.get("meta", {}).get("entry_count") != len(projects):
+        problems.append("meta.entry_count does not match the project list")
+    opens = text.count("<details>")
+    closes = text.count("</details>")
+    if opens != closes:
+        problems.append(f"unbalanced details tags ({opens} open, {closes} close)")
+    for p in projects:
+        if text.count(p["url"]) < 1:
+            problems.append(f"missing url: {p['name']}")
+            continue
+        note = (p.get("note") or "").strip()
+        lead, extra, mode = presentation(note)
+        if md_text(lead) not in text:
+            problems.append(f"missing lead: {p['name']}")
+        if mode == "inline":
+            if note and md_text(note) not in text:
+                problems.append(f"missing note: {p['name']}")
+        elif mode == "tail":
+            if md_text(extra or "") not in text:
+                problems.append(f"missing note tail: {p['name']}")
+        elif md_text(note) not in text:
+            problems.append(f"missing full note: {p['name']}")
+        rating = f"★ {p['rating']:.1f}"
+        if not any(p["url"] in line and rating in line for line in text.splitlines()):
+            problems.append(f"rating not on entry line: {p['name']}")
+        if p.get("stars") is not None:
+            shown = fmt_stars(p.get("stars"))
+            if not any(p["url"] in line and shown in line for line in text.splitlines()):
+                problems.append(f"stars not on entry line: {p['name']}")
+    if problems:
+        detail = "\n".join(f"  - {item}" for item in problems[:40])
+        raise SystemExit(f"README completeness check failed:\n{detail}")
 
 
 def load() -> dict:
@@ -441,193 +853,6 @@ def apply_ratings(doc: dict) -> None:
     }
 
 
-def render_readme(doc: dict) -> str:
-    projects = doc["projects"]
-    meta = doc.get("meta", {})
-    by_cat: dict[str, list] = defaultdict(list)
-    for p in projects:
-        by_cat[p["category"]].append(p)
-
-    gen = meta.get("generated_at", now_utc().isoformat())
-    gen_day = gen[:10]
-
-    lines: list[str] = []
-    lines += [
-        "# Awesome Hackbots [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)",
-        "",
-        "> A curated list of **hackbots** — AI agents and LLM-powered tools that autonomously or "
-        "semi-autonomously perform offensive security: pentesting, bug bounty, recon, vulnerability "
-        "discovery, exploitation, CTF solving, code auditing, LLM-guided fuzzing, and red-team operations — "
-        "plus the surrounding ecosystem of benchmarks, MCP servers, papers, competitions, and writing.",
-        "",
-        "Curated by [Rafael Gacek](https://bersec.me)",
-        "",
-        f"[![entries](https://img.shields.io/badge/entries-{len(projects)}-blue?style=flat-square)](#contents) "
-        "[![license](https://img.shields.io/badge/license-CC0-lightgrey?style=flat-square)](LICENSE) "
-        "[![maintainer](https://img.shields.io/badge/maintainer-BerSec-red?style=flat-square)](https://github.com/BerSecHub)",
-        "",
-        "## What is a hackbot?",
-        "",
-        "A **hackbot** is an automated system that uses AI (typically LLMs, often with tools, sandboxes, "
-        "fuzzers, and traditional scanners) in a meaningful way to find and/or exploit vulnerabilities in "
-        "real targets — bug-bounty programs, production apps, CTF challenges, or source code.",
-        "",
-        "This list prioritizes **verified, notable, actively maintained** projects. Every GitHub entry was "
-        "checked via the GitHub API; dead/404 links are dropped. Star counts and ratings are refreshed by "
-        "`scripts/update_stats.py` (data in `data/projects.json`).",
-        "",
-        "## Legend",
-        "",
-        "| Mark | Meaning |",
-        "|------|---------|",
-        "| 🟢 | Open-source project / tool |",
-        "| 🟠 | Commercial product / company |",
-        "| 🟣 | Competition, event or community |",
-        "| 🔵 | Research paper, blog post, or long-form writing |",
-        "| ⚠️ | Archived or unmaintained (still historically important) |",
-        "| ★ rating | Transparent 1–5 score — see [Rating rubric](#rating-rubric) |",
-        "",
-        f"_Stats snapshot: **{gen_day}** (UTC). Re-run `python3 scripts/update_stats.py` to refresh._",
-        "",
-        "## Contents",
-        "",
-        "- [Top hackbots leaderboard](#top-hackbots-leaderboard)",
-        "- [Rating rubric](#rating-rubric)",
-    ]
-    for cat in CATEGORY_ORDER:
-        if cat in by_cat:
-            anchor = re.sub(r"[^a-z0-9]+", "-", cat.lower()).strip("-")
-            lines.append(f"- [{cat}](#{anchor}) ({len(by_cat[cat])})")
-    lines += [
-        "- [Contributing](#contributing)",
-        "- [Disclaimer](#disclaimer)",
-        "",
-        "## Top hackbots leaderboard",
-        "",
-        "Highest-rated **open-source** agents and CRS/SAST systems (excludes pure lists, blogs, and commercial SaaS). "
-        "Ratings combine stars (capped), maintenance recency, and prestige boosts — not stars alone.",
-        "",
-        "| # | Name | ★ Stars | Rating | Category |",
-        "|--:|------|--------:|:------:|----------|",
-    ]
-    lb = [
-        p
-        for p in projects
-        if p["type"] == "open-source"
-        and p["category"] in LEADERBOARD_CATEGORIES
-        and not p.get("archived")
-        and not stars_anomalous(p.get("stars"))
-    ][:15]
-    for i, p in enumerate(lb, 1):
-        lines.append(
-            f"| {i} | [{p['name']}]({p['url']}) | {fmt_stars(p.get('stars'))} | "
-            f"**{p['rating']}** {rating_stars(p['rating'])} | {p['category']} |"
-        )
-
-    lines += [
-        "",
-        "## Rating rubric",
-        "",
-        "Each entry gets a **1.0–5.0** rating stored in `data/projects.json`:",
-        "",
-        "| Signal | How it scores |",
-        "|--------|---------------|",
-        "| **Stars** (open-source) | `log10(min(stars, 50000))` scaled to **0–2.0**. Cap fights star inflation. Counts above 100k are anomalous: they score **0**, display as n/a, and cannot lead the leaderboard on stars. |",
-        "| **Maintenance** | Last push ≤30d → 1.5; ≤90d → 1.2; ≤180d → 0.8; ≤365d → 0.4; older → 0.1. **Archived → 0** (and overall cap 2.5). |",
-        "| **Prestige boost** | Manual +0.4–1.5 for AIxCC placements, USENIX/ICML/NDSS papers, Project Zero, XBOW, Cybench/CVE-Bench, etc. |",
-        "| **Open-source base** | +0.5 |",
-        "| **Commercial** | Base **3.2** + prestige (no GitHub stars required). |",
-        "| **Event / community** | Same base as commercial (**3.2**) + prestige. Competitions and community sites use this so they are not scored like GitHub repos. |",
-        "| **Paper / writing** | Base **3.0** + prestige. |",
-        "",
-        "Shields.io star badges in category tables always reflect **live** GitHub data; the numeric star column "
-        "and rating come from the last `update_stats.py` run.",
-        "",
-    ]
-
-    for cat in CATEGORY_ORDER:
-        items = by_cat.get(cat)
-        if not items:
-            continue
-        # sort: rating desc, stars desc, name
-        items = sorted(items, key=_sort_key)
-        lines += [f"## {cat}", ""]
-        # short blurb per category
-        blurbs = {
-            "Autonomous Pentest Agents": "End-to-end or multi-agent systems that plan and execute offensive assessments with LLMs.",
-            "Commercial Hackbots": "Vendors shipping autonomous or AI-assisted offensive testing / AppSec products.",
-            "Frameworks, Skills & Harnesses": "Agent skills, harnesses, and scaffolding that turn coding agents into security operators.",
-            "Code Auditing & SAST Agents": "LLM agents and neurosymbolic tools that hunt vulnerabilities in source code.",
-            "LLM Fuzzing & Cyber Reasoning Systems": "LLM-guided fuzzers and DARPA AIxCC-style cyber reasoning systems (find + prove + patch).",
-            "Security MCP Servers": "Model Context Protocol servers that expose offensive security tools to AI clients.",
-            "Reverse Engineering Agents": "LLM assistants and MCP bridges for IDA, Ghidra, Binary Ninja, JADX, and friends.",
-            "CTF Solvers & Agents": "Agents that autonomously solve CTF challenges and interactive exploit tasks.",
-            "Bug Bounty & Recon": "AI-assisted recon, scanning, reporting, and bounty workflows.",
-            "Benchmarks & Datasets": "Evaluation suites for measuring hackbot / cyber-agent capability.",
-            "Research Papers": "Foundational and recent papers on autonomous hacking, CTF agents, and CRS.",
-            "Talks, Blogs & Writing": "Essays, vendor write-ups, and research blogs that define the space.",
-            "Competitions": "AI-for-offense competitions and challenge series.",
-            "People & Communities": "Researchers, labs, and orgs shaping the hackbot ecosystem.",
-            "Related Awesome Lists": "Sibling curated lists and closely related resources (we write our own descriptions).",
-        }
-        if cat in blurbs:
-            lines += [blurbs[cat], ""]
-        lines += [
-            "| Name | Type | Stars | Last push | Rating | Description |",
-            "|------|:----:|------:|:---------:|:------:|-------------|",
-        ]
-        for p in items:
-            typ = TYPE_LEGEND.get(p["type"], p["type"])
-            arch = " ⚠️" if p.get("archived") else ""
-            if stars_anomalous(p.get("stars")):
-                # Live Shields badge would republish the untrusted total.
-                star_cell = "n/a"
-            else:
-                badge = stars_badge(p) if p["type"] == "open-source" and GH_PAT.match(p["url"]) else "—"
-                star_n = fmt_stars(p.get("stars")) if p.get("stars") is not None else "—"
-                # Prefer badge for GH; show count in same cell
-                star_cell = f"{badge}<br>{star_n}" if badge != "—" else star_n
-            desc = (p.get("note") or "").replace("|", "\\|")
-            # strip internal flags from display slightly
-            lines.append(
-                f"| [{p['name']}]({p['url']}){arch} | {typ} | {star_cell} | {fmt_date(p.get('last_commit'))} | "
-                f"**{p['rating']}** | {desc} |"
-            )
-        lines.append("")
-
-    lines += [
-        "## Contributing",
-        "",
-        "See [CONTRIBUTING.md](CONTRIBUTING.md). PRs welcome — especially new verified agents, benchmarks, "
-        "and MCP servers. Please do not submit unverified, low-effort, or purely defensive-only tools "
-        "(those belong in LLM-security lists).",
-        "",
-        "Refresh stats after merging GitHub entries:",
-        "",
-        "```bash",
-        "python3 scripts/update_stats.py          # needs network; set GITHUB_TOKEN for higher rate limits",
-        "python3 scripts/update_stats.py --offline  # regenerate README from existing data/projects.json",
-        "```",
-        "",
-        "## Disclaimer",
-        "",
-        "This list is for **authorized** security testing, research, and education only. "
-        "Many tools can cause damage if misused. Always obtain explicit permission before testing systems you do not own. "
-        "Maintainers are not responsible for misuse. Inclusion ≠ endorsement of legality, safety, or quality.",
-        "",
-        "## License",
-        "",
-        "[CC0 1.0 Universal](LICENSE) — public domain dedication.",
-        "",
-        "---",
-        "",
-        f"<sub>Maintained by [Rafael Gacek (BerSec)](https://github.com/BerSecHub) · Polish pentester (OSCP / BSCP / AIRTP+) · "
-        f"Stats generated {gen_day} UTC · {len(projects)} entries</sub>",
-        "",
-    ]
-    return "\n".join(lines)
-
-
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--offline", action="store_true", help="Skip GitHub API; just re-rate and render README")
@@ -652,9 +877,13 @@ def main() -> int:
         print(f"Re-rated offline → {DATA}")
 
     if not args.fetch_only:
-        README.write_text(render_readme(doc))
+        text = render_readme(doc)
+        assert_readme_complete(doc, text)
+        README.write_text(text)
+        METHODOLOGY.parent.mkdir(parents=True, exist_ok=True)
+        METHODOLOGY.write_text(render_methodology())
         print(f"Wrote {README}")
-        # category counts
+        print(f"Wrote {METHODOLOGY}")
         c = Counter(p["category"] for p in doc["projects"])
         for cat in CATEGORY_ORDER:
             if cat in c:

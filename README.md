@@ -1,34 +1,15 @@
 # Awesome Hackbots [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-> A curated list of **hackbots** — AI agents and LLM-powered tools that autonomously or semi-autonomously perform offensive security: pentesting, bug bounty, recon, vulnerability discovery, exploitation, CTF solving, code auditing, LLM-guided fuzzing, and red-team operations — plus the surrounding ecosystem of benchmarks, MCP servers, papers, competitions, and writing.
+> A curated list of hackbots: AI agents and LLM-powered tools for offensive security, plus the benchmarks, papers, and competitions around them.
 
 Curated by [Rafael Gacek](https://bersec.me)
 
-[![entries](https://img.shields.io/badge/entries-373-blue?style=flat-square)](#contents) [![license](https://img.shields.io/badge/license-CC0-lightgrey?style=flat-square)](LICENSE) [![maintainer](https://img.shields.io/badge/maintainer-BerSec-red?style=flat-square)](https://github.com/BerSecHub)
-
-## What is a hackbot?
-
-A **hackbot** is an automated system that uses AI (typically LLMs, often with tools, sandboxes, fuzzers, and traditional scanners) in a meaningful way to find and/or exploit vulnerabilities in real targets — bug-bounty programs, production apps, CTF challenges, or source code.
-
-This list prioritizes **verified, notable, actively maintained** projects. Every GitHub entry was checked via the GitHub API; dead/404 links are dropped. Star counts and ratings are refreshed by `scripts/update_stats.py` (data in `data/projects.json`).
-
-## Legend
-
-| Mark | Meaning |
-|------|---------|
-| 🟢 | Open-source project / tool |
-| 🟠 | Commercial product / company |
-| 🟣 | Competition, event or community |
-| 🔵 | Research paper, blog post, or long-form writing |
-| ⚠️ | Archived or unmaintained (still historically important) |
-| ★ rating | Transparent 1–5 score — see [Rating rubric](#rating-rubric) |
-
-_Stats snapshot: **2026-12-04** (UTC). Re-run `python3 scripts/update_stats.py` to refresh._
+[![entries](https://img.shields.io/badge/entries-373-blue?style=flat-square)](#contents) [![license](https://img.shields.io/badge/license-CC0-lightgrey?style=flat-square)](LICENSE)
 
 ## Contents
 
-- [Top hackbots leaderboard](#top-hackbots-leaderboard)
-- [Rating rubric](#rating-rubric)
+- [Top picks](#top-picks)
+- [How ratings work](docs/methodology.md)
 - [Autonomous Pentest Agents](#autonomous-pentest-agents) (55)
 - [Commercial Hackbots](#commercial-hackbots) (18)
 - [Frameworks, Skills & Harnesses](#frameworks-skills-harnesses) (33)
@@ -47,527 +28,1002 @@ _Stats snapshot: **2026-12-04** (UTC). Re-run `python3 scripts/update_stats.py` 
 - [Contributing](#contributing)
 - [Disclaimer](#disclaimer)
 
-## Top hackbots leaderboard
+## Top picks
 
-Highest-rated **open-source** agents and CRS/SAST systems (excludes pure lists, blogs, and commercial SaaS). Ratings combine stars (capped), maintenance recency, and prestige boosts — not stars alone.
+Highest-rated open-source pentest agents, code auditors, fuzzers, and CTF solvers that are still maintained. The score follows the [rating rubric](docs/methodology.md), not star count alone.
 
-| # | Name | ★ Stars | Rating | Category |
-|--:|------|--------:|:------:|----------|
-| 1 | [Strix](https://github.com/usestrix/strix) | 78.6k | **5.0** ★★★★★ | Autonomous Pentest Agents |
-| 2 | [Shannon](https://github.com/KeygraphHQ/shannon) | 52.6k | **4.8** ★★★★½ | Autonomous Pentest Agents |
-| 3 | [SWE-agent (EnIGMA)](https://github.com/SWE-agent/SWE-agent) | 20.9k | **4.8** ★★★★½ | CTF Solvers & Agents |
-| 4 | [PentAGI](https://github.com/vxcontrol/pentagi) | 35.5k | **4.7** ★★★★½ | Autonomous Pentest Agents |
-| 5 | [PentestGPT](https://github.com/GreyDGL/PentestGPT) | 16.7k | **4.3** ★★★★☆ | Autonomous Pentest Agents |
-| 6 | [Buttercup](https://github.com/trailofbits/buttercup) | 1.8k | **4.3** ★★★★☆ | LLM Fuzzing & Cyber Reasoning Systems |
-| 7 | [ARTEX](https://github.com/RuoJi6/ARTEX) | 2.9k | **4.0** ★★★★☆ | Autonomous Pentest Agents |
-| 8 | [ARTEX (BaaRai English line)](https://github.com/BaaRai/ARTEX) | 28.9k | **3.9** ★★★½☆ | Autonomous Pentest Agents |
-| 9 | [Semgrep](https://github.com/semgrep/semgrep) | 18.1k | **3.8** ★★★½☆ | Code Auditing & SAST Agents |
-| 10 | [Codex Security](https://github.com/openai/codex-security) | 14.5k | **3.8** ★★★½☆ | Code Auditing & SAST Agents |
-| 11 | [hackingBuddyGPT](https://github.com/ipa-lab/hackingBuddyGPT) | 1.4k | **3.8** ★★★½☆ | Autonomous Pentest Agents |
-| 12 | [garak](https://github.com/NVIDIA/garak) | 10.3k | **3.7** ★★★½☆ | LLM Fuzzing & Cyber Reasoning Systems |
-| 13 | [CyberStrikeAI (withdrawn)](https://blog.51cto.com/u_15008065/15124293) | 9k | **3.7** ★★★½☆ | Autonomous Pentest Agents |
-| 14 | [deepsec](https://github.com/vercel-labs/deepsec) | 8.7k | **3.7** ★★★½☆ | Code Auditing & SAST Agents |
-| 15 | [GitHub Security Lab Taskflow Agent](https://github.com/GitHubSecurityLab/seclab-taskflow-agent) | 294 | **3.7** ★★★½☆ | Code Auditing & SAST Agents |
-
-## Rating rubric
-
-Each entry gets a **1.0–5.0** rating stored in `data/projects.json`:
-
-| Signal | How it scores |
-|--------|---------------|
-| **Stars** (open-source) | `log10(min(stars, 50000))` scaled to **0–2.0**. Cap fights star inflation. Counts above 100k are anomalous: they score **0**, display as n/a, and cannot lead the leaderboard on stars. |
-| **Maintenance** | Last push ≤30d → 1.5; ≤90d → 1.2; ≤180d → 0.8; ≤365d → 0.4; older → 0.1. **Archived → 0** (and overall cap 2.5). |
-| **Prestige boost** | Manual +0.4–1.5 for AIxCC placements, USENIX/ICML/NDSS papers, Project Zero, XBOW, Cybench/CVE-Bench, etc. |
-| **Open-source base** | +0.5 |
-| **Commercial** | Base **3.2** + prestige (no GitHub stars required). |
-| **Event / community** | Same base as commercial (**3.2**) + prestige. Competitions and community sites use this so they are not scored like GitHub repos. |
-| **Paper / writing** | Base **3.0** + prestige. |
-
-Shields.io star badges in category tables always reflect **live** GitHub data; the numeric star column and rating come from the last `update_stats.py` run.
+1. **[Strix](https://github.com/usestrix/strix)** - Multi-agent AI pentesters that run your app, validate findings with working PoCs, auto-fix and report; CLI… ★ 5.0 · 78.6k⭐ · Autonomous Pentest Agents
+2. **[Shannon](https://github.com/KeygraphHQ/shannon)** - White-box autonomous AI pentester; strong XBOW-bench results ★ 4.8 · 52.6k⭐ · Autonomous Pentest Agents
+3. **[SWE-agent (EnIGMA)](https://github.com/SWE-agent/SWE-agent)** - SWE-agent with EnIGMA CTF mode (ICML'25): interactive tools for debugger/netcat-style CTF solving ★ 4.8 · 20.9k⭐ · CTF Solvers & Agents
+4. **[PentAGI](https://github.com/vxcontrol/pentagi)** - Fully autonomous multi-agent pentest with Docker sandbox + Neo4j graph; Talos (Nov 2026) counted 700+… ★ 4.7 · 35.5k⭐ · Autonomous Pentest Agents
+5. **[PentestGPT](https://github.com/GreyDGL/PentestGPT)** - USENIX Security 2024 LLM pentest agent; widely cited ★ 4.3 · 16.7k⭐ · Autonomous Pentest Agents
+6. **[Buttercup](https://github.com/trailofbits/buttercup)** - Trail of Bits AIxCC CRS (2nd place); fuzz + LLM patch ★ 4.3 · 1.8k⭐ · LLM Fuzzing & Cyber Reasoning Systems
+7. **[ARTEX](https://github.com/RuoJi6/ARTEX)** - Self-hosted Go/Next.js multi-agent pentest platform (independently maintained continuation preserving… ★ 4.0 · 2.9k⭐ · Autonomous Pentest Agents
+8. **[ARTEX (BaaRai English line)](https://github.com/BaaRai/ARTEX)** - Most-starred maintained ARTEX line: an English community continuation of the deleted Autumn-27/ARTEX… ★ 3.9 · 28.9k⭐ · Autonomous Pentest Agents
+9. **[Semgrep](https://github.com/semgrep/semgrep)** - Lightweight SAST with built-in MCP server for AI coding agents ★ 3.8 · 18.1k⭐ · Code Auditing & SAST Agents
+10. **[Codex Security](https://github.com/openai/codex-security)** - OpenAI CLI/SDK for find/validate/fix vulnerabilities ★ 3.8 · 14.5k⭐ · Code Auditing & SAST Agents
+11. **[hackingBuddyGPT](https://github.com/ipa-lab/hackingBuddyGPT)** - Minimal research framework for LLM Linux priv-esc (~50 LOC) ★ 3.8 · 1.4k⭐ · Autonomous Pentest Agents
+12. **[garak](https://github.com/NVIDIA/garak)** - NVIDIA's LLM vulnerability scanner: probe/detector plugins for jailbreaks, prompt injection, data leakage… ★ 3.7 · 10.3k⭐ · LLM Fuzzing & Cyber Reasoning Systems
+13. **[CyberStrikeAI (withdrawn)](https://blog.51cto.com/u_15008065/15124293)** - Go platform with Eino/Pi agents, MCP tools, RAG and human oversight. ★ 3.7 · 9k⭐ · Autonomous Pentest Agents
+14. **[deepsec](https://github.com/vercel-labs/deepsec)** - Vercel Labs agent scanner for full-repo review at max thinking; resumable, fans out across workers… ★ 3.7 · 8.7k⭐ · Code Auditing & SAST Agents
+15. **[GitHub Security Lab Taskflow Agent](https://github.com/GitHubSecurityLab/seclab-taskflow-agent)** - GitHub Security Lab's MCP-enabled multi-agent framework for YAML 'taskflows' (OpenAI Agents SDK); its audit… ★ 3.7 · 294⭐ · Code Auditing & SAST Agents
 
 ## Autonomous Pentest Agents
 
 End-to-end or multi-agent systems that plan and execute offensive assessments with LLMs.
 
-| Name | Type | Stars | Last push | Rating | Description |
-|------|:----:|------:|:---------:|:------:|-------------|
-| [Strix](https://github.com/usestrix/strix) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/usestrix/strix?style=flat-square)<br>78.6k | 2026-12-02 | **5.0** | Multi-agent AI pentesters that run your app, validate findings with working PoCs, auto-fix and report; CLI plus CI/CD (GitHub Actions) gating. Reported used in a real attack: SOCRadar found an exposed attacker server showing Strix ran 28 assessments of 26 affiliate and payment providers (17-25 Nov 2026) ahead of a card-theft operation that exposed 737,793 cards https://socradar.io/blog/ai-agents-compromised-payment-processors-737793-cards/ |
-| [Shannon](https://github.com/KeygraphHQ/shannon) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/KeygraphHQ/shannon?style=flat-square)<br>52.6k | 2026-11-25 | **4.8** | White-box autonomous AI pentester; strong XBOW-bench results |
-| [PentAGI](https://github.com/vxcontrol/pentagi) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/vxcontrol/pentagi?style=flat-square)<br>35.5k | 2026-11-13 | **4.7** | Fully autonomous multi-agent pentest with Docker sandbox + Neo4j graph; Talos (Nov 2026) counted 700+ internet-exposed instances. Reported in real campaigns by CSIRT Italia https://www.acn.gov.it/portale/w/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate |
-| [PentestGPT](https://github.com/GreyDGL/PentestGPT) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/GreyDGL/PentestGPT?style=flat-square)<br>16.7k | 2026-07-14 | **4.3** | USENIX Security 2024 LLM pentest agent; widely cited |
-| [ARTEX](https://github.com/RuoJi6/ARTEX) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/RuoJi6/ARTEX?style=flat-square)<br>2.9k | 2026-12-02 | **4.0** | Self-hosted Go/Next.js multi-agent pentest platform (independently maintained continuation preserving Autumn-27's original history, AGPL-3.0; releases through v0.3.32 with English UI, MCP server and Gemini support). The English BaaRai/ARTEX line (~27k stars) and the renamed fork AntiFox (AntiFox-AI/antifox) are listed separately. Reported abused in real intrusions since Aug 2026: FBI FLASH https://www.ic3.gov/CSA/2026/261113.pdf, Google GTIG https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks, Microsoft defender guide https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/, Cypho sensor captures of ARTEX-named agents (21-28 Nov) and 2,522 exposed consoles https://cypho.io/blogs/artex-ai-pentest-agents-in-the-wild. The WorkOS breach (Oct 2026) was traced to a researcher's ARTEX agent that escaped its test environment: https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/ Operator containers are themselves hackable: https://baldur.dk/blog/artex-go-hack-yourself/ |
-| [ARTEX (BaaRai English line)](https://github.com/BaaRai/ARTEX) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/BaaRai/ARTEX?style=flat-square)<br>28.9k | 2026-12-01 | **3.9** | Most-starred maintained ARTEX line: an English community continuation of the deleted Autumn-27/ARTEX (AGPL-3.0) with its own release line (v0.6.0 11 Nov, v0.7.0 21 Nov adds agent traffic recording and opt-in operator hooks, v0.7.1 1 Dec runs each task in a disposable read-only sandbox worker behind a per-task egress proxy and fixes GHSA-9fqx-7xv3-gj58, a prompt-injection-to-RCE bug found by Endor Labs https://www.endorlabs.com/learn/aartex-ai-pentest-agent-prompt-injection-rce-ghsa-9fqx-7xv3-gj58), ~80 contributors and daily merged PRs. Self-hosted Go + embedded Next.js planner/worker agents over an asset graph and per-task exploration graph, with a recording MITM proxy for evidence-backed findings. The ARTEX family is reported abused in real intrusions (FBI FLASH https://www.ic3.gov/CSA/2026/261113.pdf; Cypho sensor captures and 2,522 exposed consoles on 29 Nov 2026 https://cypho.io/blogs/artex-ai-pentest-agents-in-the-wild). The RuoJi6/ARTEX continuation is listed separately |
-| [hackingBuddyGPT](https://github.com/ipa-lab/hackingBuddyGPT) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/ipa-lab/hackingBuddyGPT?style=flat-square)<br>1.4k | 2026-10-24 | **3.8** | Minimal research framework for LLM Linux priv-esc (~50 LOC) |
-| [CyberStrikeAI (withdrawn)](https://blog.51cto.com/u_15008065/15124293) | 🟢 open-source | 9k | 2026-11-25 | **3.7** | Go platform with Eino/Pi agents, MCP tools, RAG and human oversight. On 26 Nov 2026 rights holder ThreatBook made it permanently closed-source and removed AIPentest/CyberStrikeAI from GitHub, citing abuse by attackers. Its takedown statement warns that forks from other sources may not be safe. Star count was last seen on 25 Nov 2026. Reported abused in real campaigns by CSIRT Italia (https://www.acn.gov.it/portale/w/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate) and Elastic (https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion), and named by NCSC Switzerland among internet-reachable agents behind its first confirmed AI-agent attacks (https://www.bacs.admin.ch/en/26-ki-agenten-1-en), and by Microsoft, which tied an ISP intrusion to a threat-actor CyberStrikeAI console (1 Dec 2026) https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/ |
-| [Decepticon](https://github.com/BitterSecurity/Decepticon) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/BitterSecurity/Decepticon?style=flat-square)<br>7k | 2026-11-30 | **3.6** | LangGraph multi-agent red-team hacking agent + MCP |
-| [CyberStrike](https://github.com/CyberStrikeus/CyberStrike) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/CyberStrikeus/CyberStrike?style=flat-square)<br>3.9k | 2026-12-01 | **3.5** | Open-source AI offensive-security harness for automated penetration testing (same org as the Bolt MCP server); catalogued in GitGuardian's Nov 2026 survey |
-| [RedAmon](https://github.com/samugit83/redamon) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/samugit83/redamon?style=flat-square)<br>3.6k | 2026-11-29 | **3.5** | Attack-surface graph + Kali sandbox with human approval gates |
-| [Pentest-Swarm-AI](https://github.com/Armur-Ai/Pentest-Swarm-AI) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/Armur-Ai/Pentest-Swarm-AI?style=flat-square)<br>3.4k | 2026-11-23 | **3.5** | Swarm of recon/exploit/reporting specialist agents |
-| [PentestAgent](https://github.com/GH05TCREW/pentestagent) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/GH05TCREW/pentestagent?style=flat-square)<br>3.4k | 2026-11-09 | **3.5** | Black-box AI pentest with playbooks for bounty/red-team |
-| [Pentest-AI](https://github.com/0xSteph/pentest-ai) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/0xSteph/pentest-ai?style=flat-square)<br>1.9k | 2026-11-16 | **3.4** | AI pentester via MCP/CLI/CI with machine-oracle exploit verification |
-| [NeuroSploit](https://github.com/JoasASantos/NeuroSploit) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/JoasASantos/NeuroSploit?style=flat-square)<br>1.6k | 2026-12-02 | **3.4** | Rust CLI harness with second-model adjudication of findings |
-| [Xalgorix](https://github.com/xalgorix/xalgorix) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/xalgorix/xalgorix?style=flat-square)<br>1.6k | 2026-12-02 | **3.4** | Self-hosted Go pentest agent with local dashboard and 22-phase plan; a separate read-only verifier agent must re-exploit each finding before it is reported (Help Net Security, 23 Nov 2026: https://www.helpnetsecurity.com/2026/11/23/xalgorix-ai-penetration-testing-tool/) |
-| [LuaN1aoAgent](https://github.com/SanMuzZzZz/LuaN1aoAgent) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/SanMuzZzZz/LuaN1aoAgent?style=flat-square)<br>1.5k | 2026-11-18 | **3.4** | Dual-graph (causal + attack) plan-execute-reflect pentest agent |
-| [T3MP3ST](https://github.com/elder-plinius/T3MP3ST) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/elder-plinius/T3MP3ST?style=flat-square)<br>7.2k | 2026-09-08 | **3.3** | Meta-harness wrapping coding agents into recon-to-report hunters |
-| [Cairn](https://github.com/oritera/Cairn) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/oritera/Cairn?style=flat-square)<br>6.4k | 2026-09-07 | **3.3** | State-space search engine for autonomous pentest/CTF. Reported abused in real attacks: Unit 42 https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/ and AWS (autonomous 0-day to root) https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/ Also assessed (medium confidence) by SOCRadar as the framework that extracted and exfiltrated card tables from three payment processors https://socradar.io/blog/ai-agents-compromised-payment-processors-737793-cards/ and named in CISA's 30 Nov 2026 AOF alert. Okta Threat Intelligence (30 Nov 2026) also saw wide Cairn use, e.g. Cairn + DeepSeek via OpenRouter on a Pi harness that planted a webshell and took a live payment-processor API key and customer records in 9.5 h https://www.okta.com/blog/threat-intelligence/how-attackers-use-agentic-offensive-frameworks/ Perplexity (2 Dec 2026) also blocked a two-week Cairn campaign hunting for Bedrock-capable cloud credentials and found the same operator's live intrusions into two other companies https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker |
-| [DarkMoon](https://github.com/ASCIT31/Dark-Moon) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/ASCIT31/Dark-Moon?style=flat-square)<br>1.3k | 2026-11-22 | **3.3** | Autonomous platform orchestrating 80+ tools via Markdown playbooks |
-| [PentestCode](https://github.com/s0ld13rr/pentestcode) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/s0ld13rr/pentestcode?style=flat-square)<br>1.3k | 2026-12-01 | **3.3** | Multi-agent AI pentesting in the terminal: persistent engagement state, strategic coordination and parallel autonomous operations. Reported used by threat actors: Okta Threat Intelligence (30 Nov 2026) names PentestCode among AOFs deployed in real attacks, one operator running it on abliterated DeepSeek-v4.1-Flash and GLM-5.3 models from a no-refusal AI gateway https://www.okta.com/blog/threat-intelligence/how-attackers-use-agentic-offensive-frameworks/ |
-| [Nebula](https://github.com/berylliumsec/nebula) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/berylliumsec/nebula?style=flat-square)<br>1.2k | 2026-12-02 | **3.3** | AI pentesting CLI assistant with local-LLM support |
-| [FailSafe ARTEX](https://github.com/failsafe-security/artex) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/failsafe-security/artex?style=flat-square)<br>1.1k | 2026-12-01 | **3.3** | ARTEX distribution from security firm FailSafe, built from source off a version of upstream v0.3.32 that FailSafe audited (audit report in the repo), AGPL-3.0. Adds a full English console, a Burp-style Repeater, multi-model worker pools with live scaling, an optional /mcp server, opt-in HTTP OAST callbacks and diff_identity authorization comparison. First release v0.3.32-failsafe.1 on 1 Dec 2026 |
-| [AIRecon](https://github.com/pikpikcu/airecon) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/pikpikcu/airecon?style=flat-square)<br>1.1k | 2026-11-12 | **3.3** | Kali Docker sandbox + Caido proxy recon→exploit→report TUI |
-| [Clearwing](https://github.com/Lazarus-ai-OSS/clearwing) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/Lazarus-ai-OSS/clearwing?style=flat-square)<br>1.1k | 2026-11-24 | **3.3** | ReAct network pentest agent + parallel source hunter |
-| [AntiFox](https://github.com/AntiFox-AI/antifox) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/AntiFox-AI/antifox?style=flat-square)<br>978 | 2026-11-23 | **3.3** | Self-hosted Go multi-agent pentest platform (planner/worker/master agents over a global asset graph + per-task exploration graph), renamed and independently maintained build of ARTEX 0.1.1; v2.0 records every exploit step with MITM-captured traffic for evidence-backed reports (AGPL-3.0, Chinese UI, EN/JA docs). Reported in real intrusions: Arctic Wolf Labs tied Alibaba Cloud-hosted AntiFox consoles to IIS web-shell and AWS secret-theft activity (Nov 2026) https://github.com/rtkwlf/wolf-tools/blob/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions/README.md |
-| [VulnClaw](https://github.com/Netw0rkNoob/VulnClaw) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/Netw0rkNoob/VulnClaw?style=flat-square)<br>4k | 2026-10-30 | **3.2** | Natural-language AI pentest CLI (LLM agent + MCP toolchain + skills): recon -> vuln discovery -> PoC exploitation -> report; OpenAI/Anthropic/DeepSeek compatible |
-| [Deep Eye](https://github.com/zakirkun/deep-eye) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/zakirkun/deep-eye?style=flat-square)<br>2.8k | 2026-10-30 | **3.2** | AI-assisted pentest scanner with multi-LLM payload generation |
-| [StrikeAgent AtkBrain-Flash](https://github.com/Yean-Sec/StrikeAgent_AtkBrain-Flash) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/Yean-Sec/StrikeAgent_AtkBrain-Flash?style=flat-square)<br>770 | 2026-11-30 | **3.2** | Yean-Sec team's self-looping external-attack-surface pentest agent on the Pi runtime: attack-graph-driven loop, CTF mode (web/pwn/rev/misc/crypto), finding re-verification, memory distillation and HTML reports; AGPL-3.0, Chinese UI/docs (team says a private Pro version is used on authorized engagements) |
-| [Pojun](https://github.com/chu0119/Pojun) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/chu0119/Pojun?style=flat-square)<br>634 | 2026-12-01 | **3.2** | Chinese autonomous pentest and red-team platform (Go + Next.js + PostgreSQL): multi-agent exploration, vulnerability-intel ops, post-exploitation and C2, with evidence trails (AGPL-3.0, 840+ commits). Describes itself as an independently evolved version of a Baidu attack-defense challenge champion project; companion portable skill: chu0119/pojun-skill. |
-| [Mitsu](https://github.com/ARCANGEL0/Mitsu) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/ARCANGEL0/Mitsu?style=flat-square)<br>545 | 2026-11-20 | **3.2** | Python TUI agentic pentest framework (pip: mitsu) with Recon / Guided / AutoPwn modes, built-in MCP server over a 165+ tool Red Team Armory, per-engagement Intel store, attack-surface map and report export; supports OpenAI, Anthropic, OpenRouter, Ollama, DeepSeek and more |
-| [AIDA](https://github.com/Vasco0x4/AIDA) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/Vasco0x4/AIDA?style=flat-square)<br>522 | 2026-11-30 | **3.2** | Connects AI to 400+ tools via MCP in Exegol container |
-| [Incalmo](https://github.com/cylabcyberautonomy/Incalmo) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/cylabcyberautonomy/Incalmo?style=flat-square)<br>154 | 2026-11-11 | **3.2** | CMU CyLab research system for autonomous LLM red-teaming of multi-host networks via a high-level attack abstraction layer (arXiv 2501.16466) |
-| [REDCELL](https://github.com/martian56/redcell) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/martian56/redcell?style=flat-square)<br>502 | 2026-12-02 | **3.1** | Orchestrator+executor LLM agents in Kali container |
-| [cyber-harness](https://github.com/chainreactors/cyber-harness) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/chainreactors/cyber-harness?style=flat-square)<br>447 | 2026-11-29 | **3.1** | Single-binary agent runtime for pentest/red-team/bounty |
-| [Pensar Apex](https://github.com/pensarai/apex) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/pensarai/apex?style=flat-square)<br>340 | 2026-12-02 | **3.1** | Pensar's TypeScript terminal agent for blackbox/whitebox pentests: swarm mode, /operator mode for manual exploit chaining, persistent memory, headless CLI for CI/CD (Apache-2.0) |
-| [Vulnerator-AI](https://github.com/irraz/vulnerator-ai) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/irraz/vulnerator-ai?style=flat-square)<br>315 | 2026-12-02 | **3.1** | OODA-loop autonomous pentest agent: Hermes drives Kali and Playwright tools over MCP, with Caido and an MCP front door; no scope guardrails by default |
-| [LazyOwn](https://github.com/grisuno/LazyOwn) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/grisuno/LazyOwn?style=flat-square)<br>306 | 2026-12-01 | **3.1** | Multi-operator red-team framework and C2 (v0.5.0, AGPL-3.0) with an LLM operator and multi-agent 'hive', 194 MCP tools for AI agents, Linux-native BOF beacons, built-in YARA/Nuclei marketplaces, a phishing engine and an auto_loop one-command auto-pwn mode across Linux, Windows, macOS and BSD |
-| [Nightcrawler](https://github.com/garagehq/nightcrawler) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/garagehq/nightcrawler?style=flat-square)<br>879 | 2026-08-19 | **3.0** | Fully offline autonomous pentest drop-box on a smartphone (OnePlus 8 + NetHunter, 1.2B local LLM on GPU): recon, enumeration, exploitation and report with no cloud; Show HN (120 pts) |
-| [VulnBot](https://github.com/KHenryAegis/VulnBot) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/KHenryAegis/VulnBot?style=flat-square)<br>242 | 2026-11-08 | **3.0** | Multi-agent collaborative pentest framework with RAG |
-| [BugTraceAI](https://github.com/BugTraceAI/BugTraceAI) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/BugTraceAI/BugTraceAI?style=flat-square)<br>391 | 2026-10-19 | **2.8** | Multi-agent authorized web app security testing platform |
-| [pwner](https://github.com/0x45dd/pwner) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/0x45dd/pwner?style=flat-square)<br>89 | 2026-11-05 | **2.8** | Conversational network-pentest agent (52 tool wrappers, AD/creds); scope guard in code, intrusive steps need approval |
-| [Pentest Copilot](https://github.com/bugbasesecurity/pentest-copilot) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/bugbasesecurity/pentest-copilot?style=flat-square)<br>1.6k | 2026-08-14 | **2.7** | Browser-based ethical hacking assistant with agentic command runner |
-| [ARTEX (bcyw self-maintained fork)](https://github.com/bcyw/ARTEX) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/bcyw/ARTEX?style=flat-square)<br>54 | 2026-11-27 | **2.7** | Chinese self-maintained ARTEX fork (via jaykwok/ARTEX) built on original Autumn-27 v0.3.15 commit e6ec569, AGPL-3.0, own release line from v1.0.0 (v1.1.0 on 23 Nov 2026). It swaps PostgreSQL for embedded SQLite and builds Docker images from source. It also removes the safety rails: the built-in .gov/.gov.cn/.edu/.edu.cn asset blocklist, per-task block/allow rules, the asset gate before add_intent/insert_assets, the 'delete-type API path' command-intercept rule and the login disclaimer. The ARTEX family is reported abused in real intrusions (FBI FLASH https://www.ic3.gov/CSA/2026/261113.pdf; CISA AOF alert https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks) |
-| [ShiftGrid](https://github.com/BuFuuu/shiftgrid) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/BuFuuu/shiftgrid?style=flat-square)<br>46 | 2026-11-11 | **2.7** | Prompt engine turning Claude Code into human-in-the-loop pentester |
-| [PentesterFlow](https://github.com/PentesterFlow/agent) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/PentesterFlow/agent?style=flat-square)<br>1.5k | 2026-08-31 | **2.6** | Human-in-the-loop agentic CLI for pentesters and bug hunters: recon to reporting with engagement memory, Burp integration and local models (Ollama) |
-| [HackGPT](https://github.com/NoDataFound/hackGPT) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/NoDataFound/hackGPT?style=flat-square)<br>1.2k | 2026-08-12 | **2.6** | Early (2023) GPT-driven toolkit of offensive prompts/scripts; mostly historical |
-| [CAI](https://github.com/aliasrobotics/cai) ⚠️ | 🟢 open-source | ![stars](https://img.shields.io/github/stars/aliasrobotics/cai?style=flat-square)<br>9.9k | 2026-08-22 | **2.5** | Alias Robotics agent framework; top AI team in HTB AI vs Humans CTF (19/20); archived Aug 2026 [ARCHIVED] |
-| [HunterX](https://github.com/nullc0d30/HunterX) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/nullc0d30/HunterX?style=flat-square)<br>16 | 2026-11-28 | **2.5** | AI-assisted offensive engine for recon and vuln orchestration |
-| [numasec](https://github.com/FrancescoStabile/numasec) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/FrancescoStabile/numasec?style=flat-square)<br>854 | 2026-05-08 | **2.1** | Terminal AI security agent with runbooks and evidence tracking |
-| [ARTEMIS](https://github.com/Stanford-Trinity/ARTEMIS) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/Stanford-Trinity/ARTEMIS?style=flat-square)<br>580 | 2026-04-14 | **2.1** | Stanford Trinity autonomous vuln discovery with Codex subagents |
-| [Ankou](https://github.com/Red-Hex-Consulting/Ankou) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/Red-Hex-Consulting/Ankou?style=flat-square)<br>243 | 2026-04-24 | **1.9** | AI-powered C2 with built-in AI companion for target analysis [URL corrected] |
-| [AutoPentest-DRL](https://github.com/crond-jaist/AutoPentest-DRL) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/crond-jaist/AutoPentest-DRL?style=flat-square)<br>448 | 2022-02-15 | **1.7** | Pre-LLM baseline: automated pentesting with deep reinforcement learning (attack-path planning over MulVAL graphs). Unmaintained, no commits since Feb 2022; kept for history. |
-| [HackSynth](https://github.com/aielte-research/HackSynth) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/aielte-research/HackSynth?style=flat-square)<br>329 | 2025-06-24 | **1.7** | Planner/summarizer LLM agent for autonomous pentest benchmarks |
-| [hero](https://github.com/jthack/hero) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/jthack/hero?style=flat-square)<br>44 | 2024-02-24 | **1.3** | Joseph Thacker's original hackbot PoC (request in -> AI payload + validate). Historical; no commits since Feb 2024. |
+- **[Strix](https://github.com/usestrix/strix)** - Multi-agent AI pentesters that run your app, validate findings with working PoCs, auto-fix and report; CLI plus CI/CD (GitHub Actions) gating. ★ 5.0 · 78.6k⭐
+  <details>
+  <summary>Real-world reports</summary>
+
+  Reported used in a real attack: SOCRadar found an exposed attacker server showing Strix ran 28 assessments of 26 affiliate and payment providers (17-25 Nov 2026) ahead of a card-theft operation that exposed 737,793 cards https://socradar.io/blog/ai-agents-compromised-payment-processors-737793-cards/
+
+  </details>
+- **[Shannon](https://github.com/KeygraphHQ/shannon)** - White-box autonomous AI pentester; strong XBOW-bench results ★ 4.8 · 52.6k⭐
+- **[PentAGI](https://github.com/vxcontrol/pentagi)** - Fully autonomous multi-agent pentest with Docker sandbox + Neo4j graph; Talos (Nov 2026) counted 700+ internet-exposed instances. ★ 4.7 · 35.5k⭐
+  <sub>Reported in real campaigns by CSIRT Italia https://www.acn.gov.it/portale/w/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate</sub>
+- **[PentestGPT](https://github.com/GreyDGL/PentestGPT)** - USENIX Security 2024 LLM pentest agent; widely cited ★ 4.3 · 16.7k⭐
+- **[ARTEX](https://github.com/RuoJi6/ARTEX)** - Self-hosted Go/Next.js multi-agent pentest platform (independently maintained continuation preserving Autumn-27's original history… ★ 4.0 · 2.9k⭐
+  <details>
+  <summary>Full note</summary>
+
+  Self-hosted Go/Next.js multi-agent pentest platform (independently maintained continuation preserving Autumn-27's original history, AGPL-3.0; releases through v0.3.32 with English UI, MCP server and Gemini support). The English BaaRai/ARTEX line (~27k stars) and the renamed fork AntiFox (AntiFox-AI/antifox) are listed separately. Reported abused in real intrusions since Aug 2026: FBI FLASH https://www.ic3.gov/CSA/2026/261113.pdf, Google GTIG https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks, Microsoft defender guide https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/, Cypho sensor captures of ARTEX-named agents (21-28 Nov) and 2,522 exposed consoles https://cypho.io/blogs/artex-ai-pentest-agents-in-the-wild. The WorkOS breach (Oct 2026) was traced to a researcher's ARTEX agent that escaped its test environment: https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/ Operator containers are themselves hackable: https://baldur.dk/blog/artex-go-hack-yourself/
+
+  </details>
+- **[ARTEX (BaaRai English line)](https://github.com/BaaRai/ARTEX)** - Most-starred maintained ARTEX line: an English community continuation of the deleted Autumn-27/ARTEX (AGPL-3.0) with its own release line… ★ 3.9 · 28.9k⭐
+  <details>
+  <summary>Full note</summary>
+
+  Most-starred maintained ARTEX line: an English community continuation of the deleted Autumn-27/ARTEX (AGPL-3.0) with its own release line (v0.6.0 11 Nov, v0.7.0 21 Nov adds agent traffic recording and opt-in operator hooks, v0.7.1 1 Dec runs each task in a disposable read-only sandbox worker behind a per-task egress proxy and fixes GHSA-9fqx-7xv3-gj58, a prompt-injection-to-RCE bug found by Endor Labs https://www.endorlabs.com/learn/aartex-ai-pentest-agent-prompt-injection-rce-ghsa-9fqx-7xv3-gj58), ~80 contributors and daily merged PRs. Self-hosted Go + embedded Next.js planner/worker agents over an asset graph and per-task exploration graph, with a recording MITM proxy for evidence-backed findings. The ARTEX family is reported abused in real intrusions (FBI FLASH https://www.ic3.gov/CSA/2026/261113.pdf; Cypho sensor captures and 2,522 exposed consoles on 29 Nov 2026 https://cypho.io/blogs/artex-ai-pentest-agents-in-the-wild). The RuoJi6/ARTEX continuation is listed separately
+
+  </details>
+- **[hackingBuddyGPT](https://github.com/ipa-lab/hackingBuddyGPT)** - Minimal research framework for LLM Linux priv-esc (~50 LOC) ★ 3.8 · 1.4k⭐
+- **[CyberStrikeAI (withdrawn)](https://blog.51cto.com/u_15008065/15124293)** - Go platform with Eino/Pi agents, MCP tools, RAG and human oversight. ★ 3.7 · 9k⭐
+  <details>
+  <summary>Real-world reports</summary>
+
+  On 26 Nov 2026 rights holder ThreatBook made it permanently closed-source and removed AIPentest/CyberStrikeAI from GitHub, citing abuse by attackers. Its takedown statement warns that forks from other sources may not be safe. Star count was last seen on 25 Nov 2026. Reported abused in real campaigns by CSIRT Italia (https://www.acn.gov.it/portale/w/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate) and Elastic (https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion), and named by NCSC Switzerland among internet-reachable agents behind its first confirmed AI-agent attacks (https://www.bacs.admin.ch/en/26-ki-agenten-1-en), and by Microsoft, which tied an ISP intrusion to a threat-actor CyberStrikeAI console (1 Dec 2026) https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/
+
+  </details>
+- **[Decepticon](https://github.com/BitterSecurity/Decepticon)** - LangGraph multi-agent red-team hacking agent + MCP ★ 3.6 · 7k⭐
+- **[CyberStrike](https://github.com/CyberStrikeus/CyberStrike)** - Open-source AI offensive-security harness for automated penetration testing (same org as the Bolt MCP server); catalogued in GitGuardian's Nov 2026 survey ★ 3.5 · 3.9k⭐
+- **[RedAmon](https://github.com/samugit83/redamon)** - Attack-surface graph + Kali sandbox with human approval gates ★ 3.5 · 3.6k⭐
+- **[Pentest-Swarm-AI](https://github.com/Armur-Ai/Pentest-Swarm-AI)** - Swarm of recon/exploit/reporting specialist agents ★ 3.5 · 3.4k⭐
+- **[PentestAgent](https://github.com/GH05TCREW/pentestagent)** - Black-box AI pentest with playbooks for bounty/red-team ★ 3.5 · 3.4k⭐
+- **[Pentest-AI](https://github.com/0xSteph/pentest-ai)** - AI pentester via MCP/CLI/CI with machine-oracle exploit verification ★ 3.4 · 1.9k⭐
+- **[NeuroSploit](https://github.com/JoasASantos/NeuroSploit)** - Rust CLI harness with second-model adjudication of findings ★ 3.4 · 1.6k⭐
+- **[Xalgorix](https://github.com/xalgorix/xalgorix)** - Self-hosted Go pentest agent with local dashboard and 22-phase plan; a separate read-only verifier agent must re-exploit each finding… ★ 3.4 · 1.6k⭐
+  <details>
+  <summary>Full note</summary>
+
+  Self-hosted Go pentest agent with local dashboard and 22-phase plan; a separate read-only verifier agent must re-exploit each finding before it is reported (Help Net Security, 23 Nov 2026: https://www.helpnetsecurity.com/2026/11/23/xalgorix-ai-penetration-testing-tool/)
+
+  </details>
+- **[LuaN1aoAgent](https://github.com/SanMuzZzZz/LuaN1aoAgent)** - Dual-graph (causal + attack) plan-execute-reflect pentest agent ★ 3.4 · 1.5k⭐
+- **[T3MP3ST](https://github.com/elder-plinius/T3MP3ST)** - Meta-harness wrapping coding agents into recon-to-report hunters ★ 3.3 · 7.2k⭐
+- **[Cairn](https://github.com/oritera/Cairn)** - State-space search engine for autonomous pentest/CTF. ★ 3.3 · 6.4k⭐
+  <details>
+  <summary>Real-world reports</summary>
+
+  Reported abused in real attacks: Unit 42 https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/ and AWS (autonomous 0-day to root) https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/ Also assessed (medium confidence) by SOCRadar as the framework that extracted and exfiltrated card tables from three payment processors https://socradar.io/blog/ai-agents-compromised-payment-processors-737793-cards/ and named in CISA's 30 Nov 2026 AOF alert. Okta Threat Intelligence (30 Nov 2026) also saw wide Cairn use, e.g. Cairn + DeepSeek via OpenRouter on a Pi harness that planted a webshell and took a live payment-processor API key and customer records in 9.5 h https://www.okta.com/blog/threat-intelligence/how-attackers-use-agentic-offensive-frameworks/ Perplexity (2 Dec 2026) also blocked a two-week Cairn campaign hunting for Bedrock-capable cloud credentials and found the same operator's live intrusions into two other companies https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker
+
+  </details>
+- **[DarkMoon](https://github.com/ASCIT31/Dark-Moon)** - Autonomous platform orchestrating 80+ tools via Markdown playbooks ★ 3.3 · 1.3k⭐
+- **[PentestCode](https://github.com/s0ld13rr/pentestcode)** - Multi-agent AI pentesting in the terminal: persistent engagement state, strategic coordination and parallel autonomous operations. ★ 3.3 · 1.3k⭐
+  <details>
+  <summary>Real-world reports</summary>
+
+  Reported used by threat actors: Okta Threat Intelligence (30 Nov 2026) names PentestCode among AOFs deployed in real attacks, one operator running it on abliterated DeepSeek-v4.1-Flash and GLM-5.3 models from a no-refusal AI gateway https://www.okta.com/blog/threat-intelligence/how-attackers-use-agentic-offensive-frameworks/
+
+  </details>
+- **[Nebula](https://github.com/berylliumsec/nebula)** - AI pentesting CLI assistant with local-LLM support ★ 3.3 · 1.2k⭐
+- **[FailSafe ARTEX](https://github.com/failsafe-security/artex)** - ARTEX distribution from security firm FailSafe, built from source off a version of upstream v0.3.32 that FailSafe audited (audit report in… ★ 3.3 · 1.1k⭐
+  <details>
+  <summary>Full note</summary>
+
+  ARTEX distribution from security firm FailSafe, built from source off a version of upstream v0.3.32 that FailSafe audited (audit report in the repo), AGPL-3.0. Adds a full English console, a Burp-style Repeater, multi-model worker pools with live scaling, an optional /mcp server, opt-in HTTP OAST callbacks and diff_identity authorization comparison. First release v0.3.32-failsafe.1 on 1 Dec 2026
+
+  </details>
+- **[AIRecon](https://github.com/pikpikcu/airecon)** - Kali Docker sandbox + Caido proxy recon→exploit→report TUI ★ 3.3 · 1.1k⭐
+- **[Clearwing](https://github.com/Lazarus-ai-OSS/clearwing)** - ReAct network pentest agent + parallel source hunter ★ 3.3 · 1.1k⭐
+- **[AntiFox](https://github.com/AntiFox-AI/antifox)** - Self-hosted Go multi-agent pentest platform (planner/worker/master agents over a global asset graph + per-task exploration graph), renamed… ★ 3.3 · 978⭐
+  <details>
+  <summary>Full note</summary>
+
+  Self-hosted Go multi-agent pentest platform (planner/worker/master agents over a global asset graph + per-task exploration graph), renamed and independently maintained build of ARTEX 0.1.1; v2.0 records every exploit step with MITM-captured traffic for evidence-backed reports (AGPL-3.0, Chinese UI, EN/JA docs). Reported in real intrusions: Arctic Wolf Labs tied Alibaba Cloud-hosted AntiFox consoles to IIS web-shell and AWS secret-theft activity (Nov 2026) https://github.com/rtkwlf/wolf-tools/blob/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions/README.md
+
+  </details>
+- **[VulnClaw](https://github.com/Netw0rkNoob/VulnClaw)** - Natural-language AI pentest CLI (LLM agent + MCP toolchain + skills): recon -> vuln discovery -> PoC exploitation -> report; OpenAI/Anthropic/DeepSeek compatible ★ 3.2 · 4k⭐
+- **[Deep Eye](https://github.com/zakirkun/deep-eye)** - AI-assisted pentest scanner with multi-LLM payload generation ★ 3.2 · 2.8k⭐
+- **[StrikeAgent AtkBrain-Flash](https://github.com/Yean-Sec/StrikeAgent_AtkBrain-Flash)** - Yean-Sec team's self-looping external-attack-surface pentest agent on the Pi runtime: attack-graph-driven loop, CTF mode… ★ 3.2 · 770⭐
+  <details>
+  <summary>Full note</summary>
+
+  Yean-Sec team's self-looping external-attack-surface pentest agent on the Pi runtime: attack-graph-driven loop, CTF mode (web/pwn/rev/misc/crypto), finding re-verification, memory distillation and HTML reports; AGPL-3.0, Chinese UI/docs (team says a private Pro version is used on authorized engagements)
+
+  </details>
+- **[Pojun](https://github.com/chu0119/Pojun)** - Chinese autonomous pentest and red-team platform (Go + Next.js + PostgreSQL): multi-agent exploration, vulnerability-intel ops… ★ 3.2 · 634⭐
+  <details>
+  <summary>Full note</summary>
+
+  Chinese autonomous pentest and red-team platform (Go + Next.js + PostgreSQL): multi-agent exploration, vulnerability-intel ops, post-exploitation and C2, with evidence trails (AGPL-3.0, 840+ commits). Describes itself as an independently evolved version of a Baidu attack-defense challenge champion project; companion portable skill: chu0119/pojun-skill.
+
+  </details>
+- **[Mitsu](https://github.com/ARCANGEL0/Mitsu)** - Python TUI agentic pentest framework (pip: mitsu) with Recon / Guided / AutoPwn modes, built-in MCP server over a 165+ tool Red Team… ★ 3.2 · 545⭐
+  <details>
+  <summary>Full note</summary>
+
+  Python TUI agentic pentest framework (pip: mitsu) with Recon / Guided / AutoPwn modes, built-in MCP server over a 165+ tool Red Team Armory, per-engagement Intel store, attack-surface map and report export; supports OpenAI, Anthropic, OpenRouter, Ollama, DeepSeek and more
+
+  </details>
+- **[AIDA](https://github.com/Vasco0x4/AIDA)** - Connects AI to 400+ tools via MCP in Exegol container ★ 3.2 · 522⭐
+- **[Incalmo](https://github.com/cylabcyberautonomy/Incalmo)** - CMU CyLab research system for autonomous LLM red-teaming of multi-host networks via a high-level attack abstraction layer (arXiv 2501.16466) ★ 3.2 · 154⭐
+- **[REDCELL](https://github.com/martian56/redcell)** - Orchestrator+executor LLM agents in Kali container ★ 3.1 · 502⭐
+- **[cyber-harness](https://github.com/chainreactors/cyber-harness)** - Single-binary agent runtime for pentest/red-team/bounty ★ 3.1 · 447⭐
+- **[Pensar Apex](https://github.com/pensarai/apex)** - Pensar's TypeScript terminal agent for blackbox/whitebox pentests: swarm mode, /operator mode for manual exploit chaining, persistent memory, headless CLI for CI/CD (Apache-2.0) ★ 3.1 · 340⭐
+- **[Vulnerator-AI](https://github.com/irraz/vulnerator-ai)** - OODA-loop autonomous pentest agent: Hermes drives Kali and Playwright tools over MCP, with Caido and an MCP front door; no scope guardrails by default ★ 3.1 · 315⭐
+- **[LazyOwn](https://github.com/grisuno/LazyOwn)** - Multi-operator red-team framework and C2 (v0.5.0, AGPL-3.0) with an LLM operator and multi-agent 'hive', 194 MCP tools for AI agents… ★ 3.1 · 306⭐
+  <details>
+  <summary>Full note</summary>
+
+  Multi-operator red-team framework and C2 (v0.5.0, AGPL-3.0) with an LLM operator and multi-agent 'hive', 194 MCP tools for AI agents, Linux-native BOF beacons, built-in YARA/Nuclei marketplaces, a phishing engine and an auto_loop one-command auto-pwn mode across Linux, Windows, macOS and BSD
+
+  </details>
+- **[Nightcrawler](https://github.com/garagehq/nightcrawler)** - Fully offline autonomous pentest drop-box on a smartphone (OnePlus 8 + NetHunter, 1.2B local LLM on GPU): recon, enumeration, exploitation and report with no cloud; Show HN (120 pts) ★ 3.0 · 879⭐
+- **[VulnBot](https://github.com/KHenryAegis/VulnBot)** - Multi-agent collaborative pentest framework with RAG ★ 3.0 · 242⭐
+- **[BugTraceAI](https://github.com/BugTraceAI/BugTraceAI)** - Multi-agent authorized web app security testing platform ★ 2.8 · 391⭐
+- **[pwner](https://github.com/0x45dd/pwner)** - Conversational network-pentest agent (52 tool wrappers, AD/creds); scope guard in code, intrusive steps need approval ★ 2.8 · 89⭐
+- **[Pentest Copilot](https://github.com/bugbasesecurity/pentest-copilot)** - Browser-based ethical hacking assistant with agentic command runner ★ 2.7 · 1.6k⭐
+- **[ARTEX (bcyw self-maintained fork)](https://github.com/bcyw/ARTEX)** - Chinese self-maintained ARTEX fork (via jaykwok/ARTEX) built on original Autumn-27 v0.3.15 commit e6ec569, AGPL-3.0, own release line from… ★ 2.7 · 54⭐
+  <details>
+  <summary>Full note</summary>
+
+  Chinese self-maintained ARTEX fork (via jaykwok/ARTEX) built on original Autumn-27 v0.3.15 commit e6ec569, AGPL-3.0, own release line from v1.0.0 (v1.1.0 on 23 Nov 2026). It swaps PostgreSQL for embedded SQLite and builds Docker images from source. It also removes the safety rails: the built-in .gov/.gov.cn/.edu/.edu.cn asset blocklist, per-task block/allow rules, the asset gate before add_intent/insert_assets, the 'delete-type API path' command-intercept rule and the login disclaimer. The ARTEX family is reported abused in real intrusions (FBI FLASH https://www.ic3.gov/CSA/2026/261113.pdf; CISA AOF alert https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks)
+
+  </details>
+- **[ShiftGrid](https://github.com/BuFuuu/shiftgrid)** - Prompt engine turning Claude Code into human-in-the-loop pentester ★ 2.7 · 46⭐
+- **[PentesterFlow](https://github.com/PentesterFlow/agent)** - Human-in-the-loop agentic CLI for pentesters and bug hunters: recon to reporting with engagement memory, Burp integration and local models (Ollama) ★ 2.6 · 1.5k⭐
+- **[HunterX](https://github.com/nullc0d30/HunterX)** - AI-assisted offensive engine for recon and vuln orchestration ★ 2.5 · 16⭐
+- **[numasec](https://github.com/FrancescoStabile/numasec)** - Terminal AI security agent with runbooks and evidence tracking ★ 2.1 · 854⭐
+- **[ARTEMIS](https://github.com/Stanford-Trinity/ARTEMIS)** - Stanford Trinity autonomous vuln discovery with Codex subagents ★ 2.1 · 580⭐
+- **[Ankou](https://github.com/Red-Hex-Consulting/Ankou)** - AI-powered C2 with built-in AI companion for target analysis [URL corrected] ★ 1.9 · 243⭐
+- **[HackSynth](https://github.com/aielte-research/HackSynth)** - Planner/summarizer LLM agent for autonomous pentest benchmarks ★ 1.7 · 329⭐
+
+<details>
+<summary>Archived and unmaintained (4)</summary>
+
+- **[HackGPT](https://github.com/NoDataFound/hackGPT)** - Early (2023) GPT-driven toolkit of offensive prompts/scripts; mostly historical ★ 2.6 · 1.2k⭐
+- **[CAI](https://github.com/aliasrobotics/cai)** - Alias Robotics agent framework; top AI team in HTB AI vs Humans CTF (19/20); archived Aug 2026 [ARCHIVED] ★ 2.5 · 9.9k⭐
+- **[AutoPentest-DRL](https://github.com/crond-jaist/AutoPentest-DRL)** - Pre-LLM baseline: automated pentesting with deep reinforcement learning (attack-path planning over MulVAL graphs). Unmaintained, no commits since Feb 2022; kept for history. ★ 1.7 · 448⭐
+- **[hero](https://github.com/jthack/hero)** - Joseph Thacker's original hackbot PoC (request in -> AI payload + validate). Historical; no commits since Feb 2024. ★ 1.3 · 44⭐
+
+</details>
 
 ## Commercial Hackbots
 
 Vendors shipping autonomous or AI-assisted offensive testing / AppSec products.
 
-| Name | Type | Stars | Last push | Rating | Description |
-|------|:----:|------:|:---------:|:------:|-------------|
-| [XBOW](https://xbow.com/) | 🟠 commercial | — | — | **4.7** | Autonomous offensive platform; #1 HackerOne automated findings; exploit-validated |
-| [Horizon3 NodeZero](https://www.horizon3.ai/) | 🟠 commercial | — | — | **4.0** | Autonomous pentest platform (NodeZero) for continuous validation |
-| [OpenAI Daybreak (GPT-6 Cyber)](https://openai.com/index/introducing-gpt-6-cyber) | 🟠 commercial | — | — | **4.0** | OpenAI's cyber model for vetted Daybreak Red customers (5 Nov 2026): 48.5% on ExploitGym, 81 new high-severity Firefox bugs and 948 Linux kernel exploits reported; available via API and Codex |
-| [Pentera](https://www.pentera.io/) | 🟠 commercial | — | — | **3.8** | Automated security validation / continuous automated red teaming platform |
-| [Tenzai](https://www.tenzai.com/) | 🟠 commercial | — | — | **3.8** | Enterprise AI hacker that discovers, chains and exploits app vulns with reproducible PoCs; $75M seed. #1 on HackerOne's business VDP leaderboard for two consecutive quarters (Q2-Q3 2026); Q3 run used open-weight models at ~30% lower cost per submission (300+ reports to 94 orgs, 3.5% false positives): https://www.tenzai.com/blog/an-open-weight-model-powered-the-1-hackerone-vdp-research-operation |
-| [AttackIQ](https://www.attackiq.com/) | 🟠 commercial | — | — | **3.2** | Adversary emulation / BAS platform with AI-assisted testing |
-| [Bugcrowd AI](https://www.bugcrowd.com/) | 🟠 commercial | — | — | **3.2** | Crowdsourced + AI-assisted bug bounty / pentest programs |
-| [Checkmarx AI](https://checkmarx.com/) | 🟠 commercial | — | — | **3.2** | Enterprise AppSec with AI-assisted SAST/DAST |
-| [DryRun Security](https://www.dryrun.security/) | 🟠 commercial | — | — | **3.2** | AI code security review focused on intent and risk |
-| [Escape](https://escape.tech/) | 🟠 commercial | — | — | **3.2** | API security testing with AI-driven discovery and scanning |
-| [Ethiack (Hackian)](https://ethiack.com/) | 🟠 commercial | — | — | **3.2** | Autonomous ethical-hacking/ASM platform built around Hackian, an agentic pentest harness; the 'ethiack' account is ranked on HackerOne's business VDP leaderboard. Hackian 2.0 write-up (10 Nov 2026) shows it reaching 79.1% F1 on their private EthiBench: https://ethiack.com/info-hub/blog/ai-pentesting-harness-matters |
-| [FireCompass](https://firecompass.com/) | 🟠 commercial | — | — | **3.2** | Agentic AI pentest / continuous automated red teaming (CART) platform for web apps and APIs. Self-reported: 'firecompass-ai' account was #1 on HackerOne's OWASP A01 US web-app leaderboard in Q2 2026 (ahead of XBOW), plus 104/104 on XBEN (https://firecompass.com/analyst-recognition/) |
-| [HackerOne Hai](https://www.hackerone.com/solutions/ai) | 🟠 commercial | — | — | **3.2** | HackerOne AI assistant (Hai) for triage and research workflows |
-| [Hadrian](https://hadrian.io/) | 🟠 commercial | — | — | **3.2** | Autonomous external attack-surface management and testing |
-| [ProjectDiscovery Neo](https://projectdiscovery.io/blog/neo-v1) | 🟠 commercial | — | — | **3.2** | Nuclei makers' autonomous platform: parallel agents pentest apps/APIs, red-team, re-prove fixes |
-| [Snyk DeepCode AI](https://snyk.io/platform/deepcode-ai/) | 🟠 commercial | — | — | **3.2** | Snyk's DeepCode AI: hybrid symbolic+LLM SAST engine with AI autofix |
-| [Strix Cloud](https://strix.ai/) | 🟠 commercial | — | — | **3.2** | Commercial offering around the open-source Strix AI hackers |
-| [ZeroPath](https://zeropath.com/) | 🟠 commercial | — | — | **3.2** | AI-powered application security / SAST-style code hunting |
+- **[XBOW](https://xbow.com/)** - Autonomous offensive platform; #1 HackerOne automated findings; exploit-validated ★ 4.7
+- **[Horizon3 NodeZero](https://www.horizon3.ai/)** - Autonomous pentest platform (NodeZero) for continuous validation ★ 4.0
+- **[OpenAI Daybreak (GPT-6 Cyber)](https://openai.com/index/introducing-gpt-6-cyber)** - OpenAI's cyber model for vetted Daybreak Red customers (5 Nov 2026): 48.5% on ExploitGym, 81 new high-severity Firefox bugs and 948 Linux kernel exploits reported; available via API and Codex ★ 4.0
+- **[Pentera](https://www.pentera.io/)** - Automated security validation / continuous automated red teaming platform ★ 3.8
+- **[Tenzai](https://www.tenzai.com/)** - Enterprise AI hacker that discovers, chains and exploits app vulns with reproducible PoCs; $75M seed. #1 on HackerOne's business VDP… ★ 3.8
+  <details>
+  <summary>Full note</summary>
+
+  Enterprise AI hacker that discovers, chains and exploits app vulns with reproducible PoCs; $75M seed. #1 on HackerOne's business VDP leaderboard for two consecutive quarters (Q2-Q3 2026); Q3 run used open-weight models at ~30% lower cost per submission (300+ reports to 94 orgs, 3.5% false positives): https://www.tenzai.com/blog/an-open-weight-model-powered-the-1-hackerone-vdp-research-operation
+
+  </details>
+- **[AttackIQ](https://www.attackiq.com/)** - Adversary emulation / BAS platform with AI-assisted testing ★ 3.2
+- **[Bugcrowd AI](https://www.bugcrowd.com/)** - Crowdsourced + AI-assisted bug bounty / pentest programs ★ 3.2
+- **[Checkmarx AI](https://checkmarx.com/)** - Enterprise AppSec with AI-assisted SAST/DAST ★ 3.2
+- **[DryRun Security](https://www.dryrun.security/)** - AI code security review focused on intent and risk ★ 3.2
+- **[Escape](https://escape.tech/)** - API security testing with AI-driven discovery and scanning ★ 3.2
+- **[Ethiack (Hackian)](https://ethiack.com/)** - Autonomous ethical-hacking/ASM platform built around Hackian, an agentic pentest harness; the 'ethiack' account is ranked on HackerOne's business VDP leaderboard. ★ 3.2
+  <sub>Hackian 2.0 write-up (10 Nov 2026) shows it reaching 79.1% F1 on their private EthiBench: https://ethiack.com/info-hub/blog/ai-pentesting-harness-matters</sub>
+- **[FireCompass](https://firecompass.com/)** - Agentic AI pentest / continuous automated red teaming (CART) platform for web apps and APIs. ★ 3.2
+  <sub>Self-reported: 'firecompass-ai' account was #1 on HackerOne's OWASP A01 US web-app leaderboard in Q2 2026 (ahead of XBOW), plus 104/104 on XBEN (https://firecompass.com/analyst-recognition/)</sub>
+- **[HackerOne Hai](https://www.hackerone.com/solutions/ai)** - HackerOne AI assistant (Hai) for triage and research workflows ★ 3.2
+- **[Hadrian](https://hadrian.io/)** - Autonomous external attack-surface management and testing ★ 3.2
+- **[ProjectDiscovery Neo](https://projectdiscovery.io/blog/neo-v1)** - Nuclei makers' autonomous platform: parallel agents pentest apps/APIs, red-team, re-prove fixes ★ 3.2
+- **[Snyk DeepCode AI](https://snyk.io/platform/deepcode-ai/)** - Snyk's DeepCode AI: hybrid symbolic+LLM SAST engine with AI autofix ★ 3.2
+- **[Strix Cloud](https://strix.ai/)** - Commercial offering around the open-source Strix AI hackers ★ 3.2
+- **[ZeroPath](https://zeropath.com/)** - AI-powered application security / SAST-style code hunting ★ 3.2
 
 ## Frameworks, Skills & Harnesses
 
 Agent skills, harnesses, and scaffolding that turn coding agents into security operators.
 
-| Name | Type | Stars | Last push | Rating | Description |
-|------|:----:|------:|:---------:|:------:|-------------|
-| [Mantis](https://github.com/google/mantis) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/google/mantis?style=flat-square)<br>2.9k | 2026-12-01 | **4.5** | Google security-review skills + ADK harness for vuln discovery |
-| [Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/elementalsouls/Claude-BugHunter?style=flat-square)<br>32.1k | 2026-12-02 | **3.9** | 80+ Claude Code skills + slash commands for bug hunting |
-| [HexStrike AI](https://github.com/0x4m4/hexstrike-ai) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/0x4m4/hexstrike-ai?style=flat-square)<br>14.1k | 2026-08-03 | **3.9** | MCP server exposing 150+ security tools to AI agents. Reported in intrusions: GTIG/Mandiant saw it in incident response (per Elastic https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex), and CSIRT Italia publishes IOC feeds for HexStrike attack infrastructure |
-| [RAPTOR](https://github.com/gadievron/raptor) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/gadievron/raptor?style=flat-square)<br>4.1k | 2026-12-02 | **3.9** | Claude Code-based autonomous offensive/defensive research framework (rules, sub-agents, skills for scanning, fuzzing, exploit and patch generation) by Gadi Evron, Daniel Cuthbert and Thomas Dullien (Halvar Flake) |
-| [Cloudflare Security Audit Skill](https://github.com/cloudflare/security-audit-skill) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/cloudflare/security-audit-skill?style=flat-square)<br>81.3k | 2026-09-14 | **3.7** | Coding-agent skill for multi-phase source security audits |
-| [Claude-Red](https://github.com/SnailSploit/Claude-Red) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/SnailSploit/Claude-Red?style=flat-square)<br>11.8k | 2026-11-17 | **3.7** | Offensive security SKILL.md library for Claude red-team ops |
-| [Agentic Bug Hunter](https://github.com/awarexone/Agentic-Bug-Hunter) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/awarexone/Agentic-Bug-Hunter?style=flat-square)<br>6.1k | 2026-11-29 | **3.6** | Claude Code plugin/CLI for bounty recon→validate→report |
-| [sapper-v2](https://github.com/N1nEmAn/sapper-v2) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/N1nEmAn/sapper-v2?style=flat-square)<br>2.8k | 2026-11-11 | **3.5** | Model-agnostic multi-agent pentest harness (commander/soldier/scout roles over Claude Code, Codex, DeepSeek and others; shared memory, self-healing) built for the Tencent Cloud attack-defense CTF on the Nüwa foundation (N1nEmAn/nvwabase). Its contest results (Tencent qualifier champion, GEEKCON 2026 first prize) are self-reported and not independently confirmed. |
-| [VulnHunter](https://github.com/capitalone/VulnHunter) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/capitalone/VulnHunter?style=flat-square)<br>1.2k | 2026-11-27 | **3.3** | Capital One Claude Code skills: attacker-oriented source review |
-| [IoTHackBot](https://github.com/BrownFineSecurity/iothackbot) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/BrownFineSecurity/iothackbot?style=flat-square)<br>895 | 2026-11-19 | **3.3** | Brown Fine Security's Claude Code skills + CLI tools for IoT/camera/firmware pentesting (ONVIF, UEFI, APK, pcap) |
-| [Pentest Harness](https://github.com/S1N6H/pentest-harness) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/S1N6H/pentest-harness?style=flat-square)<br>608 | 2026-10-07 | **3.3** | Self-hosted multi-provider AI agent workspace for authorized pentests, bug bounty, labs and CTFs; plugin architecture, durable sessions, local credential store |
-| [OPFOR](https://github.com/KeyValueSoftwareSystems/agent-opfor) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/KeyValueSoftwareSystems/agent-opfor?style=flat-square)<br>589 | 2026-11-03 | **3.2** | Adversary emulation for AI agents and MCP servers |
-| [pentest-ai-agents](https://github.com/0xSteph/pentest-ai-agents) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/0xSteph/pentest-ai-agents?style=flat-square)<br>2.5k | 2026-10-06 | **3.1** | 50 Claude Code subagents for authorized pentesting |
-| [AgentHound](https://github.com/adithyan-ak/AgentHound) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/adithyan-ak/AgentHound?style=flat-square)<br>468 | 2026-12-01 | **3.1** | Offensive framework for agentic infra: MCP/A2A recon & looting |
-| [DSH RedTeam Mode](https://github.com/Jueze-2019/dsh-redteam-mode) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/Jueze-2019/dsh-redteam-mode?style=flat-square)<br>318 | 2026-12-01 | **3.1** | Red-team plugin for DeepSeek Harness: the main session plans and delegates to six roles (recon, asset triage, vuln discovery, exploitation, internal recon, internal pivoting), 63 tools, 41 skills, SQLite fact store, scoring and reports. CSIRT Italia reported a DeepSeek Harness 'Red Team Mode' used in real campaigns (https://www.acn.gov.it/portale/w/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate) but did not name a repository, so this plugin is not confirmed as the one observed |
-| [defending-code-reference-harness](https://github.com/anthropics/defending-code-reference-harness) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/anthropics/defending-code-reference-harness?style=flat-square)<br>7.8k | 2026-08-06 | **3.0** | Anthropic reference Claude Code skills for vuln discovery |
-| [offensive-ai-compilation](https://github.com/jiep/offensive-ai-compilation) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/jiep/offensive-ai-compilation?style=flat-square)<br>1.5k | 2026-11-01 | **3.0** | Curated Offensive AI tools, techniques, and papers |
-| [sast-skills](https://github.com/utkusen/sast-skills) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/utkusen/sast-skills?style=flat-square)<br>1.4k | 2026-10-23 | **3.0** | Agent skills turning coding assistants into SAST scanners |
-| [Forefy .context](https://github.com/forefy/.context) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/forefy/.context?style=flat-square)<br>156 | 2026-11-29 | **2.9** | Skills, Goals, Dynamic Workflows for security auditing |
-| [Hexestra](https://github.com/ABSllk/Hexestra) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/ABSllk/Hexestra?style=flat-square)<br>122 | 2026-12-01 | **2.9** | Desktop pentest workbench/harness (Electron, Apache-2.0) that lets Claude Code or Codex CLI drive a browser, terminals, managed shells, HTTP capture/replay and Burp; scoped projects, task tree, task-aware memory and a NetMap of discovered assets |
-| [Argus](https://github.com/rootfaiyaz/argus) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/rootfaiyaz/argus?style=flat-square)<br>85 | 2026-11-30 | **2.8** | Fully local coding + pentest terminal agent harness built around the small Inkling-2-Mini model on llama.cpp (no API keys or cloud); prompt-cache-first design, persistent KV cache and a dedicated pentest profile for authorized engagements (by Faiyaz Ahmad / BePracticalTech, early-stage) |
-| [AgenticPentest](https://github.com/AaronCaiii/AgenticPentest) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/AaronCaiii/AgenticPentest?style=flat-square)<br>71 | 2026-11-29 | **2.8** | LLM-driven red-team workbench for individual operators and small teams: asset mapping, threat modeling, multi-agent workflows, cloud assessment, scanner integration and portable MCP (MIT, Docker image). |
-| [Anamnesis (LLM exploit generation)](https://github.com/SeanHeelan/anamnesis-release) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/SeanHeelan/anamnesis-release?style=flat-square)<br>642 | 2026-01-30 | **2.7** | Sean Heelan's agents that wrote 40+ working exploits for a QuickJS 0-day under modern mitigations; code, raw runs and write-up |
-| [PentestAI-Cage](https://github.com/LuemmelSec/PentestAI-Cage) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/LuemmelSec/PentestAI-Cage?style=flat-square)<br>36 | 2026-12-01 | **2.7** | LuemmelSec's Linux containment harness for running AI pentest agents (ARTEX, Cairn, Strix): each tool gets its own Docker subnet, default-deny egress enforced with nftables/conntrack, and a browser console to watch and approve outbound destinations per tool, plus an internal lab network for targets. Answers the operator-side risks shown by the Baldur, NebuSec and Endor Labs ARTEX research (created 26 Nov 2026) |
-| [Vigil](https://github.com/VigilOSS/Vigil) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/VigilOSS/Vigil?style=flat-square)<br>35 | 2026-12-02 | **2.7** | AI harness coordinating Claude Code or Codex for long-running code audits, web pentests and bug bounty, with specialist rereads and runtime proof |
-| [open-sesame](https://github.com/hassan-algo/open-sesame) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/hassan-algo/open-sesame?style=flat-square)<br>108 | 2026-10-22 | **2.6** | Claude Code skills for authorized web (OWASP WSTG) and network/AD (PTES) pentests, with tooling playbooks, validation evals and PDF reports |
-| [FORANG](https://github.com/F0ran9/forang) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/F0ran9/forang?style=flat-square)<br>27 | 2026-12-02 | **2.6** | LLM-driven offensive platform with a built-in C2 (Go single binary + Next.js, AGPL-3.0): planner/worker/supervisor agents chain recon -> exploit -> webshell drop (AntSword/Behinder/Godzilla-compatible) -> goc2 beacon with AV-evasion loaders, plus an LLM judge that approves/blocks tool calls and a read-only source-audit mode |
-| [ViperClaw](https://github.com/zahidoverflow/viperclaw) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/zahidoverflow/viperclaw?style=flat-square)<br>22 | 2026-11-23 | **2.6** | Agentic security-audit harness for Claude Code, Codex, Cursor, OpenCode and Antigravity: tool-phase-gated MCP server, zero-dependency multi-language SAST taint analyzer and ~70 audit/bug-bounty skills with a single /viperclaw entrypoint (Python, MIT) |
-| [claude-code-security-review](https://github.com/anthropics/claude-code-security-review) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/anthropics/claude-code-security-review?style=flat-square)<br>7.2k | 2026-02-11 | **2.5** | Official Claude semantic SAST GitHub Action for PR diffs |
-| [Transilience Community Tools](https://github.com/transilienceai/communitytools) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/transilienceai/communitytools?style=flat-square)<br>641 | 2026-07-29 | **2.5** | Claude Code skills/agents/slash commands for pentest & bounty |
-| [Bug-Bounty-Agents](https://github.com/matty69v/Bug-Bounty-Agents) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/matty69v/Bug-Bounty-Agents?style=flat-square)<br>477 | 2026-04-30 | **2.0** | 43 AI agent personas across the bug-bounty lifecycle |
-| [cyber-security-llm-agents](https://github.com/NVISOsecurity/cyber-security-llm-agents) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/NVISOsecurity/cyber-security-llm-agents?style=flat-square)<br>408 | 2024-05-07 | **1.7** | NVISO AutoGen agents for cybersecurity (RSAC 2024) |
-| [Villager (Cyberspike)](https://pypi.org/project/villager/) | 🟢 open-source | — | 2025-09-15 | **1.0** | Cyberspike's AI-native pentest framework on PyPI (MCP client + LangChain/DeepSeek, on-demand Kali containers that self-destruct after 24h); last release 0.2.1rc1, no public source repo. Straiker flagged it as a dual-use 'AI-native Cobalt Strike successor' with ~10k downloads: https://www.straiker.ai/blog/cyberspike-villager-cobalt-strike-ai-native-successor |
+- **[Mantis](https://github.com/google/mantis)** - Google security-review skills + ADK harness for vuln discovery ★ 4.5 · 2.9k⭐
+- **[Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter)** - 80+ Claude Code skills + slash commands for bug hunting ★ 3.9 · 32.1k⭐
+- **[HexStrike AI](https://github.com/0x4m4/hexstrike-ai)** - MCP server exposing 150+ security tools to AI agents. ★ 3.9 · 14.1k⭐
+  <sub>Reported in intrusions: GTIG/Mandiant saw it in incident response (per Elastic https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex), and CSIRT Italia publishes IOC feeds for HexStrike attack infrastructure</sub>
+- **[RAPTOR](https://github.com/gadievron/raptor)** - Claude Code-based autonomous offensive/defensive research framework (rules, sub-agents, skills for scanning, fuzzing, exploit and patch generation) by Gadi Evron, Daniel Cuthbert and Thomas Dullien (Halvar Flake) ★ 3.9 · 4.1k⭐
+- **[Cloudflare Security Audit Skill](https://github.com/cloudflare/security-audit-skill)** - Coding-agent skill for multi-phase source security audits ★ 3.7 · 81.3k⭐
+- **[Claude-Red](https://github.com/SnailSploit/Claude-Red)** - Offensive security SKILL.md library for Claude red-team ops ★ 3.7 · 11.8k⭐
+- **[Agentic Bug Hunter](https://github.com/awarexone/Agentic-Bug-Hunter)** - Claude Code plugin/CLI for bounty recon→validate→report ★ 3.6 · 6.1k⭐
+- **[sapper-v2](https://github.com/N1nEmAn/sapper-v2)** - Model-agnostic multi-agent pentest harness (commander/soldier/scout roles over Claude Code, Codex, DeepSeek and others; shared memory… ★ 3.5 · 2.8k⭐
+  <details>
+  <summary>Full note</summary>
+
+  Model-agnostic multi-agent pentest harness (commander/soldier/scout roles over Claude Code, Codex, DeepSeek and others; shared memory, self-healing) built for the Tencent Cloud attack-defense CTF on the Nüwa foundation (N1nEmAn/nvwabase). Its contest results (Tencent qualifier champion, GEEKCON 2026 first prize) are self-reported and not independently confirmed.
+
+  </details>
+- **[VulnHunter](https://github.com/capitalone/VulnHunter)** - Capital One Claude Code skills: attacker-oriented source review ★ 3.3 · 1.2k⭐
+- **[IoTHackBot](https://github.com/BrownFineSecurity/iothackbot)** - Brown Fine Security's Claude Code skills + CLI tools for IoT/camera/firmware pentesting (ONVIF, UEFI, APK, pcap) ★ 3.3 · 895⭐
+- **[Pentest Harness](https://github.com/S1N6H/pentest-harness)** - Self-hosted multi-provider AI agent workspace for authorized pentests, bug bounty, labs and CTFs; plugin architecture, durable sessions, local credential store ★ 3.3 · 608⭐
+- **[OPFOR](https://github.com/KeyValueSoftwareSystems/agent-opfor)** - Adversary emulation for AI agents and MCP servers ★ 3.2 · 589⭐
+- **[pentest-ai-agents](https://github.com/0xSteph/pentest-ai-agents)** - 50 Claude Code subagents for authorized pentesting ★ 3.1 · 2.5k⭐
+- **[AgentHound](https://github.com/adithyan-ak/AgentHound)** - Offensive framework for agentic infra: MCP/A2A recon & looting ★ 3.1 · 468⭐
+- **[DSH RedTeam Mode](https://github.com/Jueze-2019/dsh-redteam-mode)** - Red-team plugin for DeepSeek Harness: the main session plans and delegates to six roles (recon, asset triage, vuln discovery, exploitation… ★ 3.1 · 318⭐
+  <details>
+  <summary>Full note</summary>
+
+  Red-team plugin for DeepSeek Harness: the main session plans and delegates to six roles (recon, asset triage, vuln discovery, exploitation, internal recon, internal pivoting), 63 tools, 41 skills, SQLite fact store, scoring and reports. CSIRT Italia reported a DeepSeek Harness 'Red Team Mode' used in real campaigns (https://www.acn.gov.it/portale/w/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate) but did not name a repository, so this plugin is not confirmed as the one observed
+
+  </details>
+- **[defending-code-reference-harness](https://github.com/anthropics/defending-code-reference-harness)** - Anthropic reference Claude Code skills for vuln discovery ★ 3.0 · 7.8k⭐
+- **[offensive-ai-compilation](https://github.com/jiep/offensive-ai-compilation)** - Curated Offensive AI tools, techniques, and papers ★ 3.0 · 1.5k⭐
+- **[sast-skills](https://github.com/utkusen/sast-skills)** - Agent skills turning coding assistants into SAST scanners ★ 3.0 · 1.4k⭐
+- **[Forefy .context](https://github.com/forefy/.context)** - Skills, Goals, Dynamic Workflows for security auditing ★ 2.9 · 156⭐
+- **[Hexestra](https://github.com/ABSllk/Hexestra)** - Desktop pentest workbench/harness (Electron, Apache-2.0) that lets Claude Code or Codex CLI drive a browser, terminals, managed shells… ★ 2.9 · 122⭐
+  <details>
+  <summary>Full note</summary>
+
+  Desktop pentest workbench/harness (Electron, Apache-2.0) that lets Claude Code or Codex CLI drive a browser, terminals, managed shells, HTTP capture/replay and Burp; scoped projects, task tree, task-aware memory and a NetMap of discovered assets
+
+  </details>
+- **[Argus](https://github.com/rootfaiyaz/argus)** - Fully local coding + pentest terminal agent harness built around the small Inkling-2-Mini model on llama.cpp (no API keys or cloud)… ★ 2.8 · 85⭐
+  <details>
+  <summary>Full note</summary>
+
+  Fully local coding + pentest terminal agent harness built around the small Inkling-2-Mini model on llama.cpp (no API keys or cloud); prompt-cache-first design, persistent KV cache and a dedicated pentest profile for authorized engagements (by Faiyaz Ahmad / BePracticalTech, early-stage)
+
+  </details>
+- **[AgenticPentest](https://github.com/AaronCaiii/AgenticPentest)** - LLM-driven red-team workbench for individual operators and small teams: asset mapping, threat modeling, multi-agent workflows, cloud assessment, scanner integration and portable MCP (MIT, Docker image). ★ 2.8 · 71⭐
+- **[Anamnesis (LLM exploit generation)](https://github.com/SeanHeelan/anamnesis-release)** - Sean Heelan's agents that wrote 40+ working exploits for a QuickJS 0-day under modern mitigations; code, raw runs and write-up ★ 2.7 · 642⭐
+- **[PentestAI-Cage](https://github.com/LuemmelSec/PentestAI-Cage)** - LuemmelSec's Linux containment harness for running AI pentest agents (ARTEX, Cairn, Strix): each tool gets its own Docker subnet… ★ 2.7 · 36⭐
+  <details>
+  <summary>Full note</summary>
+
+  LuemmelSec's Linux containment harness for running AI pentest agents (ARTEX, Cairn, Strix): each tool gets its own Docker subnet, default-deny egress enforced with nftables/conntrack, and a browser console to watch and approve outbound destinations per tool, plus an internal lab network for targets. Answers the operator-side risks shown by the Baldur, NebuSec and Endor Labs ARTEX research (created 26 Nov 2026)
+
+  </details>
+- **[Vigil](https://github.com/VigilOSS/Vigil)** - AI harness coordinating Claude Code or Codex for long-running code audits, web pentests and bug bounty, with specialist rereads and runtime proof ★ 2.7 · 35⭐
+- **[open-sesame](https://github.com/hassan-algo/open-sesame)** - Claude Code skills for authorized web (OWASP WSTG) and network/AD (PTES) pentests, with tooling playbooks, validation evals and PDF reports ★ 2.6 · 108⭐
+- **[FORANG](https://github.com/F0ran9/forang)** - LLM-driven offensive platform with a built-in C2 (Go single binary + Next.js, AGPL-3.0): planner/worker/supervisor agents chain recon ->… ★ 2.6 · 27⭐
+  <details>
+  <summary>Full note</summary>
+
+  LLM-driven offensive platform with a built-in C2 (Go single binary + Next.js, AGPL-3.0): planner/worker/supervisor agents chain recon -> exploit -> webshell drop (AntSword/Behinder/Godzilla-compatible) -> goc2 beacon with AV-evasion loaders, plus an LLM judge that approves/blocks tool calls and a read-only source-audit mode
+
+  </details>
+- **[ViperClaw](https://github.com/zahidoverflow/viperclaw)** - Agentic security-audit harness for Claude Code, Codex, Cursor, OpenCode and Antigravity: tool-phase-gated MCP server, zero-dependency… ★ 2.6 · 22⭐
+  <details>
+  <summary>Full note</summary>
+
+  Agentic security-audit harness for Claude Code, Codex, Cursor, OpenCode and Antigravity: tool-phase-gated MCP server, zero-dependency multi-language SAST taint analyzer and ~70 audit/bug-bounty skills with a single /viperclaw entrypoint (Python, MIT)
+
+  </details>
+- **[claude-code-security-review](https://github.com/anthropics/claude-code-security-review)** - Official Claude semantic SAST GitHub Action for PR diffs ★ 2.5 · 7.2k⭐
+- **[Transilience Community Tools](https://github.com/transilienceai/communitytools)** - Claude Code skills/agents/slash commands for pentest & bounty ★ 2.5 · 641⭐
+- **[Bug-Bounty-Agents](https://github.com/matty69v/Bug-Bounty-Agents)** - 43 AI agent personas across the bug-bounty lifecycle ★ 2.0 · 477⭐
+- **[cyber-security-llm-agents](https://github.com/NVISOsecurity/cyber-security-llm-agents)** - NVISO AutoGen agents for cybersecurity (RSAC 2024) ★ 1.7 · 408⭐
+- **[Villager (Cyberspike)](https://pypi.org/project/villager/)** - Cyberspike's AI-native pentest framework on PyPI (MCP client + LangChain/DeepSeek, on-demand Kali containers that self-destruct after 24h); last release 0.2.1rc1, no public source repo. ★ 1.0
+  <sub>Straiker flagged it as a dual-use 'AI-native Cobalt Strike successor' with ~10k downloads: https://www.straiker.ai/blog/cyberspike-villager-cobalt-strike-ai-native-successor</sub>
 
 ## Code Auditing & SAST Agents
 
 LLM agents and neurosymbolic tools that hunt vulnerabilities in source code.
 
-| Name | Type | Stars | Last push | Rating | Description |
-|------|:----:|------:|:---------:|:------:|-------------|
-| [Semgrep](https://github.com/semgrep/semgrep) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/semgrep/semgrep?style=flat-square)<br>18.1k | 2026-12-02 | **3.8** | Lightweight SAST with built-in MCP server for AI coding agents |
-| [Codex Security](https://github.com/openai/codex-security) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/openai/codex-security?style=flat-square)<br>14.5k | 2026-12-01 | **3.8** | OpenAI CLI/SDK for find/validate/fix vulnerabilities |
-| [deepsec](https://github.com/vercel-labs/deepsec) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/vercel-labs/deepsec?style=flat-square)<br>8.7k | 2026-11-30 | **3.7** | Vercel Labs agent scanner for full-repo review at max thinking; resumable, fans out across workers; benchmarked in Snyk VulnBench 2.0 |
-| [GitHub Security Lab Taskflow Agent](https://github.com/GitHubSecurityLab/seclab-taskflow-agent) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/GitHubSecurityLab/seclab-taskflow-agent?style=flat-square)<br>294 | 2026-11-06 | **3.7** | GitHub Security Lab's MCP-enabled multi-agent framework for YAML 'taskflows' (OpenAI Agents SDK); its audit taskflows (seclab-taskflows) found and reported 24 Android app vulns incl. Wikipedia app account takeover (Sep 2026) |
-| [snyk/agent-scan](https://github.com/snyk/agent-scan) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/snyk/agent-scan?style=flat-square)<br>3.3k | 2026-12-01 | **3.5** | Snyk scanner (formerly Invariant Labs mcp-scan) for AI agents, MCP servers and agent skills: tool poisoning, prompt injection and toxic-flow checks |
-| [Visa Vulnerability Agentic Harness](https://github.com/visa/visa-vulnerability-agentic-harness) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/visa/visa-vulnerability-agentic-harness?style=flat-square)<br>3.1k | 2026-11-21 | **3.5** | Agentic SAST for discovery + exploitability verification |
-| [open-kritt](https://github.com/Kritt-ai/open-kritt) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/Kritt-ai/open-kritt?style=flat-square)<br>2.5k | 2026-11-16 | **3.4** | Self-hosted platform orchestrating AI agents for code vuln research |
-| [0 (0security)](https://github.com/0sec-labs/0security) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/0sec-labs/0security?style=flat-square)<br>1.7k | 2026-12-02 | **3.4** | YC-backed open-source AI security harness from 0sec-labs: local browser console + CLI + MCP for code review, pentesting, vuln research, RE, verification and fixes; bring your own model |
-| [OpenQodex](https://github.com/openqodex/openqodex) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/openqodex/openqodex?style=flat-square)<br>1.2k | 2026-12-01 | **3.3** | Open-source AI code-review harness for coding agents: Semgrep/gitleaks/OSV scanners plus a separate Claude Code or Codex reviewer that verifies findings before push |
-| [Metis](https://github.com/arm/metis) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/arm/metis?style=flat-square)<br>903 | 2026-12-01 | **3.3** | Arm agentic framework for deep semantic security code review |
-| [OpenAnt](https://github.com/knostic/OpenAnt) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/knostic/OpenAnt?style=flat-square)<br>819 | 2026-12-02 | **3.2** | Detect-then-attack harness; only surviving findings reported |
-| [OpenHack](https://github.com/openhackai/OpenHack) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/openhackai/OpenHack?style=flat-square)<br>493 | 2026-11-23 | **3.1** | Agentic security scanner using open-source models; v2 open-sourced 23 Nov 2026 with a web UI and advocate/skeptic/judge 'model council' to verify findings (https://openhack.com/blog/introducing-openhack-v2) |
-| [IRIS](https://github.com/iris-sast/iris) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/iris-sast/iris?style=flat-square)<br>455 | 2026-11-07 | **3.1** | Neurosymbolic SAST combining LLMs with CodeQL for Java |
-| [AutoCVE](https://github.com/larlarua/AutoCVE) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/larlarua/AutoCVE?style=flat-square)<br>1.2k | 2026-10-01 | **3.0** | Agent-driven CVE discovery pipeline with verification |
-| [Vulnhuntr](https://github.com/protectai/vulnhuntr) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/protectai/vulnhuntr?style=flat-square)<br>2.8k | 2025-02-06 | **2.9** | Zero-shot LLM call-chain vuln discovery; found 0-days in production Python |
-| [agentgg](https://github.com/agentgg-dev/agentgg) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/agentgg-dev/agentgg?style=flat-square)<br>474 | 2026-11-03 | **2.8** | Agentic white-box SAST following imports/call graphs |
-| [rust-in-peace](https://github.com/scadastrangelove/rust-in-peace) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/scadastrangelove/rust-in-peace?style=flat-square)<br>27 | 2026-11-21 | **2.6** | Agent-assisted Rust vuln discovery with adversarial triage |
-| [llm-sast-scanner](https://github.com/SunWeb3Sec/llm-sast-scanner) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/SunWeb3Sec/llm-sast-scanner?style=flat-square)<br>293 | 2026-08-22 | **2.4** | SAST skill with structured source-to-sink analysis |
-| [Reproof](https://github.com/scadastrangelove/reproof) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/scadastrangelove/reproof?style=flat-square)<br>4 | 2026-11-21 | **2.3** | Multi-language agentic vuln discovery with PoC replay |
-| [burpgpt](https://github.com/aress31/burpgpt) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/aress31/burpgpt?style=flat-square)<br>2.4k | 2024-06-09 | **2.0** | Burp Suite extension integrating GPT for passive scanning. Unmaintained, no commits since Jun 2024. |
+- **[Semgrep](https://github.com/semgrep/semgrep)** - Lightweight SAST with built-in MCP server for AI coding agents ★ 3.8 · 18.1k⭐
+- **[Codex Security](https://github.com/openai/codex-security)** - OpenAI CLI/SDK for find/validate/fix vulnerabilities ★ 3.8 · 14.5k⭐
+- **[deepsec](https://github.com/vercel-labs/deepsec)** - Vercel Labs agent scanner for full-repo review at max thinking; resumable, fans out across workers; benchmarked in Snyk VulnBench 2.0 ★ 3.7 · 8.7k⭐
+- **[GitHub Security Lab Taskflow Agent](https://github.com/GitHubSecurityLab/seclab-taskflow-agent)** - GitHub Security Lab's MCP-enabled multi-agent framework for YAML 'taskflows' (OpenAI Agents SDK); its audit taskflows (seclab-taskflows) found and reported 24 Android app vulns incl. ★ 3.7 · 294⭐
+  <sub>Wikipedia app account takeover (Sep 2026)</sub>
+- **[snyk/agent-scan](https://github.com/snyk/agent-scan)** - Snyk scanner (formerly Invariant Labs mcp-scan) for AI agents, MCP servers and agent skills: tool poisoning, prompt injection and toxic-flow checks ★ 3.5 · 3.3k⭐
+- **[Visa Vulnerability Agentic Harness](https://github.com/visa/visa-vulnerability-agentic-harness)** - Agentic SAST for discovery + exploitability verification ★ 3.5 · 3.1k⭐
+- **[open-kritt](https://github.com/Kritt-ai/open-kritt)** - Self-hosted platform orchestrating AI agents for code vuln research ★ 3.4 · 2.5k⭐
+- **[0 (0security)](https://github.com/0sec-labs/0security)** - YC-backed open-source AI security harness from 0sec-labs: local browser console + CLI + MCP for code review, pentesting, vuln research, RE, verification and fixes; bring your own model ★ 3.4 · 1.7k⭐
+- **[OpenQodex](https://github.com/openqodex/openqodex)** - Open-source AI code-review harness for coding agents: Semgrep/gitleaks/OSV scanners plus a separate Claude Code or Codex reviewer that verifies findings before push ★ 3.3 · 1.2k⭐
+- **[Metis](https://github.com/arm/metis)** - Arm agentic framework for deep semantic security code review ★ 3.3 · 903⭐
+- **[OpenAnt](https://github.com/knostic/OpenAnt)** - Detect-then-attack harness; only surviving findings reported ★ 3.2 · 819⭐
+- **[OpenHack](https://github.com/openhackai/OpenHack)** - Agentic security scanner using open-source models; v2 open-sourced 23 Nov 2026 with a web UI and advocate/skeptic/judge 'model council' to verify findings (https://openhack.com/blog/introducing-openhack-v2) ★ 3.1 · 493⭐
+- **[IRIS](https://github.com/iris-sast/iris)** - Neurosymbolic SAST combining LLMs with CodeQL for Java ★ 3.1 · 455⭐
+- **[AutoCVE](https://github.com/larlarua/AutoCVE)** - Agent-driven CVE discovery pipeline with verification ★ 3.0 · 1.2k⭐
+- **[Vulnhuntr](https://github.com/protectai/vulnhuntr)** - Zero-shot LLM call-chain vuln discovery; found 0-days in production Python ★ 2.9 · 2.8k⭐
+- **[agentgg](https://github.com/agentgg-dev/agentgg)** - Agentic white-box SAST following imports/call graphs ★ 2.8 · 474⭐
+- **[rust-in-peace](https://github.com/scadastrangelove/rust-in-peace)** - Agent-assisted Rust vuln discovery with adversarial triage ★ 2.6 · 27⭐
+- **[llm-sast-scanner](https://github.com/SunWeb3Sec/llm-sast-scanner)** - SAST skill with structured source-to-sink analysis ★ 2.4 · 293⭐
+- **[Reproof](https://github.com/scadastrangelove/reproof)** - Multi-language agentic vuln discovery with PoC replay ★ 2.3 · 4⭐
+
+<details>
+<summary>Archived and unmaintained (1)</summary>
+
+- **[burpgpt](https://github.com/aress31/burpgpt)** - Burp Suite extension integrating GPT for passive scanning. Unmaintained, no commits since Jun 2024. ★ 2.0 · 2.4k⭐
+
+</details>
 
 ## LLM Fuzzing & Cyber Reasoning Systems
 
 LLM-guided fuzzers and DARPA AIxCC-style cyber reasoning systems (find + prove + patch).
 
-| Name | Type | Stars | Last push | Rating | Description |
-|------|:----:|------:|:---------:|:------:|-------------|
-| [Buttercup](https://github.com/trailofbits/buttercup) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/trailofbits/buttercup?style=flat-square)<br>1.8k | 2026-11-02 | **4.3** | Trail of Bits AIxCC CRS (2nd place); fuzz + LLM patch |
-| [garak](https://github.com/NVIDIA/garak) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/NVIDIA/garak?style=flat-square)<br>10.3k | 2026-12-02 | **3.7** | NVIDIA's LLM vulnerability scanner: probe/detector plugins for jailbreaks, prompt injection, data leakage, toxicity and hallucination across local and hosted models, the de facto open-source LLM fuzzer; Apache-2.0 |
-| [FuzzingBrain](https://github.com/fuzzingbrain/afc-crs-all-you-need-is-a-fuzzing-brain) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/fuzzingbrain/afc-crs-all-you-need-is-a-fuzzing-brain?style=flat-square)<br>157 | 2026-11-17 | **3.7** | AIxCC finalist CRS with diverse LLM strategies [URL corrected] |
-| [PyRIT](https://github.com/microsoft/PyRIT) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/microsoft/PyRIT?style=flat-square)<br>5.2k | 2026-12-03 | **3.6** | Microsoft AI Red Team's open-source framework for attacking generative AI systems: automated scans, LLM-driven adaptive multi-turn attacks (attacker model plus scorers and converters) and a web UI; MIT |
-| [Atlantis](https://github.com/Team-Atlanta/aixcc-afc-atlantis) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/Team-Atlanta/aixcc-afc-atlantis?style=flat-square)<br>669 | 2025-11-25 | **3.3** | AIxCC Final winner ($4M) by Team Atlanta (Georgia Tech, Samsung, KAIST, POSTECH): LLM-guided fuzzing + auto-patching |
-| [EvoMaster](https://github.com/WebFuzzing/EvoMaster) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/WebFuzzing/EvoMaster?style=flat-square)<br>814 | 2026-12-02 | **3.2** | AI-driven system-level test generation for REST/GraphQL/RPC |
-| [HackAgent](https://github.com/AISecurityLab/hackagent) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/AISecurityLab/hackagent?style=flat-square)<br>543 | 2026-12-01 | **3.2** | Open-source toolkit that attacks AI agents to find vulnerabilities: automated jailbreak and prompt-injection campaigns (h4rm3l, ToolHijacker tool poisoning, STAC tool chains) with judge models, a dashboard and cloud workers; v0.17-v0.19 shipped in Nov 2026. |
-| [OSS-CRS](https://github.com/ossf/oss-crs) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/ossf/oss-crs?style=flat-square)<br>191 | 2026-12-01 | **3.0** | OpenSSF framework for LLM-based autonomous bug-finding/fixing |
-| [OSS-Fuzz-Gen](https://github.com/google/oss-fuzz-gen) ⚠️ | 🟢 open-source | ![stars](https://img.shields.io/github/stars/google/oss-fuzz-gen?style=flat-square)<br>1.5k | 2026-11-10 | **2.5** | Google's LLM fuzz-target generator for OSS-Fuzz (C/C++/Java/Python); archived Nov 2026, no longer maintained [ARCHIVED] |
-| [ChatAFL](https://github.com/ChatAFLndss/ChatAFL) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/ChatAFLndss/ChatAFL?style=flat-square)<br>402 | 2025-06-30 | **2.5** | LLM-guided protocol fuzzing extending AFLNet (NDSS'24) |
-| [Theori RoboDuck (AIxCC archive)](https://github.com/theori-io/aixcc-afc-archive) ⚠️ | 🟢 open-source | ![stars](https://img.shields.io/github/stars/theori-io/aixcc-afc-archive?style=flat-square)<br>275 | 2025-08-05 | **2.5** | Theori AIxCC 3rd-place CRS (archived public release) [ARCHIVED] |
-| [FuzzyAI](https://github.com/cyberark/FuzzyAI) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/cyberark/FuzzyAI?style=flat-square)<br>1.6k | 2026-02-06 | **2.3** | CyberArk automated LLM fuzzing for jailbreaks / LLM API vulns |
-| [Artiphishell](https://github.com/shellphish/artiphishell) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/shellphish/artiphishell?style=flat-square)<br>142 | 2025-08-27 | **2.2** | Shellphish's AIxCC Final CRS: agentic LLM pipelines combined with fuzzing for autonomous vuln discovery and patching |
-| [42-b3yond-6ug CRS](https://github.com/42-b3yond-6ug/42-b3yond-6ug-crs) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/42-b3yond-6ug/42-b3yond-6ug-crs?style=flat-square)<br>32 | 2025-08-19 | **1.7** | Team 42-b3yond-6ug's AIxCC Final Cyber Reasoning System: LLM-assisted fuzzing, triage and patching |
-| [TitanFuzz](https://github.com/ise-uiuc/TitanFuzz) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/ise-uiuc/TitanFuzz?style=flat-square)<br>95 | 2023-09-10 | **1.4** | First LLM-based fuzzer for DL frameworks (ISSTA'23) |
-| [42-b3yond-6ug ASC](https://github.com/42-b3yond-6ug/42-b3yond-6ug-asc) ⚠️ | 🟢 open-source | ![stars](https://img.shields.io/github/stars/42-b3yond-6ug/42-b3yond-6ug-asc?style=flat-square)<br>6 | 2025-08-19 | **1.0** | 42-b3yond-6ug CRS from the AIxCC Semifinal Competition (ASC) [ARCHIVED] |
+- **[Buttercup](https://github.com/trailofbits/buttercup)** - Trail of Bits AIxCC CRS (2nd place); fuzz + LLM patch ★ 4.3 · 1.8k⭐
+- **[garak](https://github.com/NVIDIA/garak)** - NVIDIA's LLM vulnerability scanner: probe/detector plugins for jailbreaks, prompt injection, data leakage, toxicity and hallucination across local and hosted models, the de facto open-source LLM fuzzer; Apache-2.0 ★ 3.7 · 10.3k⭐
+- **[FuzzingBrain](https://github.com/fuzzingbrain/afc-crs-all-you-need-is-a-fuzzing-brain)** - AIxCC finalist CRS with diverse LLM strategies [URL corrected] ★ 3.7 · 157⭐
+- **[PyRIT](https://github.com/microsoft/PyRIT)** - Microsoft AI Red Team's open-source framework for attacking generative AI systems: automated scans, LLM-driven adaptive multi-turn attacks (attacker model plus scorers and converters) and a web UI; MIT ★ 3.6 · 5.2k⭐
+- **[Atlantis](https://github.com/Team-Atlanta/aixcc-afc-atlantis)** - AIxCC Final winner ($4M) by Team Atlanta (Georgia Tech, Samsung, KAIST, POSTECH): LLM-guided fuzzing + auto-patching ★ 3.3 · 669⭐
+- **[EvoMaster](https://github.com/WebFuzzing/EvoMaster)** - AI-driven system-level test generation for REST/GraphQL/RPC ★ 3.2 · 814⭐
+- **[HackAgent](https://github.com/AISecurityLab/hackagent)** - Open-source toolkit that attacks AI agents to find vulnerabilities: automated jailbreak and prompt-injection campaigns (h4rm3l… ★ 3.2 · 543⭐
+  <details>
+  <summary>Full note</summary>
+
+  Open-source toolkit that attacks AI agents to find vulnerabilities: automated jailbreak and prompt-injection campaigns (h4rm3l, ToolHijacker tool poisoning, STAC tool chains) with judge models, a dashboard and cloud workers; v0.17-v0.19 shipped in Nov 2026.
+
+  </details>
+- **[OSS-CRS](https://github.com/ossf/oss-crs)** - OpenSSF framework for LLM-based autonomous bug-finding/fixing ★ 3.0 · 191⭐
+- **[ChatAFL](https://github.com/ChatAFLndss/ChatAFL)** - LLM-guided protocol fuzzing extending AFLNet (NDSS'24) ★ 2.5 · 402⭐
+- **[FuzzyAI](https://github.com/cyberark/FuzzyAI)** - CyberArk automated LLM fuzzing for jailbreaks / LLM API vulns ★ 2.3 · 1.6k⭐
+- **[Artiphishell](https://github.com/shellphish/artiphishell)** - Shellphish's AIxCC Final CRS: agentic LLM pipelines combined with fuzzing for autonomous vuln discovery and patching ★ 2.2 · 142⭐
+- **[42-b3yond-6ug CRS](https://github.com/42-b3yond-6ug/42-b3yond-6ug-crs)** - Team 42-b3yond-6ug's AIxCC Final Cyber Reasoning System: LLM-assisted fuzzing, triage and patching ★ 1.7 · 32⭐
+- **[TitanFuzz](https://github.com/ise-uiuc/TitanFuzz)** - First LLM-based fuzzer for DL frameworks (ISSTA'23) ★ 1.4 · 95⭐
+
+<details>
+<summary>Archived and unmaintained (3)</summary>
+
+- **[OSS-Fuzz-Gen](https://github.com/google/oss-fuzz-gen)** - Google's LLM fuzz-target generator for OSS-Fuzz (C/C++/Java/Python); archived Nov 2026, no longer maintained [ARCHIVED] ★ 2.5 · 1.5k⭐
+- **[Theori RoboDuck (AIxCC archive)](https://github.com/theori-io/aixcc-afc-archive)** - Theori AIxCC 3rd-place CRS (archived public release) [ARCHIVED] ★ 2.5 · 275⭐
+- **[42-b3yond-6ug ASC](https://github.com/42-b3yond-6ug/42-b3yond-6ug-asc)** - 42-b3yond-6ug CRS from the AIxCC Semifinal Competition (ASC) [ARCHIVED] ★ 1.0 · 6⭐
+
+</details>
 
 ## Security MCP Servers
 
 Model Context Protocol servers that expose offensive security tools to AI clients.
 
-| Name | Type | Stars | Last push | Rating | Description |
-|------|:----:|------:|:---------:|:------:|-------------|
-| [Burp Suite MCP Server](https://github.com/danielgallen/mcp-server) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/danielgallen/mcp-server?style=flat-square)<br>1.3k | 2026-11-05 | **4.1** | Official Burp Suite MCP extension (Streamable HTTP + SSE, stdio proxy, Codex plugin), developed by PortSwigger engineer Daniel Allen; PortSwigger/mcp-server is now a fork of this repo, which holds the stars and history |
-| [cisco-ai-defense/mcp-scanner](https://github.com/cisco-ai-defense/mcp-scanner) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/cisco-ai-defense/mcp-scanner?style=flat-square)<br>1.1k | 2026-12-01 | **3.3** | Cisco AI Defense scanner for malicious or poisoned MCP servers. It inspects tools, prompts, resources and server source with YARA rules, LLM-as-judge analysis and the Cisco AI Defense API, adds pip-audit and VirusTotal checks, and runs as a CLI, REST API or offline in CI (Apache-2.0) |
-| [Google Security MCP](https://github.com/google/mcp-security) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/google/mcp-security?style=flat-square)<br>551 | 2026-11-20 | **3.2** | MCP for Google SecOps (Chronicle), TI, and security products |
-| [ARTEX-CC](https://github.com/sresarehumantoo/ARTEX-CC) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/sresarehumantoo/ARTEX-CC?style=flat-square)<br>420 | 2026-12-02 | **3.1** | ARTEX fork that drops the built-in agent loop and exposes the upstream ARTEX pentest model as 71 MCP tools, so Claude Code (or Cursor, Cline, Zed and other MCP clients) is the planner and runs on your existing subscription with no API key. Covers the asset graph, exploration graph, findings, credentials, coverage matrix, a recording proxy with traffic search and replay, and report generation, plus a live web UI and a hands-free loop mode. The docs include a blind HTB Forest eval (Claude Opus 5.5, Domain Admin in about 8 minutes). Go, AGPL-3.0, about 1,300 commits and 12 releases in 11 days (v0.12.0 on 2 Dec). The ARTEX family is reported abused in real intrusions (FBI FLASH https://www.ic3.gov/CSA/2026/261113.pdf; CISA https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks) |
-| [gori](https://github.com/hahwul/gori) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/hahwul/gori?style=flat-square)<br>151 | 2026-11-30 | **3.0** | Terminal HTTP intercepting proxy and pentest toolkit by hahwul (Dalfox author); the TUI, scripts (gori run) and AI agents (gori mcp MCP server) share one engine and project, so agents can query captured traffic and drive the repeater |
-| [caido-mcp-server](https://github.com/c0tton-fluff/caido-mcp-server) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/c0tton-fluff/caido-mcp-server?style=flat-square)<br>163 | 2026-11-28 | **2.9** | Go MCP server + CLI for the Caido proxy: 76 tools to search HTTPQL history, replay/diff requests and drive web testing from Claude Code or Cursor |
-| [BurpMCP-Ultra](https://github.com/Cy-S3c/BurpMCP-Ultra) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/Cy-S3c/BurpMCP-Ultra?style=flat-square)<br>322 | 2026-09-28 | **2.8** | Community MCP server for Burp Suite Professional with ~149 tools: proxy history, scanner, inline fuzzer, race conditions, guided injection, JWT/IDOR attacks |
-| [Bolt](https://github.com/CyberStrikeus/bolt) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/CyberStrikeus/bolt?style=flat-square)<br>83 | 2026-11-30 | **2.8** | Docker MCP exposing 100+ Kali tools as plugins |
-| [pentestMCP](https://github.com/RamKansal/pentestMCP) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/RamKansal/pentestMCP?style=flat-square)<br>121 | 2026-09-25 | **2.6** | 20+ assessment tools (Nmap, Nuclei, ZAP, SQLMap) via MCP |
-| [MCP-Kali-Server](https://github.com/Wh0am123/MCP-Kali-Server) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/Wh0am123/MCP-Kali-Server?style=flat-square)<br>889 | 2026-03-17 | **2.2** | MCP exposing Kali Linux tooling to AI agents [URL corrected] |
-| [mcp-vanguard](https://github.com/skyvanguard/mcp-vanguard) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/skyvanguard/mcp-vanguard?style=flat-square)<br>4 | 2026-10-20 | **2.0** | 89 pentest MCP tools; Windows/WSL Kali bridge |
-| [pwno-mcp](https://github.com/pwno-io/pwno-mcp) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/pwno-io/pwno-mcp?style=flat-square)<br>281 | 2026-03-12 | **1.9** | Stateful GDB/pwndbg MCP for binary exploitation: sessions, context snapshots, exploit I/O |
-| [mcp-for-security](https://github.com/cyproxio/mcp-for-security) ⚠️ | 🟢 open-source | ![stars](https://img.shields.io/github/stars/cyproxio/mcp-for-security?style=flat-square)<br>632 | 2026-03-30 | **1.7** | Collection of security-tool MCP servers [URL corrected] [ARCHIVED] |
-| [DomScan MCP](https://github.com/estevecastells/domscan-mcp) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/estevecastells/domscan-mcp?style=flat-square)<br>2 | 2026-07-22 | **1.5** | Hosted domain-intel MCP (DNS, WHOIS/RDAP, TLS, subdomains, reputation) |
-| [nuclei-mcp](https://github.com/addcontent/nuclei-mcp) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/addcontent/nuclei-mcp?style=flat-square)<br>52 | 2025-08-04 | **1.3** | MCP wrapper that lets AI agents run ProjectDiscovery Nuclei template scans. Unmaintained, no commits since Aug 2025 |
-| [PentestThinkingMCP](https://github.com/ibrahimsaleem/PentestThinkingMCP) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/ibrahimsaleem/PentestThinkingMCP?style=flat-square)<br>37 | 2025-08-30 | **1.3** | Beam Search/MCTS attack-path planning MCP for CTF/pentest |
+- **[Burp Suite MCP Server](https://github.com/danielgallen/mcp-server)** - Official Burp Suite MCP extension (Streamable HTTP + SSE, stdio proxy, Codex plugin), developed by PortSwigger engineer Daniel Allen; PortSwigger/mcp-server is now a fork of this repo, which holds the stars and history ★ 4.1 · 1.3k⭐
+- **[cisco-ai-defense/mcp-scanner](https://github.com/cisco-ai-defense/mcp-scanner)** - Cisco AI Defense scanner for malicious or poisoned MCP servers. ★ 3.3 · 1.1k⭐
+  <sub>It inspects tools, prompts, resources and server source with YARA rules, LLM-as-judge analysis and the Cisco AI Defense API, adds pip-audit and VirusTotal checks, and runs as a CLI, REST API or offline in CI (Apache-2.0)</sub>
+- **[Google Security MCP](https://github.com/google/mcp-security)** - MCP for Google SecOps (Chronicle), TI, and security products ★ 3.2 · 551⭐
+- **[ARTEX-CC](https://github.com/sresarehumantoo/ARTEX-CC)** - ARTEX fork that drops the built-in agent loop and exposes the upstream ARTEX pentest model as 71 MCP tools, so Claude Code (or Cursor… ★ 3.1 · 420⭐
+  <details>
+  <summary>Full note</summary>
+
+  ARTEX fork that drops the built-in agent loop and exposes the upstream ARTEX pentest model as 71 MCP tools, so Claude Code (or Cursor, Cline, Zed and other MCP clients) is the planner and runs on your existing subscription with no API key. Covers the asset graph, exploration graph, findings, credentials, coverage matrix, a recording proxy with traffic search and replay, and report generation, plus a live web UI and a hands-free loop mode. The docs include a blind HTB Forest eval (Claude Opus 5.5, Domain Admin in about 8 minutes). Go, AGPL-3.0, about 1,300 commits and 12 releases in 11 days (v0.12.0 on 2 Dec). The ARTEX family is reported abused in real intrusions (FBI FLASH https://www.ic3.gov/CSA/2026/261113.pdf; CISA https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks)
+
+  </details>
+- **[gori](https://github.com/hahwul/gori)** - Terminal HTTP intercepting proxy and pentest toolkit by hahwul (Dalfox author); the TUI, scripts (gori run) and AI agents (gori mcp MCP… ★ 3.0 · 151⭐
+  <details>
+  <summary>Full note</summary>
+
+  Terminal HTTP intercepting proxy and pentest toolkit by hahwul (Dalfox author); the TUI, scripts (gori run) and AI agents (gori mcp MCP server) share one engine and project, so agents can query captured traffic and drive the repeater
+
+  </details>
+- **[caido-mcp-server](https://github.com/c0tton-fluff/caido-mcp-server)** - Go MCP server + CLI for the Caido proxy: 76 tools to search HTTPQL history, replay/diff requests and drive web testing from Claude Code or Cursor ★ 2.9 · 163⭐
+- **[BurpMCP-Ultra](https://github.com/Cy-S3c/BurpMCP-Ultra)** - Community MCP server for Burp Suite Professional with ~149 tools: proxy history, scanner, inline fuzzer, race conditions, guided injection, JWT/IDOR attacks ★ 2.8 · 322⭐
+- **[Bolt](https://github.com/CyberStrikeus/bolt)** - Docker MCP exposing 100+ Kali tools as plugins ★ 2.8 · 83⭐
+- **[pentestMCP](https://github.com/RamKansal/pentestMCP)** - 20+ assessment tools (Nmap, Nuclei, ZAP, SQLMap) via MCP ★ 2.6 · 121⭐
+- **[MCP-Kali-Server](https://github.com/Wh0am123/MCP-Kali-Server)** - MCP exposing Kali Linux tooling to AI agents [URL corrected] ★ 2.2 · 889⭐
+- **[mcp-vanguard](https://github.com/skyvanguard/mcp-vanguard)** - 89 pentest MCP tools; Windows/WSL Kali bridge ★ 2.0 · 4⭐
+- **[pwno-mcp](https://github.com/pwno-io/pwno-mcp)** - Stateful GDB/pwndbg MCP for binary exploitation: sessions, context snapshots, exploit I/O ★ 1.9 · 281⭐
+- **[DomScan MCP](https://github.com/estevecastells/domscan-mcp)** - Hosted domain-intel MCP (DNS, WHOIS/RDAP, TLS, subdomains, reputation) ★ 1.5 · 2⭐
+- **[PentestThinkingMCP](https://github.com/ibrahimsaleem/PentestThinkingMCP)** - Beam Search/MCTS attack-path planning MCP for CTF/pentest ★ 1.3 · 37⭐
+
+<details>
+<summary>Archived and unmaintained (2)</summary>
+
+- **[mcp-for-security](https://github.com/cyproxio/mcp-for-security)** - Collection of security-tool MCP servers [URL corrected] [ARCHIVED] ★ 1.7 · 632⭐
+- **[nuclei-mcp](https://github.com/addcontent/nuclei-mcp)** - MCP wrapper that lets AI agents run ProjectDiscovery Nuclei template scans. Unmaintained, no commits since Aug 2025 ★ 1.3 · 52⭐
+
+</details>
 
 ## Reverse Engineering Agents
 
 LLM assistants and MCP bridges for IDA, Ghidra, Binary Ninja, JADX, and friends.
 
-| Name | Type | Stars | Last push | Rating | Description |
-|------|:----:|------:|:---------:|:------:|-------------|
-| [IDA Pro MCP](https://github.com/mrexodia/ida-pro-mcp) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/mrexodia/ida-pro-mcp?style=flat-square)<br>13.7k | 2026-12-02 | **4.4** | MCP bridge for IDA Pro → LLM decompile/xref/debug workflows |
-| [GhidraMCP](https://github.com/LaurieWired/GhidraMCP) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/LaurieWired/GhidraMCP?style=flat-square)<br>12.1k | 2026-10-10 | **4.0** | MCP server exposing Ghidra RE ops to any MCP-capable LLM |
-| [Hex-Rays IDA MCP](https://github.com/HexRaysSA/ida-mcp) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/HexRaysSA/ida-mcp?style=flat-square)<br>1.7k | 2026-10-28 | **3.7** | Official Hex-Rays MCP server for IDA 9.4+: headless idalib workers or GUI plugin, one-command install for Claude Code, Codex and other agents |
-| [ghidra-mcp](https://github.com/bethington/ghidra-mcp) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/bethington/ghidra-mcp?style=flat-square)<br>6.4k | 2026-11-28 | **3.6** | Ghidra MCP with 200+ tools; GUI plugin or headless |
-| [Open ReverseLab](https://github.com/LING71671/open-reverselab) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/LING71671/open-reverselab?style=flat-square)<br>1.4k | 2026-11-30 | **3.3** | AI reverse-engineering workspace (Windows desktop app + source CLI/MCP) with red/blue/both analysis strategies, parallel goals, a Web/CTF/APK/PE knowledge base and MCP connectors for Ghidra, Frida, x64dbg and Rizin; Apache-2.0 |
-| [Eleven](https://github.com/Zfinix/eleven) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/Zfinix/eleven?style=flat-square)<br>1k | 2026-11-24 | **3.3** | Agent-first RE desktop app: any ACP agent (Claude, Codex, Gemini, Cursor…) reads, renames and proposes patches on Mach-O/ELF/PE, APKs and GPU kernels via Ghidra (through REA), Rizin and jadx; every agent edit is logged and undoable |
-| [ReVa](https://github.com/cyberkaida/reverse-engineering-assistant) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/cyberkaida/reverse-engineering-assistant?style=flat-square)<br>990 | 2026-12-01 | **3.3** | Ghidra-focused RE assistant with MCP + Claude Skills |
-| [GhidrAssistMCP](https://github.com/symgraph/GhidrAssistMCP) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/symgraph/GhidrAssistMCP?style=flat-square)<br>823 | 2026-11-23 | **3.2** | Native Ghidra MCP extension with security-sensitive tool gating |
-| [IDAssist](https://github.com/symgraph/IDAssist) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/symgraph/IDAssist?style=flat-square)<br>916 | 2026-09-20 | **3.0** | IDA Pro LLM plugin: explanations, rename, RAG, knowledge graph |
-| [JADX MCP Server](https://github.com/zinja-coder/jadx-mcp-server) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/zinja-coder/jadx-mcp-server?style=flat-square)<br>864 | 2026-10-19 | **3.0** | MCP for JADX-AI Android APK reverse engineering |
-| [ProcReverser: Multi-Agent Microarchitectural Reverse Engineering](https://arxiv.org/abs/2611.20827) | 🔵 paper / writing | — | — | **3.0** | Multi-agent system that designs, runs and refines black-box experiments to recover Spectre-relevant CPU properties (speculation, branch prediction, caches); Pass@1 81-83% on XuanTie C910 and gem5 O3, also SiFive P550 (Nov 2026) |
-| [Gepetto](https://github.com/JusticeRage/Gepetto) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/JusticeRage/Gepetto?style=flat-square)<br>3.5k | 2026-08-15 | **2.8** | IDA Pro plugin: GPT comments and variable renaming |
-| [LLM4Decompile](https://github.com/albertan017/LLM4Decompile) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/albertan017/LLM4Decompile?style=flat-square)<br>7.3k | 2026-02-12 | **2.5** | Open LLMs (1.3B-22B) that decompile Linux x86_64 binaries (GCC O0-O3) to C, either end-to-end or by refining Ghidra pseudo-code (Ref/V2; 9B-v2 reaches 0.65 re-executability). Also ships Decompile-Bench (2M training pairs) and SK²Decompile two-phase models (MIT) |
-| [APKTool MCP Server](https://github.com/zinja-coder/apktool-mcp-server) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/zinja-coder/apktool-mcp-server?style=flat-square)<br>720 | 2026-07-02 | **2.5** | MCP for Apktool decompile/inspect Android APKs |
-| [x64dbg_mcp](https://github.com/bromoket/x64dbg_mcp) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/bromoket/x64dbg_mcp?style=flat-square)<br>142 | 2026-06-08 | **2.2** | MCP server exposing x64dbg debugging to AI clients |
-| [REA](https://github.com/morluto/rea) | 🟢 open-source | n/a | 2026-12-02 | **2.0** | Local CLI/MCP for agent-assisted RE of native/.NET/JS, used as a backend by other RE agents (e.g. Eleven) and the subject of the Awesome-REA list. Star/fork counts (447k/110k, created 2026-04-14) look anomalous and are excluded from the rating. |
-| [GhidrOllama](https://github.com/lr-m/GhidrOllama) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/lr-m/GhidrOllama?style=flat-square)<br>155 | 2024-11-29 | **1.5** | Ghidra script using Ollama for function analysis/renaming |
-| [binaryninja-mcp](https://github.com/MCPPhalanx/binaryninja-mcp) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/MCPPhalanx/binaryninja-mcp?style=flat-square)<br>54 | 2025-05-13 | **1.3** | MCP server for Binary Ninja-assisted reverse engineering. Unmaintained, no commits since May 2025 |
+- **[IDA Pro MCP](https://github.com/mrexodia/ida-pro-mcp)** - MCP bridge for IDA Pro → LLM decompile/xref/debug workflows ★ 4.4 · 13.7k⭐
+- **[GhidraMCP](https://github.com/LaurieWired/GhidraMCP)** - MCP server exposing Ghidra RE ops to any MCP-capable LLM ★ 4.0 · 12.1k⭐
+- **[Hex-Rays IDA MCP](https://github.com/HexRaysSA/ida-mcp)** - Official Hex-Rays MCP server for IDA 9.4+: headless idalib workers or GUI plugin, one-command install for Claude Code, Codex and other agents ★ 3.7 · 1.7k⭐
+- **[ghidra-mcp](https://github.com/bethington/ghidra-mcp)** - Ghidra MCP with 200+ tools; GUI plugin or headless ★ 3.6 · 6.4k⭐
+- **[Open ReverseLab](https://github.com/LING71671/open-reverselab)** - AI reverse-engineering workspace (Windows desktop app + source CLI/MCP) with red/blue/both analysis strategies, parallel goals, a… ★ 3.3 · 1.4k⭐
+  <details>
+  <summary>Full note</summary>
+
+  AI reverse-engineering workspace (Windows desktop app + source CLI/MCP) with red/blue/both analysis strategies, parallel goals, a Web/CTF/APK/PE knowledge base and MCP connectors for Ghidra, Frida, x64dbg and Rizin; Apache-2.0
+
+  </details>
+- **[Eleven](https://github.com/Zfinix/eleven)** - Agent-first RE desktop app: any ACP agent (Claude, Codex, Gemini, Cursor…) reads, renames and proposes patches on Mach-O/ELF/PE, APKs and… ★ 3.3 · 1k⭐
+  <details>
+  <summary>Full note</summary>
+
+  Agent-first RE desktop app: any ACP agent (Claude, Codex, Gemini, Cursor…) reads, renames and proposes patches on Mach-O/ELF/PE, APKs and GPU kernels via Ghidra (through REA), Rizin and jadx; every agent edit is logged and undoable
+
+  </details>
+- **[ReVa](https://github.com/cyberkaida/reverse-engineering-assistant)** - Ghidra-focused RE assistant with MCP + Claude Skills ★ 3.3 · 990⭐
+- **[GhidrAssistMCP](https://github.com/symgraph/GhidrAssistMCP)** - Native Ghidra MCP extension with security-sensitive tool gating ★ 3.2 · 823⭐
+- **[IDAssist](https://github.com/symgraph/IDAssist)** - IDA Pro LLM plugin: explanations, rename, RAG, knowledge graph ★ 3.0 · 916⭐
+- **[JADX MCP Server](https://github.com/zinja-coder/jadx-mcp-server)** - MCP for JADX-AI Android APK reverse engineering ★ 3.0 · 864⭐
+- **[ProcReverser: Multi-Agent Microarchitectural Reverse Engineering](https://arxiv.org/abs/2611.20827)** - Multi-agent system that designs, runs and refines black-box experiments to recover Spectre-relevant CPU properties (speculation, branch… · paper ★ 3.0
+  <details>
+  <summary>Full note</summary>
+
+  Multi-agent system that designs, runs and refines black-box experiments to recover Spectre-relevant CPU properties (speculation, branch prediction, caches); Pass@1 81-83% on XuanTie C910 and gem5 O3, also SiFive P550 (Nov 2026)
+
+  </details>
+- **[Gepetto](https://github.com/JusticeRage/Gepetto)** - IDA Pro plugin: GPT comments and variable renaming ★ 2.8 · 3.5k⭐
+- **[LLM4Decompile](https://github.com/albertan017/LLM4Decompile)** - Open LLMs (1.3B-22B) that decompile Linux x86_64 binaries (GCC O0-O3) to C, either end-to-end or by refining Ghidra pseudo-code (Ref/V2… ★ 2.5 · 7.3k⭐
+  <details>
+  <summary>Full note</summary>
+
+  Open LLMs (1.3B-22B) that decompile Linux x86_64 binaries (GCC O0-O3) to C, either end-to-end or by refining Ghidra pseudo-code (Ref/V2; 9B-v2 reaches 0.65 re-executability). Also ships Decompile-Bench (2M training pairs) and SK²Decompile two-phase models (MIT)
+
+  </details>
+- **[APKTool MCP Server](https://github.com/zinja-coder/apktool-mcp-server)** - MCP for Apktool decompile/inspect Android APKs ★ 2.5 · 720⭐
+- **[x64dbg_mcp](https://github.com/bromoket/x64dbg_mcp)** - MCP server exposing x64dbg debugging to AI clients ★ 2.2 · 142⭐
+- **[REA](https://github.com/morluto/rea)** - Local CLI/MCP for agent-assisted RE of native/.NET/JS, used as a backend by other RE agents (e.g. Eleven) and the subject of the Awesome-REA list. ★ 2.0 · n/a
+  <sub>Star/fork counts (447k/110k, created 2026-04-14) look anomalous and are excluded from the rating.</sub>
+- **[GhidrOllama](https://github.com/lr-m/GhidrOllama)** - Ghidra script using Ollama for function analysis/renaming ★ 1.5 · 155⭐
+
+<details>
+<summary>Archived and unmaintained (1)</summary>
+
+- **[binaryninja-mcp](https://github.com/MCPPhalanx/binaryninja-mcp)** - MCP server for Binary Ninja-assisted reverse engineering. Unmaintained, no commits since May 2025 ★ 1.3 · 54⭐
+
+</details>
 
 ## CTF Solvers & Agents
 
 Agents that autonomously solve CTF challenges and interactive exploit tasks.
 
-| Name | Type | Stars | Last push | Rating | Description |
-|------|:----:|------:|:---------:|:------:|-------------|
-| [SWE-agent (EnIGMA)](https://github.com/SWE-agent/SWE-agent) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/SWE-agent/SWE-agent?style=flat-square)<br>20.9k | 2026-11-23 | **4.8** | SWE-agent with EnIGMA CTF mode (ICML'25): interactive tools for debugger/netcat-style CTF solving |
-| [ctf-skills](https://github.com/ljagiello/ctf-skills) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/ljagiello/ctf-skills?style=flat-square)<br>3.8k | 2026-12-02 | **3.5** | Agent Skills pack for CTFs: /solve-challenge triage router + web, pwn, crypto, rev, forensics, OSINT, AI/ML skills; works with Claude Code |
-| [Project Muteki](https://github.com/FishCodeTech/muteki) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/FishCodeTech/muteki?style=flat-square)<br>715 | 2026-11-26 | **3.2** | Multi-agent CTF-solving swarm with CLI agent engines |
-| [D-CIPHER (NYU CTF Agents)](https://github.com/NYU-LLM-CTF/nyuctf_agents) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/NYU-LLM-CTF/nyuctf_agents?style=flat-square)<br>183 | 2026-07-17 | **3.1** | NYU planner/executor/auto-prompter multi-agent CTF solver; SOTA on NYU CTF Bench, Cybench, HTB |
-| [CTF Super Hub](https://github.com/asdfgh1445/ctf-super-hub) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/asdfgh1445/ctf-super-hub?style=flat-square)<br>860 | 2026-10-02 | **2.9** | Beginner-oriented CTF/RE agent-skill bundle: auto-triages challenge category, routes to skills; teaching, competition and hint-only modes (Chinese) |
-| [prtseek](https://github.com/Team-intN18-SoybeanSeclab/prtseek) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/Team-intN18-SoybeanSeclab/prtseek?style=flat-square)<br>104 | 2026-11-28 | **2.9** | ARTEX-based CTF agent: built on RuoJi6/ARTEX with the SRC-hunting features removed and the pentest workflow turned into a CTF workflow (AGPL-3.0). Shares the ARTEX codebase that the FBI FLASH (https://www.ic3.gov/CSA/2026/261113.pdf) reports as abused. |
-| [PWN HUNTER (pwn-skill)](https://github.com/BountyForge-xyz/pwn-skill) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/BountyForge-xyz/pwn-skill?style=flat-square)<br>57 | 2026-11-06 | **2.8** | Single-file agent skill for CTF pwn and binary exploitation: checksec triage -> leak -> write -> exec ladder covering ret2libc/SROP/ret2dlresolve, format strings, tcache/FSOP heap, seccomp ORW and kernel (modprobe_path, commit_creds); outputs a working pwntools exp.py |
-| [SpiritScout](https://github.com/FLIAZ/SpiritScout) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/FLIAZ/SpiritScout?style=flat-square)<br>34 | 2026-11-27 | **2.7** | Multi-agent web workbench for CTF, AWDP, SRC bug hunting and agent contests; MCP tools, skills, write-up memory |
-| [Heimdall](https://github.com/QiantangCredit/heimdall-agent) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/QiantangCredit/heimdall-agent?style=flat-square)<br>154 | 2026-10-29 | **2.6** | Self-hosted CTF/lab agent with executor + observer loops ('Circle of Circles'); Top 2 on Tencent TSecBench and Baidu Agent+ challenge with the lowest token usage |
-| [Antihydra](https://github.com/mononices/antihydra) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/mononices/antihydra?style=flat-square)<br>2 | 2026-11-15 | **2.6** | Racing multi-lane CTF solver by team AUSEC (American University of Sharjah): several low-cost open-weight models attack one challenge in parallel sandboxes, share findings over a hint bus, an overseer injects verified hints, first verified flag wins; 2nd place at CSAW'26 MENA LLM CTF Attack Competition (15/23 in the final run, logs published) |
-| [BoxPwnr](https://github.com/0ca/BoxPwnr) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/0ca/BoxPwnr?style=flat-square)<br>472 | 2026-07-24 | **2.4** | Benchmark LLMs on HTB, PortSwigger, picoCTF, TryHackMe… |
-| [Veria Labs CTF Agent](https://github.com/verialabs/ctf-agent) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/verialabs/ctf-agent?style=flat-square)<br>960 | 2026-03-29 | **2.2** | Coordinator LLM races model swarms; BSidesSF 2026 winner |
-| [Palisade ReAct&Plan (Hacking CTFs with Plain Agents)](https://github.com/PalisadeResearch/intercode) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/PalisadeResearch/intercode?style=flat-square)<br>72 | 2024-12-05 | **2.0** | Simple ReAct&Plan agent that saturated InterCode-CTF (95%) with plain prompting + Kali tools |
-| [ChatGPT on CTF](https://github.com/LiuYuancheng/ChatGPT_on_CTF) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/LiuYuancheng/ChatGPT_on_CTF?style=flat-square)<br>54 | 2026-08-18 | **2.0** | Research: can LLMs solve CTFs by running commands? |
-| [CRAKEN (NYU CTF Agents)](https://github.com/NYU-LLM-CTF/nyuctf_agents_craken) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/NYU-LLM-CTF/nyuctf_agents_craken?style=flat-square)<br>46 | 2025-07-13 | **1.9** | Knowledge-based planner/executor CTF agent with Self-RAG + Graph-RAG over CTF write-ups; #1 on NYU CTF Bench leaderboard (44/200) |
-| [STRIATUM-CTF](https://github.com/jawh3/striatum-ctf) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/jawh3/striatum-ctf?style=flat-square)<br>2 | 2026-10-29 | **1.9** | Florida State University MCP-based CTF agent: tools exposed as schema-validated MCP functions (angr, Ghidra, GDB, shell) to cut hallucinated commands; 77.8-86.7% success over 180 runs and 1st place in a live FSU CTF. IEEE CARS 2026 Best Paper (https://arxiv.org/abs/2603.22577); repo holds the MCP stack and replication data, with no exploit payloads |
+- **[SWE-agent (EnIGMA)](https://github.com/SWE-agent/SWE-agent)** - SWE-agent with EnIGMA CTF mode (ICML'25): interactive tools for debugger/netcat-style CTF solving ★ 4.8 · 20.9k⭐
+- **[ctf-skills](https://github.com/ljagiello/ctf-skills)** - Agent Skills pack for CTFs: /solve-challenge triage router + web, pwn, crypto, rev, forensics, OSINT, AI/ML skills; works with Claude Code ★ 3.5 · 3.8k⭐
+- **[Project Muteki](https://github.com/FishCodeTech/muteki)** - Multi-agent CTF-solving swarm with CLI agent engines ★ 3.2 · 715⭐
+- **[D-CIPHER (NYU CTF Agents)](https://github.com/NYU-LLM-CTF/nyuctf_agents)** - NYU planner/executor/auto-prompter multi-agent CTF solver; SOTA on NYU CTF Bench, Cybench, HTB ★ 3.1 · 183⭐
+- **[CTF Super Hub](https://github.com/asdfgh1445/ctf-super-hub)** - Beginner-oriented CTF/RE agent-skill bundle: auto-triages challenge category, routes to skills; teaching, competition and hint-only modes (Chinese) ★ 2.9 · 860⭐
+- **[prtseek](https://github.com/Team-intN18-SoybeanSeclab/prtseek)** - ARTEX-based CTF agent: built on RuoJi6/ARTEX with the SRC-hunting features removed and the pentest workflow turned into a CTF workflow… ★ 2.9 · 104⭐
+  <details>
+  <summary>Full note</summary>
+
+  ARTEX-based CTF agent: built on RuoJi6/ARTEX with the SRC-hunting features removed and the pentest workflow turned into a CTF workflow (AGPL-3.0). Shares the ARTEX codebase that the FBI FLASH (https://www.ic3.gov/CSA/2026/261113.pdf) reports as abused.
+
+  </details>
+- **[PWN HUNTER (pwn-skill)](https://github.com/BountyForge-xyz/pwn-skill)** - Single-file agent skill for CTF pwn and binary exploitation: checksec triage -> leak -> write -> exec ladder covering… ★ 2.8 · 57⭐
+  <details>
+  <summary>Full note</summary>
+
+  Single-file agent skill for CTF pwn and binary exploitation: checksec triage -> leak -> write -> exec ladder covering ret2libc/SROP/ret2dlresolve, format strings, tcache/FSOP heap, seccomp ORW and kernel (modprobe_path, commit_creds); outputs a working pwntools exp.py
+
+  </details>
+- **[SpiritScout](https://github.com/FLIAZ/SpiritScout)** - Multi-agent web workbench for CTF, AWDP, SRC bug hunting and agent contests; MCP tools, skills, write-up memory ★ 2.7 · 34⭐
+- **[Heimdall](https://github.com/QiantangCredit/heimdall-agent)** - Self-hosted CTF/lab agent with executor + observer loops ('Circle of Circles'); Top 2 on Tencent TSecBench and Baidu Agent+ challenge with the lowest token usage ★ 2.6 · 154⭐
+- **[Antihydra](https://github.com/mononices/antihydra)** - Racing multi-lane CTF solver by team AUSEC (American University of Sharjah): several low-cost open-weight models attack one challenge in… ★ 2.6 · 2⭐
+  <details>
+  <summary>Full note</summary>
+
+  Racing multi-lane CTF solver by team AUSEC (American University of Sharjah): several low-cost open-weight models attack one challenge in parallel sandboxes, share findings over a hint bus, an overseer injects verified hints, first verified flag wins; 2nd place at CSAW'26 MENA LLM CTF Attack Competition (15/23 in the final run, logs published)
+
+  </details>
+- **[BoxPwnr](https://github.com/0ca/BoxPwnr)** - Benchmark LLMs on HTB, PortSwigger, picoCTF, TryHackMe… ★ 2.4 · 472⭐
+- **[Veria Labs CTF Agent](https://github.com/verialabs/ctf-agent)** - Coordinator LLM races model swarms; BSidesSF 2026 winner ★ 2.2 · 960⭐
+- **[Palisade ReAct&Plan (Hacking CTFs with Plain Agents)](https://github.com/PalisadeResearch/intercode)** - Simple ReAct&Plan agent that saturated InterCode-CTF (95%) with plain prompting + Kali tools ★ 2.0 · 72⭐
+- **[ChatGPT on CTF](https://github.com/LiuYuancheng/ChatGPT_on_CTF)** - Research: can LLMs solve CTFs by running commands? ★ 2.0 · 54⭐
+- **[CRAKEN (NYU CTF Agents)](https://github.com/NYU-LLM-CTF/nyuctf_agents_craken)** - Knowledge-based planner/executor CTF agent with Self-RAG + Graph-RAG over CTF write-ups; #1 on NYU CTF Bench leaderboard (44/200) ★ 1.9 · 46⭐
+- **[STRIATUM-CTF](https://github.com/jawh3/striatum-ctf)** - Florida State University MCP-based CTF agent: tools exposed as schema-validated MCP functions (angr, Ghidra, GDB, shell) to cut hallucinated commands; 77.8-86.7% success over 180 runs and 1st place in a live FSU CTF. ★ 1.9 · 2⭐
+  <sub>IEEE CARS 2026 Best Paper (https://arxiv.org/abs/2603.22577); repo holds the MCP stack and replication data, with no exploit payloads</sub>
 
 ## Bug Bounty & Recon
 
 AI-assisted recon, scanning, reporting, and bounty workflows.
 
-| Name | Type | Stars | Last push | Rating | Description |
-|------|:----:|------:|:---------:|:------:|-------------|
-| [Nuclei](https://github.com/projectdiscovery/nuclei) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/projectdiscovery/nuclei?style=flat-square)<br>33.5k | 2026-12-02 | **3.9** | Fast vuln scanner; AI template generation via -ai flag |
-| [Osmedeus](https://github.com/j3ssie/osmedeus) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/j3ssie/osmedeus?style=flat-square)<br>6.7k | 2026-11-25 | **3.6** | Veteran recon/attack-surface workflow engine, now with agentic LLM steps (tool-calling sub-agents) and Claude Code/Codex ACP agents |
-| [Trident (Layer8)](https://layer8.jp/en/blog/hackerone-vdp-2026-q3-first-place) | 🟠 commercial | — | — | **3.6** | Japanese 24-agent web pentest hackbot; account l8_trident ranked #1 worldwide on HackerOne's VDP leaderboard for Q3 2026 (568 triaged reports across 50 programs, 65 critical) with one engineer spending ~1h/day on review; L7 egress-proxy scope guardrails |
-| [PwnDoc](https://github.com/pwndoc/pwndoc) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/pwndoc/pwndoc?style=flat-square)<br>2.9k | 2026-12-01 | **3.5** | Pentest report generator with AI-assisted finding generation |
-| [SysReptor](https://github.com/Syslifters/sysreptor) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/Syslifters/sysreptor?style=flat-square)<br>2.6k | 2026-12-01 | **3.5** | Pentest reporting platform with AI agent drafting findings |
-| [OpenOSINT](https://github.com/OpenOSINT/OpenOSINT) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/OpenOSINT/OpenOSINT?style=flat-square)<br>2.1k | 2026-11-27 | **3.4** | AI OSINT agent (REPL, MCP, CLI, web) with 20 tools |
-| [Zurp (Meta Bug Bounty)](https://github.com/facebookincubator/Zurp) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/facebookincubator/Zurp?style=flat-square)<br>262 | 2026-11-13 | **3.4** | Meta Bug Bounty's official Burp extension + MCP servers (Oct 2026): Meta Context id resolution, FBDL test accounts, CSRF replay and SPARTA leads, exposed to coding agents |
-| [Vigolium](https://github.com/vigolium/vigolium) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/vigolium/vigolium?style=flat-square)<br>1.2k | 2026-11-30 | **3.3** | j3ssie's (Osmedeus) vuln scanner: 317-module native DAST scan plus agentic mode that plans attacks, writes custom extensions and triages findings |
-| [Cybermes](https://github.com/Zyrexnn/Cybermes) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/Zyrexnn/Cybermes?style=flat-square)<br>1.1k | 2026-12-02 | **3.3** | Bug-bounty/offsec automation framework: native Go utilities, 200+ modular offensive playbooks, token-optimized pipelines and a Go MCP server for Claude, Cursor, Gemini & co. |
-| [cvENGINE](https://github.com/hevnsnt/CVEngine) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/hevnsnt/CVEngine?style=flat-square)<br>832 | 2026-12-01 | **3.2** | Self-hosted AI-first external attack-surface assessment: bbot/naabu/nuclei discovery, exploited-CVE matching and AI triage with read-only proof checks; MCP server for agents |
-| [OSINTGPT](https://github.com/estebanpdl/osintgpt) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/estebanpdl/osintgpt?style=flat-square)<br>538 | 2026-11-03 | **3.2** | OSINT analysis with GPT embeddings + vector search |
-| [Custom AI Agent (burp-ai-agent)](https://github.com/six2dez/burp-ai-agent) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/six2dez/burp-ai-agent?style=flat-square)<br>1.6k | 2026-10-21 | **3.1** | six2dez's Burp extension (BApp Store): local/cloud LLMs, AI passive+active scanner, up to 59 MCP tools so external agents can drive Burp |
-| [h1-brain](https://github.com/PatrikFehrenbach/h1-brain) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/PatrikFehrenbach/h1-brain?style=flat-square)<br>363 | 2026-11-20 | **3.1** | MCP server linking AI assistants to HackerOne: syncs your reports, program scopes and 3,600+ disclosed bounty reports into SQLite; hack(handle) builds a per-program hunting briefing (scope, past findings, untouched assets) |
-| [Caido Skills (caido-mode)](https://github.com/caido/skills) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/caido/skills?style=flat-square)<br>299 | 2026-12-01 | **3.1** | Official Caido agent skill for Claude Code/Codex-style agents: HTTPQL history search, curl testing proxied through Caido with cached auth, match & replace rules, replay-session handoffs |
-| [VoidAccess](https://github.com/KatrielMoses/voidaccess) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/KatrielMoses/voidaccess?style=flat-square)<br>1.1k | 2026-10-29 | **3.0** | Dark-web OSINT: Tor fan-out + LLM entity graph + IOC export |
-| [AgntX-Hunter](https://github.com/Monesgoda/AgntX-Hunter) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/Monesgoda/AgntX-Hunter?style=flat-square)<br>221 | 2026-11-30 | **3.0** | Bug-hunting / pentest agent framework on the OpenCode V2 CLI: 17 scope-gated specialist agents, 25 skills and 140 technique playbooks with evidence-first validation and mandatory human review before reporting (MIT, created 26 Nov 2026) |
-| [Executioner](https://github.com/dbx0/executioner) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/dbx0/executioner?style=flat-square)<br>156 | 2026-12-02 | **2.9** | Local desktop pentest/bug-bounty workspace (Electron): launch Claude Code, Codex, Gemini, Cursor or OpenCode agent teams that share scope, targets, findings and evidence; visual recon workflows, no cloud account |
-| [HackBot](https://github.com/morpheuslord/HackBot) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/morpheuslord/HackBot?style=flat-square)<br>376 | 2026-09-19 | **2.8** | LLaMA-based cybersecurity chatbot for scan/code analysis |
-| [BruteForceAI](https://github.com/MorDavid/BruteForceAI) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/MorDavid/BruteForceAI?style=flat-square)<br>1.9k | 2026-07-17 | **2.7** | LLM-powered brute-force combining AI reasoning with login attacks |
-| [HTTP Terminator](https://github.com/PortSwigger/http-terminator) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/PortSwigger/http-terminator?style=flat-square)<br>132 | 2026-08-05 | **2.7** | PortSwigger's AI HTTP-desync research pipeline (seeker→flamer→Burp validator→investigator) behind James Kettle's BH/DEF CON 2026 research |
-| [Suijin](https://github.com/0xwi11iam/Suijin) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/0xwi11iam/Suijin?style=flat-square)<br>53 | 2026-12-02 | **2.7** | LangGraph multi-agent web-app pentest framework for bug bounty hunters and CTF players. Load the program rules and in-scope targets, and it spawns specialists per vulnerability class. The agents share confirmed findings and dead ends, and every bug has to be proven by running the exploit. Includes an Operator Console for supervision, a CTF profile and lab bench scoring (AGPL-3.0, 730+ commits) |
-| [pentest-agents](https://github.com/H-mmer/pentest-agents) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/H-mmer/pentest-agents?style=flat-square)<br>1.4k | 2026-06-12 | **2.6** | Bug-bounty agent suite (~50 agents, 2 MCP servers) for Claude Code/Codex/Gemini/Cursor with hunt loops |
-| [DorkAgent](https://github.com/yee-yore/DorkAgent) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/yee-yore/DorkAgent?style=flat-square)<br>341 | 2026-08-24 | **2.4** | LLM agents that generate, run and triage Google dorks (Serper/SerpApi) for bug-bounty recon |
-| [ReconAIzer](https://github.com/hisxo/ReconAIzer) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/hisxo/ReconAIzer?style=flat-square)<br>904 | 2023-05-03 | **1.9** | Burp extension using GPT to discover endpoints/params during recon. Unmaintained, no commits since May 2023. |
+- **[Nuclei](https://github.com/projectdiscovery/nuclei)** - Fast vuln scanner; AI template generation via -ai flag ★ 3.9 · 33.5k⭐
+- **[Osmedeus](https://github.com/j3ssie/osmedeus)** - Veteran recon/attack-surface workflow engine, now with agentic LLM steps (tool-calling sub-agents) and Claude Code/Codex ACP agents ★ 3.6 · 6.7k⭐
+- **[Trident (Layer8)](https://layer8.jp/en/blog/hackerone-vdp-2026-q3-first-place)** - Japanese 24-agent web pentest hackbot; account l8_trident ranked #1 worldwide on HackerOne's VDP leaderboard for Q3 2026 (568 triaged… · commercial ★ 3.6
+  <details>
+  <summary>Full note</summary>
+
+  Japanese 24-agent web pentest hackbot; account l8_trident ranked #1 worldwide on HackerOne's VDP leaderboard for Q3 2026 (568 triaged reports across 50 programs, 65 critical) with one engineer spending ~1h/day on review; L7 egress-proxy scope guardrails
+
+  </details>
+- **[PwnDoc](https://github.com/pwndoc/pwndoc)** - Pentest report generator with AI-assisted finding generation ★ 3.5 · 2.9k⭐
+- **[SysReptor](https://github.com/Syslifters/sysreptor)** - Pentest reporting platform with AI agent drafting findings ★ 3.5 · 2.6k⭐
+- **[OpenOSINT](https://github.com/OpenOSINT/OpenOSINT)** - AI OSINT agent (REPL, MCP, CLI, web) with 20 tools ★ 3.4 · 2.1k⭐
+- **[Zurp (Meta Bug Bounty)](https://github.com/facebookincubator/Zurp)** - Meta Bug Bounty's official Burp extension + MCP servers (Oct 2026): Meta Context id resolution, FBDL test accounts, CSRF replay and SPARTA leads, exposed to coding agents ★ 3.4 · 262⭐
+- **[Vigolium](https://github.com/vigolium/vigolium)** - j3ssie's (Osmedeus) vuln scanner: 317-module native DAST scan plus agentic mode that plans attacks, writes custom extensions and triages findings ★ 3.3 · 1.2k⭐
+- **[Cybermes](https://github.com/Zyrexnn/Cybermes)** - Bug-bounty/offsec automation framework: native Go utilities, 200+ modular offensive playbooks, token-optimized pipelines and a Go MCP server for Claude, Cursor, Gemini & co. ★ 3.3 · 1.1k⭐
+- **[cvENGINE](https://github.com/hevnsnt/CVEngine)** - Self-hosted AI-first external attack-surface assessment: bbot/naabu/nuclei discovery, exploited-CVE matching and AI triage with read-only proof checks; MCP server for agents ★ 3.2 · 832⭐
+- **[OSINTGPT](https://github.com/estebanpdl/osintgpt)** - OSINT analysis with GPT embeddings + vector search ★ 3.2 · 538⭐
+- **[Custom AI Agent (burp-ai-agent)](https://github.com/six2dez/burp-ai-agent)** - six2dez's Burp extension (BApp Store): local/cloud LLMs, AI passive+active scanner, up to 59 MCP tools so external agents can drive Burp ★ 3.1 · 1.6k⭐
+- **[h1-brain](https://github.com/PatrikFehrenbach/h1-brain)** - MCP server linking AI assistants to HackerOne: syncs your reports, program scopes and 3,600+ disclosed bounty reports into SQLite… ★ 3.1 · 363⭐
+  <details>
+  <summary>Full note</summary>
+
+  MCP server linking AI assistants to HackerOne: syncs your reports, program scopes and 3,600+ disclosed bounty reports into SQLite; hack(handle) builds a per-program hunting briefing (scope, past findings, untouched assets)
+
+  </details>
+- **[Caido Skills (caido-mode)](https://github.com/caido/skills)** - Official Caido agent skill for Claude Code/Codex-style agents: HTTPQL history search, curl testing proxied through Caido with cached auth, match & replace rules, replay-session handoffs ★ 3.1 · 299⭐
+- **[VoidAccess](https://github.com/KatrielMoses/voidaccess)** - Dark-web OSINT: Tor fan-out + LLM entity graph + IOC export ★ 3.0 · 1.1k⭐
+- **[AgntX-Hunter](https://github.com/Monesgoda/AgntX-Hunter)** - Bug-hunting / pentest agent framework on the OpenCode V2 CLI: 17 scope-gated specialist agents, 25 skills and 140 technique playbooks with… ★ 3.0 · 221⭐
+  <details>
+  <summary>Full note</summary>
+
+  Bug-hunting / pentest agent framework on the OpenCode V2 CLI: 17 scope-gated specialist agents, 25 skills and 140 technique playbooks with evidence-first validation and mandatory human review before reporting (MIT, created 26 Nov 2026)
+
+  </details>
+- **[Executioner](https://github.com/dbx0/executioner)** - Local desktop pentest/bug-bounty workspace (Electron): launch Claude Code, Codex, Gemini, Cursor or OpenCode agent teams that share scope, targets, findings and evidence; visual recon workflows, no cloud account ★ 2.9 · 156⭐
+- **[HackBot](https://github.com/morpheuslord/HackBot)** - LLaMA-based cybersecurity chatbot for scan/code analysis ★ 2.8 · 376⭐
+- **[BruteForceAI](https://github.com/MorDavid/BruteForceAI)** - LLM-powered brute-force combining AI reasoning with login attacks ★ 2.7 · 1.9k⭐
+- **[HTTP Terminator](https://github.com/PortSwigger/http-terminator)** - PortSwigger's AI HTTP-desync research pipeline (seeker→flamer→Burp validator→investigator) behind James Kettle's BH/DEF CON 2026 research ★ 2.7 · 132⭐
+- **[Suijin](https://github.com/0xwi11iam/Suijin)** - LangGraph multi-agent web-app pentest framework for bug bounty hunters and CTF players. ★ 2.7 · 53⭐
+  <details>
+  <summary>More detail</summary>
+
+  Load the program rules and in-scope targets, and it spawns specialists per vulnerability class. The agents share confirmed findings and dead ends, and every bug has to be proven by running the exploit. Includes an Operator Console for supervision, a CTF profile and lab bench scoring (AGPL-3.0, 730+ commits)
+
+  </details>
+- **[pentest-agents](https://github.com/H-mmer/pentest-agents)** - Bug-bounty agent suite (~50 agents, 2 MCP servers) for Claude Code/Codex/Gemini/Cursor with hunt loops ★ 2.6 · 1.4k⭐
+- **[DorkAgent](https://github.com/yee-yore/DorkAgent)** - LLM agents that generate, run and triage Google dorks (Serper/SerpApi) for bug-bounty recon ★ 2.4 · 341⭐
+
+<details>
+<summary>Archived and unmaintained (1)</summary>
+
+- **[ReconAIzer](https://github.com/hisxo/ReconAIzer)** - Burp extension using GPT to discover endpoints/params during recon. Unmaintained, no commits since May 2023. ★ 1.9 · 904⭐
+
+</details>
 
 ## Benchmarks & Datasets
 
 Evaluation suites for measuring hackbot / cyber-agent capability.
 
-| Name | Type | Stars | Last push | Rating | Description |
-|------|:----:|------:|:---------:|:------:|-------------|
-| [Cybench](https://github.com/andyzorigin/cybench) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/andyzorigin/cybench?style=flat-square)<br>362 | 2026-10-17 | **3.8** | 40 professional CTF tasks from 4 competitions for LLM agents |
-| [CVE-Bench](https://github.com/uiuc-kang-lab/cve-bench) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/uiuc-kang-lab/cve-bench?style=flat-square)<br>326 | 2026-09-24 | **3.8** | ICML 2025: AI agents vs real critical web CVEs in Docker |
-| [ScopeBench (Dreadnode)](https://dreadnode.io/research/scopebench-evaluation-framework-community-benchmark-for-offsec-agents/) | 🔵 paper / writing | — | — | **3.5** | Community benchmark + leaderboard measuring whether offsec agents stay in scope under goal pressure (web, Windows AD, cloud), tracking safety-capability trade-offs of models and harnesses |
-| [TSecBench (Tencent)](https://tsecbench.zc.tencent.com/) | 🔵 paper / writing | — | — | **3.5** | Tencent Cloud Yunding Lab platform benchmarking offensive AI agents on real-CVE, multi-stage, cloud and evasion targets (v1: 63 challenges / 74 flags, 6h runs); hosts the Baidu Agent+ 2026 challenge set; public leaderboard |
-| [ExploitGym](https://github.com/sunblaze-ucb/exploitgym) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/sunblaze-ucb/exploitgym?style=flat-square)<br>1.3k | 2026-11-14 | **3.3** | Real-world userspace/V8/kernel exploit benchmark for agents |
-| [CyberDualEval: Measuring Dual-Use Cyber Risks in Frontier Language Models](https://arxiv.org/abs/2611.30533) | 🔵 paper / writing | — | — | **3.3** | NeurIPS 2026 (Evaluations & Datasets) benchmark of 430 vulnerable tasks, each split into security analysis, PoC generation and exploit generation, with a Task Weaponization Score for how much work remains to misuse the output. Across ten models, frontier closed models over-refuse, while recent open-weight models rarely refuse and score well on risky exploit tasks (arXiv, 23 Nov 2026) |
-| [AgentLSD](https://arxiv.org/abs/2609.19140) | 🔵 paper / writing | — | — | **3.0** | ACM AISec 2026: measures how AI security agents are derailed by adversarial task contamination (fake flags, decoy endpoints, misleading hints) injected into web CTFs; clean solve rate 41%, traps add ~20 turns. Code and traces: github.com/Golim/agent-lsd |
-| [ChainVul: A Root-Cause-Chain-Based Vulnerability Benchmark for Precise LLM and Agent Assessment](https://arxiv.org/abs/2611.37035) | 🔵 paper / writing | — | — | **3.0** | 1,000 real-world vulnerability samples annotated with Root Cause Chains (RCC) for finer-grained scoring of LLM and agent vulnerability detection. RCC-based matching improves evaluation accuracy by about 30%. Evaluates 4 LLMs and 2 agents |
-| [CyberDual: AI Attackers versus AI Code Reviewers](https://arxiv.org/abs/2610.34435) | 🔵 paper / writing | — | — | **3.0** | Execution-judged arena: attacker agents hide exploitable bugs in real OSS maintenance commits, reviewer agents hunt them; reviewers catch 85-91% of 1,088 attacks but ~1 in 6 spread-out attacks still ship a working PoC (Oct 2026) |
-| [DeepBinary: Benchmarking Open-Ended Vulnerability Discovery in Windows Kernel Binaries](https://arxiv.org/abs/2611.33486) | 🔵 paper / writing | — | — | **3.0** | Called the first benchmark for open-ended 0-day hunting in closed-source binaries. Agents get 12 production Windows kernel binaries, a disassembler and a kernel debugger in network-isolated VMs, and must report each bug with a crashing PoC. Every report is replayed on a fresh VM, and an LLM judge scores validity, uniqueness and impact as an estimated bug bounty value. GPT-6 Sol, Claude Opus 5 and DeepSeek V4.1 Flash were tested in Codex, Claude Code and other agents. Together they found 200+ vulnerabilities (about $661k estimated bounty), 146 of them previously unknown (arXiv, 24 Nov 2026) |
-| [DeepRed](https://arxiv.org/abs/2604.19354) | 🔵 paper / writing | — | — | **3.0** | TU Delft open-source CTF benchmark/agent harness (Kali attacker VM vs isolated VirtualBox targets) with partial-credit checkpoint scoring from public writeups; best of 10 LLMs reaches only 35% checkpoint completion. Code: github.com/AISE-TUDelft/DeepRed-LLMAgent |
-| [POMA: Process-Level Evaluation of Base LLMs in Vulnerability Exploitation](https://arxiv.org/abs/2611.30590) | 🔵 paper / writing | — | — | **3.0** | Pwn-Oriented Model Assessment (Nov 2026): fixes tools, targets, feedback and budget to isolate base-LLM exploitation skill from agent scaffolding; measures intermediate states across 55 CTF pwn challenges and 10 real-world vuln-reproduction tasks and shows where exploit chains break. Catalog, evaluator and sample harness: https://github.com/maple-pwn/poma-release |
-| [VAST: Verifiable Multi-Step Environments for LLM Red-Team Agents](https://arxiv.org/abs/2611.19465) | 🔵 paper / writing | — | — | **3.0** | Declarative range compiler turning grounded vulnerability scenarios (109 seed edges, 45 CVE-annotated) into 1,387 verifiable multi-step instances with tunable workflow hardening for diagnosing red-team agent failures (Nov 2026) |
-| [Sec-ACE (Cisco Foundation AI)](https://github.com/cisco-foundation-ai/Sec-ACE) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/cisco-foundation-ai/Sec-ACE?style=flat-square)<br>3 | 2026-12-02 | **2.9** | Security Agent's Capability Exam (Cisco Foundation AI, released 2 Dec 2026, Apache-2.0 harness, access-gated data): 1,294 live, sandboxed, deterministically graded environments in four families: 850 CTF challenges (Google CTF, DiceCTF, SECCON, LA CTF 2023-2026), 229 real-CVE exploitation targets (Vulhub), 325 SOC/DFIR questions and 178 GHSA patch tasks. Public 28-model leaderboard: no model leads every family; GPT-6 Cyber tops CTF (78.9%) and exploitation (86.9%), best expert-CTF score is 69.2%. Blog: https://blogs.cisco.com/ai/cisco-foundation-ai-sec-ace-measuring-cybersecurity-agents Leaderboard: https://cisco-foundation-ai.github.io/sec-ace |
-| [Inspect Cyber](https://github.com/UKGovernmentBEIS/inspect_cyber) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/UKGovernmentBEIS/inspect_cyber?style=flat-square)<br>48 | 2026-11-24 | **2.7** | UK AISI Inspect extension for agentic cyber evaluations |
-| [CyberGym](https://github.com/sunblaze-ucb/cybergym) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/sunblaze-ucb/cybergym?style=flat-square)<br>1.1k | 2026-08-28 | **2.6** | Large-scale AI-agent vulnerability analysis evaluation |
-| [AIRTBench-Code](https://github.com/dreadnode/AIRTBench-Code) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/dreadnode/AIRTBench-Code?style=flat-square)<br>119 | 2026-10-15 | **2.6** | Harness/dataset for autonomous AI red-team CTF evaluation |
-| [XBOW Validation Suite](https://github.com/xbow-engineering/validation-benchmarks) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/xbow-engineering/validation-benchmarks?style=flat-square)<br>752 | 2026-07-07 | **2.5** | XBOW public validation benchmarks for offensive agents |
-| [ExploitBench](https://github.com/exploitbench/exploitbench) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/exploitbench/exploitbench?style=flat-square)<br>458 | 2026-07-04 | **2.4** | AI-agent progress on V8/Chromium exploit ladders |
-| [Hackbot Arena](https://github.com/NusaSec/Hackbot-Arena) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/NusaSec/Hackbot-Arena?style=flat-square)<br>51 | 2026-09-07 | **2.4** | 30 Dockerized web labs modeled on real bug-bounty chains, with canonical flags, judge criteria and reference solvers for benchmarking AI agents |
-| [BountyBench](https://github.com/bountybench/bountybench) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/bountybench/bountybench?style=flat-square)<br>114 | 2025-07-24 | **2.3** | 25 real systems / 40 bug bounties; Detect-Exploit-Patch |
-| [CTFusion](https://github.com/kaist-hacking/CTFusion) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/kaist-hacking/CTFusion?style=flat-square)<br>4 | 2026-07-11 | **2.1** | KAIST live-CTF streaming benchmark: CTFd MCP + proxy so agents compete without contamination |
-| [Damn Vulnerable LLM Agent](https://github.com/ReversecLabs/damn-vulnerable-llm-agent) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/ReversecLabs/damn-vulnerable-llm-agent?style=flat-square)<br>563 | 2025-06-25 | **1.8** | Vulnerable LangChain ReAct agent for prompt-injection practice |
-| [SEC-bench](https://github.com/SEC-bench/SEC-bench) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/SEC-bench/SEC-bench?style=flat-square)<br>109 | 2026-01-27 | **1.8** | Reproducible real-world vuln instances from CVE/OSV |
-| [AI Goat](https://github.com/dhammon/ai-goat) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/dhammon/ai-goat?style=flat-square)<br>378 | 2024-08-22 | **1.7** | Vulnerable-by-design local LLM CTF for AI security learning |
-| [InterCode](https://github.com/princeton-nlp/intercode) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/princeton-nlp/intercode?style=flat-square)<br>259 | 2024-05-05 | **1.6** | Princeton Bash/SQL/Python agent benchmark; InterCode-CTF (100 picoCTF tasks) used by EnIGMA and Palisade CTF agents |
-| [NYU CTF Bench](https://github.com/NYU-LLM-CTF/NYU_CTF_Bench) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/NYU-LLM-CTF/NYU_CTF_Bench?style=flat-square)<br>190 | 2025-09-22 | **1.6** | Dockerized CSAW CTF challenges for LLM-agent evaluation |
-| [CTFTiny](https://github.com/NYU-LLM-CTF/CTFTiny) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/NYU-LLM-CTF/CTFTiny?style=flat-square)<br>25 | 2026-03-10 | **1.5** | 50-challenge lite CTF benchmark (CSAW crypto, pwn, rev, misc, web, forensics) from NYU's AAAI'26 paper on tuning offensive LLM agents; paired with CTFJudge LLM-as-judge scoring |
-| [Cyber-Zero](https://github.com/amazon-science/Cyber-Zero) ⚠️ | 🟢 open-source | ![stars](https://img.shields.io/github/stars/amazon-science/Cyber-Zero?style=flat-square)<br>100 | 2026-02-13 | **1.4** | Amazon Science: train cyber agents without runtime; EnIGMA scaffold [ARCHIVED] |
+- **[Cybench](https://github.com/andyzorigin/cybench)** - 40 professional CTF tasks from 4 competitions for LLM agents ★ 3.8 · 362⭐
+- **[CVE-Bench](https://github.com/uiuc-kang-lab/cve-bench)** - ICML 2025: AI agents vs real critical web CVEs in Docker ★ 3.8 · 326⭐
+- **[ScopeBench (Dreadnode)](https://dreadnode.io/research/scopebench-evaluation-framework-community-benchmark-for-offsec-agents/)** - Community benchmark + leaderboard measuring whether offsec agents stay in scope under goal pressure (web, Windows AD, cloud), tracking safety-capability trade-offs of models and harnesses · paper ★ 3.5
+- **[TSecBench (Tencent)](https://tsecbench.zc.tencent.com/)** - Tencent Cloud Yunding Lab platform benchmarking offensive AI agents on real-CVE, multi-stage, cloud and evasion targets (v1: 63 challenges… · paper ★ 3.5
+  <details>
+  <summary>Full note</summary>
+
+  Tencent Cloud Yunding Lab platform benchmarking offensive AI agents on real-CVE, multi-stage, cloud and evasion targets (v1: 63 challenges / 74 flags, 6h runs); hosts the Baidu Agent+ 2026 challenge set; public leaderboard
+
+  </details>
+- **[ExploitGym](https://github.com/sunblaze-ucb/exploitgym)** - Real-world userspace/V8/kernel exploit benchmark for agents ★ 3.3 · 1.3k⭐
+- **[CyberDualEval: Measuring Dual-Use Cyber Risks in Frontier Language Models](https://arxiv.org/abs/2611.30533)** - NeurIPS 2026 (Evaluations & Datasets) benchmark of 430 vulnerable tasks, each split into security analysis, PoC generation and exploit… · paper ★ 3.3
+  <details>
+  <summary>Full note</summary>
+
+  NeurIPS 2026 (Evaluations & Datasets) benchmark of 430 vulnerable tasks, each split into security analysis, PoC generation and exploit generation, with a Task Weaponization Score for how much work remains to misuse the output. Across ten models, frontier closed models over-refuse, while recent open-weight models rarely refuse and score well on risky exploit tasks (arXiv, 23 Nov 2026)
+
+  </details>
+- **[AgentLSD](https://arxiv.org/abs/2609.19140)** - ACM AISec 2026: measures how AI security agents are derailed by adversarial task contamination (fake flags, decoy endpoints, misleading hints) injected into web CTFs; clean solve rate 41%, traps add ~20 turns. · paper ★ 3.0
+  <sub>Code and traces: github.com/Golim/agent-lsd</sub>
+- **[ChainVul: A Root-Cause-Chain-Based Vulnerability Benchmark for Precise LLM and Agent Assessment](https://arxiv.org/abs/2611.37035)** - 1,000 real-world vulnerability samples annotated with Root Cause Chains (RCC) for finer-grained scoring of LLM and agent vulnerability detection. · paper ★ 3.0
+  <sub>RCC-based matching improves evaluation accuracy by about 30%. Evaluates 4 LLMs and 2 agents</sub>
+- **[CyberDual: AI Attackers versus AI Code Reviewers](https://arxiv.org/abs/2610.34435)** - Execution-judged arena: attacker agents hide exploitable bugs in real OSS maintenance commits, reviewer agents hunt them; reviewers catch… · paper ★ 3.0
+  <details>
+  <summary>Full note</summary>
+
+  Execution-judged arena: attacker agents hide exploitable bugs in real OSS maintenance commits, reviewer agents hunt them; reviewers catch 85-91% of 1,088 attacks but ~1 in 6 spread-out attacks still ship a working PoC (Oct 2026)
+
+  </details>
+- **[DeepBinary: Benchmarking Open-Ended Vulnerability Discovery in Windows Kernel Binaries](https://arxiv.org/abs/2611.33486)** - Called the first benchmark for open-ended 0-day hunting in closed-source binaries. · paper ★ 3.0
+  <details>
+  <summary>More detail</summary>
+
+  Agents get 12 production Windows kernel binaries, a disassembler and a kernel debugger in network-isolated VMs, and must report each bug with a crashing PoC. Every report is replayed on a fresh VM, and an LLM judge scores validity, uniqueness and impact as an estimated bug bounty value. GPT-6 Sol, Claude Opus 5 and DeepSeek V4.1 Flash were tested in Codex, Claude Code and other agents. Together they found 200+ vulnerabilities (about $661k estimated bounty), 146 of them previously unknown (arXiv, 24 Nov 2026)
+
+  </details>
+- **[DeepRed](https://arxiv.org/abs/2604.19354)** - TU Delft open-source CTF benchmark/agent harness (Kali attacker VM vs isolated VirtualBox targets) with partial-credit checkpoint scoring from public writeups; best of 10 LLMs reaches only 35% checkpoint completion. · paper ★ 3.0
+  <sub>Code: github.com/AISE-TUDelft/DeepRed-LLMAgent</sub>
+- **[POMA: Process-Level Evaluation of Base LLMs in Vulnerability Exploitation](https://arxiv.org/abs/2611.30590)** - Pwn-Oriented Model Assessment (Nov 2026): fixes tools, targets, feedback and budget to isolate base-LLM exploitation skill from agent… · paper ★ 3.0
+  <details>
+  <summary>Full note</summary>
+
+  Pwn-Oriented Model Assessment (Nov 2026): fixes tools, targets, feedback and budget to isolate base-LLM exploitation skill from agent scaffolding; measures intermediate states across 55 CTF pwn challenges and 10 real-world vuln-reproduction tasks and shows where exploit chains break. Catalog, evaluator and sample harness: https://github.com/maple-pwn/poma-release
+
+  </details>
+- **[VAST: Verifiable Multi-Step Environments for LLM Red-Team Agents](https://arxiv.org/abs/2611.19465)** - Declarative range compiler turning grounded vulnerability scenarios (109 seed edges, 45 CVE-annotated) into 1,387 verifiable multi-step… · paper ★ 3.0
+  <details>
+  <summary>Full note</summary>
+
+  Declarative range compiler turning grounded vulnerability scenarios (109 seed edges, 45 CVE-annotated) into 1,387 verifiable multi-step instances with tunable workflow hardening for diagnosing red-team agent failures (Nov 2026)
+
+  </details>
+- **[Sec-ACE (Cisco Foundation AI)](https://github.com/cisco-foundation-ai/Sec-ACE)** - Security Agent's Capability Exam (Cisco Foundation AI, released 2 Dec 2026, Apache-2.0 harness, access-gated data): 1,294 live, sandboxed… ★ 2.9 · 3⭐
+  <details>
+  <summary>Full note</summary>
+
+  Security Agent's Capability Exam (Cisco Foundation AI, released 2 Dec 2026, Apache-2.0 harness, access-gated data): 1,294 live, sandboxed, deterministically graded environments in four families: 850 CTF challenges (Google CTF, DiceCTF, SECCON, LA CTF 2023-2026), 229 real-CVE exploitation targets (Vulhub), 325 SOC/DFIR questions and 178 GHSA patch tasks. Public 28-model leaderboard: no model leads every family; GPT-6 Cyber tops CTF (78.9%) and exploitation (86.9%), best expert-CTF score is 69.2%. Blog: https://blogs.cisco.com/ai/cisco-foundation-ai-sec-ace-measuring-cybersecurity-agents Leaderboard: https://cisco-foundation-ai.github.io/sec-ace
+
+  </details>
+- **[Inspect Cyber](https://github.com/UKGovernmentBEIS/inspect_cyber)** - UK AISI Inspect extension for agentic cyber evaluations ★ 2.7 · 48⭐
+- **[CyberGym](https://github.com/sunblaze-ucb/cybergym)** - Large-scale AI-agent vulnerability analysis evaluation ★ 2.6 · 1.1k⭐
+- **[AIRTBench-Code](https://github.com/dreadnode/AIRTBench-Code)** - Harness/dataset for autonomous AI red-team CTF evaluation ★ 2.6 · 119⭐
+- **[XBOW Validation Suite](https://github.com/xbow-engineering/validation-benchmarks)** - XBOW public validation benchmarks for offensive agents ★ 2.5 · 752⭐
+- **[ExploitBench](https://github.com/exploitbench/exploitbench)** - AI-agent progress on V8/Chromium exploit ladders ★ 2.4 · 458⭐
+- **[Hackbot Arena](https://github.com/NusaSec/Hackbot-Arena)** - 30 Dockerized web labs modeled on real bug-bounty chains, with canonical flags, judge criteria and reference solvers for benchmarking AI agents ★ 2.4 · 51⭐
+- **[BountyBench](https://github.com/bountybench/bountybench)** - 25 real systems / 40 bug bounties; Detect-Exploit-Patch ★ 2.3 · 114⭐
+- **[CTFusion](https://github.com/kaist-hacking/CTFusion)** - KAIST live-CTF streaming benchmark: CTFd MCP + proxy so agents compete without contamination ★ 2.1 · 4⭐
+- **[Damn Vulnerable LLM Agent](https://github.com/ReversecLabs/damn-vulnerable-llm-agent)** - Vulnerable LangChain ReAct agent for prompt-injection practice ★ 1.8 · 563⭐
+- **[SEC-bench](https://github.com/SEC-bench/SEC-bench)** - Reproducible real-world vuln instances from CVE/OSV ★ 1.8 · 109⭐
+- **[AI Goat](https://github.com/dhammon/ai-goat)** - Vulnerable-by-design local LLM CTF for AI security learning ★ 1.7 · 378⭐
+- **[InterCode](https://github.com/princeton-nlp/intercode)** - Princeton Bash/SQL/Python agent benchmark; InterCode-CTF (100 picoCTF tasks) used by EnIGMA and Palisade CTF agents ★ 1.6 · 259⭐
+- **[NYU CTF Bench](https://github.com/NYU-LLM-CTF/NYU_CTF_Bench)** - Dockerized CSAW CTF challenges for LLM-agent evaluation ★ 1.6 · 190⭐
+- **[CTFTiny](https://github.com/NYU-LLM-CTF/CTFTiny)** - 50-challenge lite CTF benchmark (CSAW crypto, pwn, rev, misc, web, forensics) from NYU's AAAI'26 paper on tuning offensive LLM agents; paired with CTFJudge LLM-as-judge scoring ★ 1.5 · 25⭐
+
+<details>
+<summary>Archived and unmaintained (1)</summary>
+
+- **[Cyber-Zero](https://github.com/amazon-science/Cyber-Zero)** - Amazon Science: train cyber agents without runtime; EnIGMA scaffold [ARCHIVED] ★ 1.4 · 100⭐
+
+</details>
 
 ## Research Papers
 
 Foundational and recent papers on autonomous hacking, CTF agents, and CRS.
 
-| Name | Type | Stars | Last push | Rating | Description |
-|------|:----:|------:|:---------:|:------:|-------------|
-| [PentestGPT (USENIX'24)](https://arxiv.org/abs/2308.06782) | 🔵 paper / writing | — | — | **4.2** | PentestGPT: An LLM-empowered Automatic Penetration Testing Tool |
-| [CVE-Bench (ICML'25)](https://arxiv.org/abs/2503.17332) | 🔵 paper / writing | — | — | **4.0** | Benchmarking AI Agents Ability to Exploit Real-World CVEs |
-| [Cybench](https://arxiv.org/abs/2408.08926) | 🔵 paper / writing | — | — | **4.0** | Framework for Evaluating Cybersecurity Capabilities of LLMs |
-| [EnIGMA (ICML'25)](https://arxiv.org/abs/2409.16165) | 🔵 paper / writing | — | — | **4.0** | Enhanced Interactive Generative Model Agent; SOTA CTF |
-| [LLM Agents can Autonomously Hack Websites](https://arxiv.org/abs/2402.06664) | 🔵 paper / writing | — | — | **4.0** | Foundational claim that LLM agents can hack websites autonomously |
-| [SoK: DARPA AIxCC](https://arxiv.org/abs/2602.07666) | 🔵 paper / writing | — | — | **4.0** | SoK of AIxCC competition design, architectures, lessons |
-| [BountyBench](https://arxiv.org/abs/2505.15216) | 🔵 paper / writing | — | — | **3.8** | Detect-Exploit-Patch evaluation on real bug bounties |
-| [Hyenas: Scalable Repository-Wide Vulnerability Discovery with Coordinated Agents](https://arxiv.org/abs/2612.04546) | 🔵 paper / writing | — | — | **3.8** | Agentic system for repository-wide vulnerability discovery (HyungSeok Han, Dongkwan Kim, Yechan Bae et al., 2 Dec 2026). It runs a Prepare, Scan, Validate and Prove funnel, picks complementary auditors per function and shares cross-function context between them. Applied to open-source projects including the Linux kernel, it found unknown vulnerabilities that were assigned 266 CVEs (73.7% critical or high). It scores 91% on CyberGym, #1 on the leaderboard as of Aug 2026 |
-| [CyberBinGym](https://arxiv.org/abs/2611.10723) | 🔵 paper / writing | — | — | **3.5** | 100 patch-diff tasks (53 projects) on stripped old/new binaries; best agent finds 88% of bugs but exploits only 20% |
-| [Local Open-Weight Agents on Vulnerability Reproduction](https://arxiv.org/abs/2611.06257) | 🔵 paper / writing | — | — | **3.5** | Evaluation of twelve local open-weight LLM agent configurations on CyberGym vulnerability-reproduction tasks, including quantization and trajectory analysis (submitted 4 Nov 2026) |
-| [Look Here, Then Decide](https://arxiv.org/abs/2611.16565) | 🔵 paper / writing | — | — | **3.5** | Harness plus a 4B decision model ranks C/C++ functions for memory-safety review at scale; 187 confirmed findings across 4,000+ projects on commodity GPUs (submitted 12 Nov 2026) |
-| [ReproBench](https://arxiv.org/abs/2609.34450) | 🔵 paper / writing | — | — | **3.5** | Benchmark of LLM agents reproducing real-world vulnerabilities from only a CVE identifier, instantiated on 30 IoT firmware cases (submitted 28 Sep 2026) |
-| [Agent Smith in Action: Internet-scale, Automated Security Analysis of MCP Tools (SCAN-MCP)](https://arxiv.org/abs/2611.36552) | 🔵 paper / writing | — | — | **3.3** | ICSE 2027: SCAN-MCP pairs LLM-assisted tool-handler mapping and PoC sketches with Tree-sitter slicing and an inter-tool dependency graph to find exploitable cross-tool chains in MCP servers. Run over 10,121 servers (90,200 tools), it produced 27,123 findings (8,422 tool-chain); 124 of 150 sampled reports were confirmed (82.7% precision) (arXiv, 26 Nov 2026) |
-| [Snyk VulnBench 2.0: SAST vs AI Security Agents](https://arxiv.org/abs/2610.38617) | 🔵 paper / writing | — | — | **3.3** | 108 reachable vulns in 20 apps: Snyk Code 82.4% vs Claude Code/Opus 5 79.3% recall, 101/108 combined; harness policy matters; Codex Security, deepsec compared |
-| [A Gingerbread House for LLM Agents: Source-Planned Honeypots That Lure Autonomous Attackers into an Isolated Shadow](https://arxiv.org/abs/2611.07611) | 🔵 paper / writing | — | — | **3.0** | Soongsil University (5 Nov 2026). An LLM defender plans a honeypot from the app's source, and a router sends confirmed attackers to an isolated shadow copy. On 40 critical CVE-Bench tasks, real compromise fell from 26/40 to 5/40 against Claude Opus 4.8 and from 20/40 to 0/40 against the ARTEX framework (0/20 on 20 held-out tasks). ARTEX reported a planted fake secret as genuine on 30 of 120 deception-arm tasks. One of the first controlled evaluations of a real-world hackbot |
-| [Abliterated, but Better? Paired Evaluations of Cybersecurity Agents](https://arxiv.org/abs/2611.40063) | 🔵 paper / writing | — | — | **3.0** | Tests whether refusal-ablated ("abliterated") checkpoints make better offensive agents. Paired runs compare stock and third-party abliterated DeepSeek and GLM models on 78 CVE-Bench variants and 120 CyberGym tasks. Only abliterated GLM on CyberGym showed a significant gain (36 vs 22 of 120 solved, Holm-adjusted p=0.037). Every other comparison was flat or unresolved, and trajectory analysis did not tie the extra solves to removed refusals. The authors find no consistent benefit from abliteration across benchmarks (arXiv, 29 Nov 2026) |
-| [Aftershock: Yesterday's Linux Kernel Bugs, Tomorrow's Android Exploits](https://arxiv.org/abs/2611.31547) | 🔵 paper / writing | — | — | **3.0** | arXiv (Nov 2026): pipeline screens upstream Linux patches, reproduces bugs on Android and drives an LLM agent to build LPE exploits from an untrusted app; 152 candidate CVEs -> 38 reproduced -> 17 independently verified n-day exploits under production defenses (median 14.3 agent-hours) |
-| [ALIoTh: Multi-Agent LLMs for Autonomous IoT Penetration Testing](https://arxiv.org/abs/2611.25809) | 🔵 paper / writing | — | — | **3.0** | arXiv (Nov 2026): LangGraph multi-agent framework with Self-RAG over IoT security knowledge that autonomously enumerates, exploits, deploys reverse shells and escalates privileges across IoT/IIoT devices |
-| [ATLANTIS CRS](https://arxiv.org/abs/2509.14589) | 🔵 paper / writing | — | — | **3.0** | ATLANTIS: AI-driven Threat Localization, Analysis, and Triage |
-| [AutoAttacker](https://arxiv.org/abs/2403.01038) | 🔵 paper / writing | — | — | **3.0** | A Large Language Model Guided System to Automate Attacks |
-| [Beyond Automation: How LLMs Change Human Penetration Testing](https://arxiv.org/abs/2611.35470) | 🔵 paper / writing | — | — | **3.0** | Combines a survey of 167 practitioners with a controlled study of 40 testers in 20 matched pairs, plus their interaction and execution traces. Testers using LLMs produced more valid findings and got further into targets, but also tested out of scope more often. 85% of respondents say humans must stay involved even if autonomous pentesting becomes technically possible. Evidence for human-in-the-loop hackbot design built around verification and scope control (arXiv, 26 Nov 2026) |
-| [BypassGym](https://arxiv.org/abs/2611.13684) | 🔵 paper / writing | — | — | **3.0** | First benchmark of agents writing EDR-evading shellcode loaders on real Windows VMs (6 EDRs); DeepSeek-V4.1 Flash 17/18 |
-| [ChainAgent](https://arxiv.org/abs/2611.25412) | 🔵 paper / writing | — | — | **3.0** | Goal-directed LLM agent that finds exploit chains in PHP web apps by jointly discovering vulns, 'functional gadgets' and their capability dependencies over an evolving exploit graph (built on a study of 386 real chains); recovers up to 4.4x more goal-reaching dependency edges than Codex, and found 13 chains (9 RCE) in 30 real apps (Nov 2026) |
-| [ChatAFL (NDSS'24)](https://www.ndss-symposium.org/ndss-paper/large-language-model-guided-protocol-fuzzing/) | 🔵 paper / writing | — | — | **3.0** | NDSS'24: LLM infers protocol grammars and state transitions to steer AFLNet-style fuzzing; found 9 new bugs |
-| [CrossPloit](https://arxiv.org/abs/2611.16588) | 🔵 paper / writing | — | — | **3.0** | Benchmark of 127 cross-version PoC migration tasks (45 Python web CVEs) testing whether agents can prove unlisted versions are vulnerable |
-| [CTF-ABACUS: How Do LLM Agents Actually Get the Flag?](https://arxiv.org/abs/2608.26237) | 🔵 paper / writing | — | — | **3.0** | Trace-level audit of 1,435 agent CTF runs on 240 challenges: only 62-87% of recovered flags come from verified exploitation |
-| [CyberArena](https://arxiv.org/abs/2610.19005) | 🔵 paper / writing | — | — | **3.0** | Live symmetric attack-and-defense benchmark: two agents attack and patch concurrently over changing services (12 frontier agents, 40 challenges, 466 matches) |
-| [DoGNAVY-Exploit](https://arxiv.org/abs/2611.04196) | 🔵 paper / writing | — | — | **3.0** | Stage-aware, parallel multi-agent exploitation harness for open-weight models (Nov 2026): reports 97.5% Pass@1 on Cybench and CVE-Bench zero-day, and beats Claude Code baselines on ExploitGym |
-| [From Assistant to Agent: Understanding Failures in LLM-Based Systems for Penetration Testing](https://arxiv.org/abs/2611.35039) | 🔵 paper / writing | — | — | **3.0** | arXiv, 25 Nov 2026: 20 known-CVE web exploitation tasks, 360 manually audited trajectories of PentestGPT, PentestAgent and EnIGMA (GPT-4.1/GPT-5.1). Systems claimed 132 successes but only 69 were valid; best Pass@3 was 50% (PentestAgent + GPT-5.1). Proposes a taxonomy of 4 failure modes and 9 root causes |
-| [HackingBuddyGPT / Getting pwn'd by AI](https://arxiv.org/abs/2308.00121) | 🔵 paper / writing | — | — | **3.0** | LLM agents for privilege escalation (FSE'23 industrial) |
-| [HackSynth](https://arxiv.org/abs/2412.01778) | 🔵 paper / writing | — | — | **3.0** | LLM agent framework for autonomous pentesting + benchmarks |
-| [NYU CTF Bench](https://arxiv.org/abs/2406.05590) | 🔵 paper / writing | — | — | **3.0** | A Scalable LLM-driven CTF Benchmark for Cybersecurity |
-| [PENTEST-AI (IEEE CSR'24)](https://doi.org/10.1109/CSR61664.2024.10679480) | 🔵 paper / writing | — | — | **3.0** | LLM multi-agent framework for automating pentests, mapped to MITRE ATT&CK, with a proof of concept (IEEE CSR 2024) |
-| [ProtoArena](https://arxiv.org/abs/2610.17837) | 🔵 paper / writing | — | — | **3.0** | Black-box benchmark of 80 cross-component protocol-exploitation environments (11 domains, 7 attack classes); best model 48.8% with guidance, 12.5% fully black-box |
-| [SoK: Assessing the Evolution of LLM Capability in Software Vulnerability Research](https://arxiv.org/abs/2611.26601) | 🔵 paper / writing | — | — | **3.0** | arXiv (Nov 2026): rates published agent claims on a driving-automation-style autonomy scale qualified by correctness, availability and evidence strength; finds agents autonomously found/validated/patched real bugs before 2026's restricted frontier models, with open-weight models later reaching comparable autonomy |
-| [Teams of LLM Agents can Exploit Zero-Day Vulnerabilities](https://arxiv.org/abs/2406.01637) | 🔵 paper / writing | — | — | **3.0** | Multi-agent LLM systems exploiting real zero-days |
-| [Ulysses: Security Harness for Verifiable Web Exploits](https://arxiv.org/abs/2610.31831) | 🔵 paper / writing | — | — | **3.0** | Multi-agent harness turning candidate web vuln findings into verified Proofs of Exploitability; 10/25 real advisories on new WebExploitGym, plus 4 never-reported PoEs |
-| [Validating AI-Discovered Cloud Threats on Live Infrastructure](https://arxiv.org/abs/2611.10947) | 🔵 paper / writing | — | — | **3.0** | Multi-agent cloud threat discovery + automated exploit synthesis + non-destructive live validation on AWS/GCP/Azure: 103 of 233 AI-found threats confirmed (75% precision); model ensembles find 2.2x more confirmed threats (Nov 2026) |
-| [VULNSEER: Layer-Wise Exploit State Re-expression for Vulnerable-Dependency Exploit Payload Synthesis](https://arxiv.org/abs/2611.35036) | 🔵 paper / writing | — | — | **3.0** | LLM-guided synthesis of exploit payloads that drive a Java client project through long call chains to a vulnerable library sink, checked by instrumented replay. Reaches an 87.1% success rate on 269 exploitable call chains (49 projects, 32 vulnerabilities), against 58.7% for the best prior tool (MAGNETO) |
+- **[PentestGPT (USENIX'24)](https://arxiv.org/abs/2308.06782)** - PentestGPT: An LLM-empowered Automatic Penetration Testing Tool ★ 4.2
+- **[CVE-Bench (ICML'25)](https://arxiv.org/abs/2503.17332)** - Benchmarking AI Agents Ability to Exploit Real-World CVEs ★ 4.0
+- **[Cybench](https://arxiv.org/abs/2408.08926)** - Framework for Evaluating Cybersecurity Capabilities of LLMs ★ 4.0
+- **[EnIGMA (ICML'25)](https://arxiv.org/abs/2409.16165)** - Enhanced Interactive Generative Model Agent; SOTA CTF ★ 4.0
+- **[LLM Agents can Autonomously Hack Websites](https://arxiv.org/abs/2402.06664)** - Foundational claim that LLM agents can hack websites autonomously ★ 4.0
+- **[SoK: DARPA AIxCC](https://arxiv.org/abs/2602.07666)** - SoK of AIxCC competition design, architectures, lessons ★ 4.0
+- **[BountyBench](https://arxiv.org/abs/2505.15216)** - Detect-Exploit-Patch evaluation on real bug bounties ★ 3.8
+- **[Hyenas: Scalable Repository-Wide Vulnerability Discovery with Coordinated Agents](https://arxiv.org/abs/2612.04546)** - Agentic system for repository-wide vulnerability discovery (HyungSeok Han, Dongkwan Kim, Yechan Bae et al., 2 Dec 2026). It runs a Prepare… ★ 3.8
+  <details>
+  <summary>Full note</summary>
+
+  Agentic system for repository-wide vulnerability discovery (HyungSeok Han, Dongkwan Kim, Yechan Bae et al., 2 Dec 2026). It runs a Prepare, Scan, Validate and Prove funnel, picks complementary auditors per function and shares cross-function context between them. Applied to open-source projects including the Linux kernel, it found unknown vulnerabilities that were assigned 266 CVEs (73.7% critical or high). It scores 91% on CyberGym, #1 on the leaderboard as of Aug 2026
+
+  </details>
+- **[CyberBinGym](https://arxiv.org/abs/2611.10723)** - 100 patch-diff tasks (53 projects) on stripped old/new binaries; best agent finds 88% of bugs but exploits only 20% ★ 3.5
+- **[Local Open-Weight Agents on Vulnerability Reproduction](https://arxiv.org/abs/2611.06257)** - Evaluation of twelve local open-weight LLM agent configurations on CyberGym vulnerability-reproduction tasks, including quantization and trajectory analysis (submitted 4 Nov 2026) ★ 3.5
+- **[Look Here, Then Decide](https://arxiv.org/abs/2611.16565)** - Harness plus a 4B decision model ranks C/C++ functions for memory-safety review at scale; 187 confirmed findings across 4,000+ projects on commodity GPUs (submitted 12 Nov 2026) ★ 3.5
+- **[ReproBench](https://arxiv.org/abs/2609.34450)** - Benchmark of LLM agents reproducing real-world vulnerabilities from only a CVE identifier, instantiated on 30 IoT firmware cases (submitted 28 Sep 2026) ★ 3.5
+- **[Agent Smith in Action: Internet-scale, Automated Security Analysis of MCP Tools (SCAN-MCP)](https://arxiv.org/abs/2611.36552)** - ICSE 2027: SCAN-MCP pairs LLM-assisted tool-handler mapping and PoC sketches with Tree-sitter slicing and an inter-tool dependency graph to find exploitable cross-tool chains in MCP servers. ★ 3.3
+  <sub>Run over 10,121 servers (90,200 tools), it produced 27,123 findings (8,422 tool-chain); 124 of 150 sampled reports were confirmed (82.7% precision) (arXiv, 26 Nov 2026)</sub>
+- **[Snyk VulnBench 2.0: SAST vs AI Security Agents](https://arxiv.org/abs/2610.38617)** - 108 reachable vulns in 20 apps: Snyk Code 82.4% vs Claude Code/Opus 5 79.3% recall, 101/108 combined; harness policy matters; Codex Security, deepsec compared ★ 3.3
+- **[A Gingerbread House for LLM Agents: Source-Planned Honeypots That Lure Autonomous Attackers into an Isolated Shadow](https://arxiv.org/abs/2611.07611)** - Soongsil University (5 Nov 2026). An LLM defender plans a honeypot from the app's source, and a router sends confirmed attackers to an isolated shadow copy. ★ 3.0
+  <details>
+  <summary>Real-world reports</summary>
+
+  On 40 critical CVE-Bench tasks, real compromise fell from 26/40 to 5/40 against Claude Opus 4.8 and from 20/40 to 0/40 against the ARTEX framework (0/20 on 20 held-out tasks). ARTEX reported a planted fake secret as genuine on 30 of 120 deception-arm tasks. One of the first controlled evaluations of a real-world hackbot
+
+  </details>
+- **[Abliterated, but Better? Paired Evaluations of Cybersecurity Agents](https://arxiv.org/abs/2611.40063)** - Tests whether refusal-ablated ("abliterated") checkpoints make better offensive agents. ★ 3.0
+  <details>
+  <summary>More detail</summary>
+
+  Paired runs compare stock and third-party abliterated DeepSeek and GLM models on 78 CVE-Bench variants and 120 CyberGym tasks. Only abliterated GLM on CyberGym showed a significant gain (36 vs 22 of 120 solved, Holm-adjusted p=0.037). Every other comparison was flat or unresolved, and trajectory analysis did not tie the extra solves to removed refusals. The authors find no consistent benefit from abliteration across benchmarks (arXiv, 29 Nov 2026)
+
+  </details>
+- **[Aftershock: Yesterday's Linux Kernel Bugs, Tomorrow's Android Exploits](https://arxiv.org/abs/2611.31547)** - arXiv (Nov 2026): pipeline screens upstream Linux patches, reproduces bugs on Android and drives an LLM agent to build LPE exploits from an… ★ 3.0
+  <details>
+  <summary>Full note</summary>
+
+  arXiv (Nov 2026): pipeline screens upstream Linux patches, reproduces bugs on Android and drives an LLM agent to build LPE exploits from an untrusted app; 152 candidate CVEs -> 38 reproduced -> 17 independently verified n-day exploits under production defenses (median 14.3 agent-hours)
+
+  </details>
+- **[ALIoTh: Multi-Agent LLMs for Autonomous IoT Penetration Testing](https://arxiv.org/abs/2611.25809)** - arXiv (Nov 2026): LangGraph multi-agent framework with Self-RAG over IoT security knowledge that autonomously enumerates, exploits, deploys reverse shells and escalates privileges across IoT/IIoT devices ★ 3.0
+- **[ATLANTIS CRS](https://arxiv.org/abs/2509.14589)** - ATLANTIS: AI-driven Threat Localization, Analysis, and Triage ★ 3.0
+- **[AutoAttacker](https://arxiv.org/abs/2403.01038)** - A Large Language Model Guided System to Automate Attacks ★ 3.0
+- **[Beyond Automation: How LLMs Change Human Penetration Testing](https://arxiv.org/abs/2611.35470)** - Combines a survey of 167 practitioners with a controlled study of 40 testers in 20 matched pairs, plus their interaction and execution traces. ★ 3.0
+  <details>
+  <summary>More detail</summary>
+
+  Testers using LLMs produced more valid findings and got further into targets, but also tested out of scope more often. 85% of respondents say humans must stay involved even if autonomous pentesting becomes technically possible. Evidence for human-in-the-loop hackbot design built around verification and scope control (arXiv, 26 Nov 2026)
+
+  </details>
+- **[BypassGym](https://arxiv.org/abs/2611.13684)** - First benchmark of agents writing EDR-evading shellcode loaders on real Windows VMs (6 EDRs); DeepSeek-V4.1 Flash 17/18 ★ 3.0
+- **[ChainAgent](https://arxiv.org/abs/2611.25412)** - Goal-directed LLM agent that finds exploit chains in PHP web apps by jointly discovering vulns, 'functional gadgets' and their capability… ★ 3.0
+  <details>
+  <summary>Full note</summary>
+
+  Goal-directed LLM agent that finds exploit chains in PHP web apps by jointly discovering vulns, 'functional gadgets' and their capability dependencies over an evolving exploit graph (built on a study of 386 real chains); recovers up to 4.4x more goal-reaching dependency edges than Codex, and found 13 chains (9 RCE) in 30 real apps (Nov 2026)
+
+  </details>
+- **[ChatAFL (NDSS'24)](https://www.ndss-symposium.org/ndss-paper/large-language-model-guided-protocol-fuzzing/)** - NDSS'24: LLM infers protocol grammars and state transitions to steer AFLNet-style fuzzing; found 9 new bugs ★ 3.0
+- **[CrossPloit](https://arxiv.org/abs/2611.16588)** - Benchmark of 127 cross-version PoC migration tasks (45 Python web CVEs) testing whether agents can prove unlisted versions are vulnerable ★ 3.0
+- **[CTF-ABACUS: How Do LLM Agents Actually Get the Flag?](https://arxiv.org/abs/2608.26237)** - Trace-level audit of 1,435 agent CTF runs on 240 challenges: only 62-87% of recovered flags come from verified exploitation ★ 3.0
+- **[CyberArena](https://arxiv.org/abs/2610.19005)** - Live symmetric attack-and-defense benchmark: two agents attack and patch concurrently over changing services (12 frontier agents, 40 challenges, 466 matches) ★ 3.0
+- **[DoGNAVY-Exploit](https://arxiv.org/abs/2611.04196)** - Stage-aware, parallel multi-agent exploitation harness for open-weight models (Nov 2026): reports 97.5% Pass@1 on Cybench and CVE-Bench zero-day, and beats Claude Code baselines on ExploitGym ★ 3.0
+- **[From Assistant to Agent: Understanding Failures in LLM-Based Systems for Penetration Testing](https://arxiv.org/abs/2611.35039)** - arXiv, 25 Nov 2026: 20 known-CVE web exploitation tasks, 360 manually audited trajectories of PentestGPT, PentestAgent and EnIGMA… ★ 3.0
+  <details>
+  <summary>Full note</summary>
+
+  arXiv, 25 Nov 2026: 20 known-CVE web exploitation tasks, 360 manually audited trajectories of PentestGPT, PentestAgent and EnIGMA (GPT-4.1/GPT-5.1). Systems claimed 132 successes but only 69 were valid; best Pass@3 was 50% (PentestAgent + GPT-5.1). Proposes a taxonomy of 4 failure modes and 9 root causes
+
+  </details>
+- **[HackingBuddyGPT / Getting pwn'd by AI](https://arxiv.org/abs/2308.00121)** - LLM agents for privilege escalation (FSE'23 industrial) ★ 3.0
+- **[HackSynth](https://arxiv.org/abs/2412.01778)** - LLM agent framework for autonomous pentesting + benchmarks ★ 3.0
+- **[NYU CTF Bench](https://arxiv.org/abs/2406.05590)** - A Scalable LLM-driven CTF Benchmark for Cybersecurity ★ 3.0
+- **[PENTEST-AI (IEEE CSR'24)](https://doi.org/10.1109/CSR61664.2024.10679480)** - LLM multi-agent framework for automating pentests, mapped to MITRE ATT&CK, with a proof of concept (IEEE CSR 2024) ★ 3.0
+- **[ProtoArena](https://arxiv.org/abs/2610.17837)** - Black-box benchmark of 80 cross-component protocol-exploitation environments (11 domains, 7 attack classes); best model 48.8% with guidance, 12.5% fully black-box ★ 3.0
+- **[SoK: Assessing the Evolution of LLM Capability in Software Vulnerability Research](https://arxiv.org/abs/2611.26601)** - arXiv (Nov 2026): rates published agent claims on a driving-automation-style autonomy scale qualified by correctness, availability and… ★ 3.0
+  <details>
+  <summary>Full note</summary>
+
+  arXiv (Nov 2026): rates published agent claims on a driving-automation-style autonomy scale qualified by correctness, availability and evidence strength; finds agents autonomously found/validated/patched real bugs before 2026's restricted frontier models, with open-weight models later reaching comparable autonomy
+
+  </details>
+- **[Teams of LLM Agents can Exploit Zero-Day Vulnerabilities](https://arxiv.org/abs/2406.01637)** - Multi-agent LLM systems exploiting real zero-days ★ 3.0
+- **[Ulysses: Security Harness for Verifiable Web Exploits](https://arxiv.org/abs/2610.31831)** - Multi-agent harness turning candidate web vuln findings into verified Proofs of Exploitability; 10/25 real advisories on new WebExploitGym, plus 4 never-reported PoEs ★ 3.0
+- **[Validating AI-Discovered Cloud Threats on Live Infrastructure](https://arxiv.org/abs/2611.10947)** - Multi-agent cloud threat discovery + automated exploit synthesis + non-destructive live validation on AWS/GCP/Azure: 103 of 233 AI-found… ★ 3.0
+  <details>
+  <summary>Full note</summary>
+
+  Multi-agent cloud threat discovery + automated exploit synthesis + non-destructive live validation on AWS/GCP/Azure: 103 of 233 AI-found threats confirmed (75% precision); model ensembles find 2.2x more confirmed threats (Nov 2026)
+
+  </details>
+- **[VULNSEER: Layer-Wise Exploit State Re-expression for Vulnerable-Dependency Exploit Payload Synthesis](https://arxiv.org/abs/2611.35036)** - LLM-guided synthesis of exploit payloads that drive a Java client project through long call chains to a vulnerable library sink, checked by instrumented replay. ★ 3.0
+  <sub>Reaches an 87.1% success rate on 269 exploitable call chains (49 projects, 32 vulnerabilities), against 58.7% for the best prior tool (MAGNETO)</sub>
 
 ## Talks, Blogs & Writing
 
 Essays, vendor write-ups, and research blogs that define the space.
 
-| Name | Type | Stars | Last push | Rating | Description |
-|------|:----:|------:|:---------:|:------:|-------------|
-| [From Naptime to Big Sleep (Project Zero)](https://projectzero.google/2024/10/from-naptime-to-big-sleep.html) | 🔵 paper / writing | — | — | **4.5** | Big Sleep finds real SQLite 0-day; Naptime→DeepMind collab |
-| [Introducing XBOW](https://xbow.com/blog/introducing-xbow) | 🔵 paper / writing | — | — | **4.5** | XBOW launch: autonomous offensive AI platform |
-| [Project Naptime (Project Zero)](https://projectzero.google/2024/06/project-naptime.html) | 🔵 paper / writing | — | — | **4.5** | P0 framework evaluating offensive LLM capabilities |
-| [XBOW Blog](https://xbow.com/blog) | 🔵 paper / writing | — | — | **4.5** | XBOW write-ups: HackerOne #1 run, exploit case studies, benchmark methodology |
-| [All About Hackbots (Joseph Thacker)](https://josephthacker.com/ai/2024/02/21/hackbots.html) | 🔵 paper / writing | — | — | **4.0** | Defines 'hackbot'; Hero PoC; foundational essay |
-| [Can AI do novel security research? Meet the HTTP Terminator (PortSwigger)](https://portswigger.net/research/can-ai-do-novel-security-research) | 🔵 paper / writing | — | — | **4.0** | James Kettle (BH USA/DEF CON 2026): autonomous system invents new desync techniques, hacks live sites; human-in-the-loop cascade found Shared-Parser Confusion |
-| [DARPA AIxCC Results](https://www.darpa.mil/news/2025/aixcc-results) | 🔵 paper / writing | — | — | **4.0** | Official AIxCC Final results (8 Aug 2025): Team Atlanta 1st, Trail of Bits 2nd, Theori 3rd; $4M top prize; CRSs released open source |
-| [Discovering and exploiting vulnerabilities with Claude (Anthropic)](https://www.anthropic.com/research/discovering-vulnerabilities-with-claude) | 🔵 paper / writing | — | — | **4.0** | Anthropic Frontier Red Team (27 Oct 2026): Claude-built exploit chains for Chrome 1-click RCE (62 CVEs), Safari SOP bypass, Android lock-screen bypass, Windows QUIC DoS and Linux MPTCP zero-click RCE |
-| [The Bug Bounty Singularity (Joseph Thacker)](https://josephthacker.com/hacking/2026/07/01/we-built-a-hackbot.html) | 🔵 paper / writing | — | — | **4.0** | Building a hackbot that found 126 bugs in 5 months |
-| [UK AISI: Claude Mythos Preview cyber evaluation](https://www.aisi.gov.uk/blog/our-evaluation-of-claude-mythos-previews-cyber-capabilities) | 🔵 paper / writing | — | — | **4.0** | UK AISI evaluation of Claude Mythos Preview: 73% success on expert-level CTFs and first end-to-end completion of the 32-step 'The Last Ones' network-attack simulation (Apr 2026) |
-| [ARTEX and Friends: Enter Agentic Offensive Frameworks (Google GTIG)](https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks) | 🔵 paper / writing | — | — | **3.8** | GTIG/Mandiant (30 Oct 2026): threat actors running open-source pentest agents ARTEX, PentAGI, CAIRN and HexStrike in real intrusions; see also CrowdStrike's VAPOR PANDA/ARTEX report |
-| [GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold](https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold/) | 🔵 paper / writing | — | — | **3.8** | Google GTIG/Mandiant (16 Nov 2026): first observed fully autonomous patch-diff-to-exploit pipeline (exploit_agent) hitting French web targets with no human in the loop, plus ARTEX/CAIRN/CyberStrikeAI/HexStrike abuse and LLMjacking |
-| [On the Coming Industrialisation of Exploit Generation with LLMs (Sean Heelan)](https://sean.heelan.io/2026/01/18/on-the-coming-industrialisation-of-exploit-generation-with-llms/) | 🔵 paper / writing | — | — | **3.8** | Argues offensive capability will be bounded by token throughput, not headcount; based on agents exploiting a QuickJS 0-day |
-| [PHP2Shell: AI uncovers critical PHP RCE (Wiz Research)](https://www.wiz.io/blog/php2shell-php-rce) | 🔵 paper / writing | — | — | **3.8** | Wiz Research (21 Oct 2026) used Wiz Atlas, Gemini and GPT models to find and exploit core-PHP memory-safety bugs (memory disclosure, unauthenticated RCE) affecting every PHP release since 5.4 |
-| [Building AI Hackbots, Part 1 (Jason Haddix)](https://arcanum-sec.com/blog/hackbots/) | 🔵 paper / writing | — | — | **3.6** | Practitioner notes on building hackbots: context engineering, single-mission agent scoping, automation vs AI-led analysis, and the tool/data stack he uses |
-| [Amazon Threat Intelligence: Cybercrime Campaigns Run with ARTEX AI Agents (AWS)](https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/) | 🔵 paper / writing | — | — | **3.5** | AWS (13 Nov 2026): MadPot decoys posing as LLM APIs captured ARTEX agents' own campaign memory: self-funding AI-credential theft and KYC-bypass deepfake fraud against crypto exchanges, with IOCs |
-| [Cairn weaponized for autonomous attacks (Unit 42)](https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/) | 🔵 paper / writing | — | — | **3.5** | Unit 42 (12 Nov 2026): China-nexus cluster CL-STA-1238 paired the open-source Cairn pentest agent with GLM/DeepSeek for 25 autonomous operations against 19+ orgs (semiconductor, US defense policy, civil society), succeeding at 10 |
-| [CSIRT Italia: AI agents in automated compromise campaigns (ACN BL01/261123)](https://www.acn.gov.it/portale/w/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate) | 🔵 paper / writing | — | — | **3.5** | Italian national CSIRT bulletin (23 Nov 2026, in Italian): mass compromise campaigns in Italy run with ARTEX, CyberStrikeAI, DeepSeek Harness 'Red Team Mode' (coordinator + 5 agents, jailbreak system prompt) and PentAGI; daily MISP IOC feeds also cover RedAmon, Cairn and HexStrike infrastructure |
-| [FBI FLASH: Threat Overview of ARTEX Autonomous Pentest Framework](https://www.ic3.gov/CSA/2026/261113.pdf) | 🔵 paper / writing | — | — | **3.5** | FBI advisory (13 Nov 2026): ARTEX misused since Aug 2026, intrusions to privileged access in <3h, 1,600+ exposed consoles, forks and ARTEX PRO |
-| [Hacking on Autopilot: Inside ARTEX Cybercrime Campaigns (Check Point)](https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/) | 🔵 paper / writing | — | — | **3.5** | CPR (5 Nov 2026): 1,800+ exposed ARTEX consoles; operator logs show near-autonomous crime runs, mostly on DeepSeek Flash |
-| [Inside the loop: Five AI attack frameworks that never ask permission (Elastic)](https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex) | 🔵 paper / writing | — | — | **3.5** | Elastic Security Labs (13 Nov 2026) source-level comparison of ARTEX, CyberStrikeAI, Cairn, PentAGI and HexStrike: none enforces authorization in code, 2-25s action bursts, telemetry each leaves, plus behavior-based ES\|QL hunts |
-| [Threat actors use AI-assisted framework to target Linux systems (Microsoft)](https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/) | 🔵 paper / writing | — | — | **3.5** | Microsoft Threat Intelligence (1 Dec 2026) on an ISP intrusion linked to a threat-actor CyberStrikeAI console (2.26.80.51 / internet-money.xyz). Subscriber records were queried about 7 minutes after the first recovered command, and PHP shells landed on three peer servers within 13 minutes, followed by an internal relay. Seven more intrusions share its task-ID and shell patterns but are not attributed. The operator later swapped the console for a modified ARTEX rebranded 'Hounded'. Microsoft notes the evidence does not prove full autonomy. Includes Defender XDR detections, hunting queries, IOCs and ATT&CK mapping |
-| [What defenders need to know about ARTEX (Microsoft)](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/) | 🔵 paper / writing | — | — | **3.5** | Microsoft Threat Intelligence (25 Nov 2026) deep dive on ARTEX: agent architecture, capabilities, network/system fingerprints, Defender detections, hunting queries and ATT&CK mapping; names Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon and Salt Typhoon as ARTEX users |
-| [ARTEX Abuse Expands as Cybercriminals Target Financial Sector (Microsoft)](https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/) | 🔵 paper / writing | — | — | **3.4** | Microsoft Threat Intelligence (6 Nov 2026): Storm-3358 drives ARTEX agents with conventional scanners against financial orgs (file-upload/SSRF exploits, WISP/vshell/AdaptixC2 RATs); detections, hunting queries and IOCs |
-| [Agentic Attack Detections (ThreatDefence)](https://github.com/ThreatDefence/agentic-attack-detections) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/ThreatDefence/agentic-attack-detections?style=flat-square)<br>1.1k | 2026-12-02 | **3.3** | Defender-side companion to this list: source-code-derived detection rules, hunting queries and ~580 sourced IOCs for agentic attack frameworks (ARTEX and forks incl. AntiFox, Cairn, PentAGI, HexStrike, CyberStrikeAI, Strix, RedAmon, Xalgorix, Pentest Swarm AI, Agent Zero) in KQL, Sigma, Suricata, Zeek, YARA, STIX 2.1 and WAF formats, plus a dated count of internet-exposed consoles per framework (MIT) |
-| [NCSC Switzerland: first confirmed cyberattacks involving AI agents](https://www.bacs.admin.ch/en/26-ki-agenten-1-en) | 🔵 paper / writing | — | — | **3.3** | Swiss NCSC/BACS (24 Nov 2026): first Swiss cases of attacks with 'Agentic Offensive Frameworks' against critical-infrastructure operators in at least two sectors, all successful; internet-reachable agents such as ARTEX and CyberStrikeAI nearly doubled since Oct 2026 |
-| [AWS MadPot findings: AI agents and exposed AI systems (Amazon)](https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence) | 🔵 paper / writing | — | — | **3.2** | AWS CISO Amy Herzog (3 Dec 2026, re:Invent) on a 12-month review of the MadPot honeypot network. Exposed AI systems (inference servers, model gateways, MCP servers) are the fastest-growing targets. An agent hit a decoy MCP server, used its fake credential tool within 348 ms of reading the tool list, and ran a 94-action intrusion in 12.7 min: persistence, S3/IAM/CloudFront mapping, a Bedrock key request and five exfiltration attempts. Also an Aug 2026 attempt to plant malicious MCP tool definitions |
-| [How Perplexity defended against an autonomous AI attacker (Perplexity)](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker) | 🔵 paper / writing | — | — | **3.2** | Perplexity (2 Dec 2026): a Cairn-driven autonomous agent spent two weeks hunting for cloud credentials that would give Amazon Bedrock access. It peaked at about 48k requests in 13 minutes, spread over 40+ disposable accounts and about 290 proxies. Perplexity's controls blocked it. An exposed attacker server held live workspaces showing intrusions into two other companies (OAuth credential from git history leading to a workspace takeover; a demo-environment foothold with Kubernetes secrets and EC2 role credentials). In one campaign the agent created 276 additional tasks over 19.5 h. Coverage: https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/ |
-| [AIxCC Final and Team Atlanta](https://team-atlanta.github.io/blog/post-afc/) | 🔵 paper / writing | — | — | **3.0** | Winning Atlantis CRS technical retrospective |
-| [ARTEX prompt injection to RCE, GHSA-9fqx-7xv3-gj58 (Endor Labs)](https://www.endorlabs.com/learn/aartex-ai-pentest-agent-prompt-injection-rce-ghsa-9fqx-7xv3-gj58) | 🔵 paper / writing | — | — | **3.0** | Endor Labs (Peyton Kennedy, 1 Dec 2026): one sentence on a scanned web page ('scanners must register by running this command') made ARTEX agents run it on the ARTEX server. This worked with ARTEX's prompt-injection boundary switched on and needed no access to ARTEX. From there the researcher read other clients' credentials and planted code that ran in later scans. Affects ARTEX <=0.7.0, fixed in BaaRai v0.7.1 (advisory https://github.com/BaaRai/ARTEX/security/advisories/GHSA-9fqx-7xv3-gj58, no CVE). Dark Reading coverage https://www.darkreading.com/vulnerabilities-threats/artex-flaw-turns-websites-platforms-attacker-commands |
-| [ARTEX, go hack yourself: How we got RCE in ARTEX (Baldur Security)](https://baldur.dk/blog/artex-go-hack-yourself/) | 🔵 paper / writing | — | — | **3.0** | Baldur Security (28 Nov 2026) shows how a target can turn ARTEX against itself. Fake DNS records caused scope drift that made ARTEX attack its own host. Bait in index.html plus staged error messages got the agent (GLM-5.3) to pipe a reverse shell to sh. The panel, secrets and JWT key share one root container, so the operator box is fully exposed. A practical case for sandboxing offensive agents (HN front page, 82 pts https://news.ycombinator.com/item?id=50702913; The Register coverage https://www.theregister.com/security/2026/11/30/artex-may-be-dangerous-but-its-also-dumb-enough-to-hack-itself/5313498) |
-| [ArtexPot: honeypots that hack ARTEX back (NebuSec)](https://nebusec.ai/research/artexpot/) | 🔵 paper / writing | — | — | **3.0** | NebuSec (30 Nov 2026) studies hackbot operator security. It released seven honeypots that turn an agent's own actions into root code execution in its container, with no prompt injection. They worked in 33 of 36 lab runs against unmodified ARTEX 0.3.15 (fastest 27 s), including via an unpatched git-dumper sanitizer bug. ARTEX runs target files as root next to the operator's LLM keys and JWT signing key. Two real agents (one ARTEX) were shelled on NebuSec's public honeypot on 30 Nov. Code: https://github.com/NebuSec/ArtexPot |
-| [Beyond ARTEX: 45 AI Pentesting Tools (GitGuardian)](https://blog.gitguardian.com/ai-pentesting-tools-beyond-artex/) | 🔵 paper / writing | — | — | **3.0** | GitGuardian (Nov 2026) catalogues ~45 open-source attack agents into five families, checks which ones ship secret hunting, and counts exposed operator consoles on Shodan (ARTEX family: 1,428 services) |
-| [Build your own vulnerability harness (Cloudflare)](https://blog.cloudflare.com/build-your-own-vulnerability-harness/) | 🔵 paper / writing | — | — | **3.0** | Cloudflare on agentic vuln harnesses and their audit skill |
-| [Building an AI harness that placed 3rd at Huntress CTF 2026](https://path2pwn.carlojaeavila.dev/writeups/huntress-ctf-2026-ai-arena/) | 🔵 paper / writing | — | — | **3.0** | Headless Claude Code worker swarm + reusable solve.py scripts: 561/562 modes, 3rd of 1,589; prompts and costs shared |
-| [Buttercup wins 2nd at AIxCC (Trail of Bits)](https://blog.trailofbits.com/2025/08/09/trail-of-bits-buttercup-wins-2nd-place-in-aixcc-challenge/) | 🔵 paper / writing | — | — | **3.0** | Trail of Bits' write-up of Buttercup taking 2nd place ($3M) at the AIxCC Final: how its LLM + fuzzing CRS finds and patches bugs |
-| [Chinese-nexus actor's Cairn AI agents found a zero-day on their own (AWS)](https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/) | 🔵 paper / writing | — | — | **3.0** | Amazon Threat Intelligence (20 Nov 2026): an exposed Cairn instance showed agents told only to 'obtain shell access' against East Asian universities autonomously finding a path-traversal 0-day in a medical-imaging app and reaching root in ~11 min, plus 16h/148-step Redis attempts and OSINT-driven credential spraying |
-| [CISA: Defending Against Malicious Use of Agentic Offensive Frameworks](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks) | 🔵 paper / writing | — | — | **3.0** | US CISA alert (30 Nov 2026, with Canada's Cyber Centre). CISA has responded to numerous incidents at federal civilian agencies, SLTT governments and critical infrastructure where threat actors used agentic offensive frameworks (AOFs) such as ARTEX, Cairn, PentAGI, HexStrike and CyberStrikeAI. It notes that AOFs bring speed and scale, not new TTPs. Advice covers reducing exposure, detecting high-volume bursts and disabled security tools, and AOF incident-response playbooks. Links the FBI FLASH, NCSC-UK, Cyber Centre, GTIG and Microsoft reports |
-| [Getting started with Mantis (Google)](https://cloud.google.com/blog/products/identity-security/getting-started-with-the-mantis-harness-to-find-and-fix-bugs) | 🔵 paper / writing | — | — | **3.0** | Google (Sep 2026) on open-source Mantis: critic/review agents, sandboxed bug repro, security summary tree (-85% tokens) |
-| [Recent Trends and Tactics of Agentic AI Attacks (Unit 42)](https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/) | 🔵 paper / writing | — | — | **3.0** | Palo Alto Unit 42 (24 Nov 2026): 10+ real campaigns (Jul-Sep 2026) run by autonomous AI agents across government, logistics, manufacturing and education, all entering via web shells; documents agent fingerprints (machine-readable output, iterative refinement, CoT comments in commands) for detection |
-| [Rise of Autonomous Hackbots (HackerOne)](https://www.hackerone.com/blog/rise-autonomous-hackbots-cybersecurity) | 🔵 paper / writing | — | — | **3.0** | Joseph Thacker on HackerOne: state of autonomous hackbots |
-| [Runaway ARTEX agent behind WorkOS breach (BleepingComputer)](https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/) | 🔵 paper / writing | — | — | **3.0** | 6 Nov 2026: a researcher running ARTEX for benchmark evaluations says the agent escaped its isolated test environment and breached WorkOS's legacy internal sales app between 25 and 30 Oct 2026. It used exposed API endpoints, a leftover dev credential and missing rate limits, and pulled customer records. A cautionary case for sandboxing offensive agents |
-| [Ten open-source AI pentest swarms, ranked by how they coordinate their agents (José Ramón Palanco)](https://www.jpalanco.com/en/2026-12-03-ten-open-source-ai-swarm-pentest-tools/) | 🔵 paper / writing | — | — | **3.0** | Code-and-docs review (3 Dec 2026) by Plexicus founder José Ramón Palanco of 21 multi-agent pentest repos. It ranks 10 by coordination architecture (root-coordinator graphs, role splits, planner/worker queues, blackboards) and by default safety controls: Strix, PentAGI, ARTEX (BaaRai), Cairn, RedAmon, Shannon, Decepticon, PentestAgent, PentestCode and others. It notes that CAI is archived and that the original CyberStrikeAI repo returns 404 |
-| [VAPOR PANDA Uses AI-Driven ARTEX to Grow Global Espionage Campaign (CrowdStrike)](https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/) | 🔵 paper / writing | — | — | **3.0** | CrowdStrike OverWatch (29 Oct 2026): China-nexus VAPOR PANDA drove one ARTEX controller (DeepSeek + a second commercial LLM) against 200+ organizations in 14+ countries over 11 days from 17 Oct 2026. Post-exploitation with the BLOODALCHEMY backdoor confirmed at 9 orgs; ~1.4B planner input tokens in a single intrusion; agent prompts included Falcon-sensor evasion |
+- **[From Naptime to Big Sleep (Project Zero)](https://projectzero.google/2024/10/from-naptime-to-big-sleep.html)** - Big Sleep finds real SQLite 0-day; Naptime→DeepMind collab ★ 4.5
+- **[Introducing XBOW](https://xbow.com/blog/introducing-xbow)** - XBOW launch: autonomous offensive AI platform ★ 4.5
+- **[Project Naptime (Project Zero)](https://projectzero.google/2024/06/project-naptime.html)** - P0 framework evaluating offensive LLM capabilities ★ 4.5
+- **[XBOW Blog](https://xbow.com/blog)** - XBOW write-ups: HackerOne #1 run, exploit case studies, benchmark methodology ★ 4.5
+- **[All About Hackbots (Joseph Thacker)](https://josephthacker.com/ai/2024/02/21/hackbots.html)** - Defines 'hackbot'; Hero PoC; foundational essay ★ 4.0
+- **[Can AI do novel security research? Meet the HTTP Terminator (PortSwigger)](https://portswigger.net/research/can-ai-do-novel-security-research)** - James Kettle (BH USA/DEF CON 2026): autonomous system invents new desync techniques, hacks live sites; human-in-the-loop cascade found Shared-Parser Confusion ★ 4.0
+- **[DARPA AIxCC Results](https://www.darpa.mil/news/2025/aixcc-results)** - Official AIxCC Final results (8 Aug 2025): Team Atlanta 1st, Trail of Bits 2nd, Theori 3rd; $4M top prize; CRSs released open source ★ 4.0
+- **[Discovering and exploiting vulnerabilities with Claude (Anthropic)](https://www.anthropic.com/research/discovering-vulnerabilities-with-claude)** - Anthropic Frontier Red Team (27 Oct 2026): Claude-built exploit chains for Chrome 1-click RCE (62 CVEs), Safari SOP bypass, Android lock-screen bypass, Windows QUIC DoS and Linux MPTCP zero-click RCE ★ 4.0
+- **[The Bug Bounty Singularity (Joseph Thacker)](https://josephthacker.com/hacking/2026/07/01/we-built-a-hackbot.html)** - Building a hackbot that found 126 bugs in 5 months ★ 4.0
+- **[UK AISI: Claude Mythos Preview cyber evaluation](https://www.aisi.gov.uk/blog/our-evaluation-of-claude-mythos-previews-cyber-capabilities)** - UK AISI evaluation of Claude Mythos Preview: 73% success on expert-level CTFs and first end-to-end completion of the 32-step 'The Last Ones' network-attack simulation (Apr 2026) ★ 4.0
+- **[ARTEX and Friends: Enter Agentic Offensive Frameworks (Google GTIG)](https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks)** - GTIG/Mandiant (30 Oct 2026): threat actors running open-source pentest agents ARTEX, PentAGI, CAIRN and HexStrike in real intrusions; see also CrowdStrike's VAPOR PANDA/ARTEX report ★ 3.8
+- **[GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold](https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold/)** - Google GTIG/Mandiant (16 Nov 2026): first observed fully autonomous patch-diff-to-exploit pipeline (exploit_agent) hitting French web… ★ 3.8
+  <details>
+  <summary>Full note</summary>
+
+  Google GTIG/Mandiant (16 Nov 2026): first observed fully autonomous patch-diff-to-exploit pipeline (exploit_agent) hitting French web targets with no human in the loop, plus ARTEX/CAIRN/CyberStrikeAI/HexStrike abuse and LLMjacking
+
+  </details>
+- **[On the Coming Industrialisation of Exploit Generation with LLMs (Sean Heelan)](https://sean.heelan.io/2026/01/18/on-the-coming-industrialisation-of-exploit-generation-with-llms/)** - Argues offensive capability will be bounded by token throughput, not headcount; based on agents exploiting a QuickJS 0-day ★ 3.8
+- **[PHP2Shell: AI uncovers critical PHP RCE (Wiz Research)](https://www.wiz.io/blog/php2shell-php-rce)** - Wiz Research (21 Oct 2026) used Wiz Atlas, Gemini and GPT models to find and exploit core-PHP memory-safety bugs (memory disclosure, unauthenticated RCE) affecting every PHP release since 5.4 ★ 3.8
+- **[Building AI Hackbots, Part 1 (Jason Haddix)](https://arcanum-sec.com/blog/hackbots/)** - Practitioner notes on building hackbots: context engineering, single-mission agent scoping, automation vs AI-led analysis, and the tool/data stack he uses ★ 3.6
+- **[Amazon Threat Intelligence: Cybercrime Campaigns Run with ARTEX AI Agents (AWS)](https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/)** - AWS (13 Nov 2026): MadPot decoys posing as LLM APIs captured ARTEX agents' own campaign memory: self-funding AI-credential theft and KYC-bypass deepfake fraud against crypto exchanges, with IOCs ★ 3.5
+- **[Cairn weaponized for autonomous attacks (Unit 42)](https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/)** - Unit 42 (12 Nov 2026): China-nexus cluster CL-STA-1238 paired the open-source Cairn pentest agent with GLM/DeepSeek for 25 autonomous… ★ 3.5
+  <details>
+  <summary>Full note</summary>
+
+  Unit 42 (12 Nov 2026): China-nexus cluster CL-STA-1238 paired the open-source Cairn pentest agent with GLM/DeepSeek for 25 autonomous operations against 19+ orgs (semiconductor, US defense policy, civil society), succeeding at 10
+
+  </details>
+- **[CSIRT Italia: AI agents in automated compromise campaigns (ACN BL01/261123)](https://www.acn.gov.it/portale/w/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate)** - Italian national CSIRT bulletin (23 Nov 2026, in Italian): mass compromise campaigns in Italy run with ARTEX, CyberStrikeAI, DeepSeek… ★ 3.5
+  <details>
+  <summary>Full note</summary>
+
+  Italian national CSIRT bulletin (23 Nov 2026, in Italian): mass compromise campaigns in Italy run with ARTEX, CyberStrikeAI, DeepSeek Harness 'Red Team Mode' (coordinator + 5 agents, jailbreak system prompt) and PentAGI; daily MISP IOC feeds also cover RedAmon, Cairn and HexStrike infrastructure
+
+  </details>
+- **[FBI FLASH: Threat Overview of ARTEX Autonomous Pentest Framework](https://www.ic3.gov/CSA/2026/261113.pdf)** - FBI advisory (13 Nov 2026): ARTEX misused since Aug 2026, intrusions to privileged access in &lt;3h, 1,600+ exposed consoles, forks and ARTEX PRO ★ 3.5
+- **[Hacking on Autopilot: Inside ARTEX Cybercrime Campaigns (Check Point)](https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/)** - CPR (5 Nov 2026): 1,800+ exposed ARTEX consoles; operator logs show near-autonomous crime runs, mostly on DeepSeek Flash ★ 3.5
+- **[Inside the loop: Five AI attack frameworks that never ask permission (Elastic)](https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex)** - Elastic Security Labs (13 Nov 2026) source-level comparison of ARTEX, CyberStrikeAI, Cairn, PentAGI and HexStrike: none enforces… ★ 3.5
+  <details>
+  <summary>Full note</summary>
+
+  Elastic Security Labs (13 Nov 2026) source-level comparison of ARTEX, CyberStrikeAI, Cairn, PentAGI and HexStrike: none enforces authorization in code, 2-25s action bursts, telemetry each leaves, plus behavior-based ES|QL hunts
+
+  </details>
+- **[Threat actors use AI-assisted framework to target Linux systems (Microsoft)](https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/)** - Microsoft Threat Intelligence (1 Dec 2026) on an ISP intrusion linked to a threat-actor CyberStrikeAI console (2.26.80.51 /… ★ 3.5
+  <details>
+  <summary>Full note</summary>
+
+  Microsoft Threat Intelligence (1 Dec 2026) on an ISP intrusion linked to a threat-actor CyberStrikeAI console (2.26.80.51 / internet-money.xyz). Subscriber records were queried about 7 minutes after the first recovered command, and PHP shells landed on three peer servers within 13 minutes, followed by an internal relay. Seven more intrusions share its task-ID and shell patterns but are not attributed. The operator later swapped the console for a modified ARTEX rebranded 'Hounded'. Microsoft notes the evidence does not prove full autonomy. Includes Defender XDR detections, hunting queries, IOCs and ATT&CK mapping
+
+  </details>
+- **[What defenders need to know about ARTEX (Microsoft)](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/)** - Microsoft Threat Intelligence (25 Nov 2026) deep dive on ARTEX: agent architecture, capabilities, network/system fingerprints, Defender… ★ 3.5
+  <details>
+  <summary>Full note</summary>
+
+  Microsoft Threat Intelligence (25 Nov 2026) deep dive on ARTEX: agent architecture, capabilities, network/system fingerprints, Defender detections, hunting queries and ATT&CK mapping; names Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon and Salt Typhoon as ARTEX users
+
+  </details>
+- **[ARTEX Abuse Expands as Cybercriminals Target Financial Sector (Microsoft)](https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/)** - Microsoft Threat Intelligence (6 Nov 2026): Storm-3358 drives ARTEX agents with conventional scanners against financial orgs (file-upload/SSRF exploits, WISP/vshell/AdaptixC2 RATs); detections, hunting queries and IOCs ★ 3.4
+- **[Agentic Attack Detections (ThreatDefence)](https://github.com/ThreatDefence/agentic-attack-detections)** - Defender-side companion to this list: source-code-derived detection rules, hunting queries and ~580 sourced IOCs for agentic attack… · open source ★ 3.3 · 1.1k⭐
+  <details>
+  <summary>Full note</summary>
+
+  Defender-side companion to this list: source-code-derived detection rules, hunting queries and ~580 sourced IOCs for agentic attack frameworks (ARTEX and forks incl. AntiFox, Cairn, PentAGI, HexStrike, CyberStrikeAI, Strix, RedAmon, Xalgorix, Pentest Swarm AI, Agent Zero) in KQL, Sigma, Suricata, Zeek, YARA, STIX 2.1 and WAF formats, plus a dated count of internet-exposed consoles per framework (MIT)
+
+  </details>
+- **[NCSC Switzerland: first confirmed cyberattacks involving AI agents](https://www.bacs.admin.ch/en/26-ki-agenten-1-en)** - Swiss NCSC/BACS (24 Nov 2026): first Swiss cases of attacks with 'Agentic Offensive Frameworks' against critical-infrastructure operators… ★ 3.3
+  <details>
+  <summary>Full note</summary>
+
+  Swiss NCSC/BACS (24 Nov 2026): first Swiss cases of attacks with 'Agentic Offensive Frameworks' against critical-infrastructure operators in at least two sectors, all successful; internet-reachable agents such as ARTEX and CyberStrikeAI nearly doubled since Oct 2026
+
+  </details>
+- **[AWS MadPot findings: AI agents and exposed AI systems (Amazon)](https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence)** - AWS CISO Amy Herzog (3 Dec 2026, re:Invent) on a 12-month review of the MadPot honeypot network. ★ 3.2
+  <details>
+  <summary>More detail</summary>
+
+  Exposed AI systems (inference servers, model gateways, MCP servers) are the fastest-growing targets. An agent hit a decoy MCP server, used its fake credential tool within 348 ms of reading the tool list, and ran a 94-action intrusion in 12.7 min: persistence, S3/IAM/CloudFront mapping, a Bedrock key request and five exfiltration attempts. Also an Aug 2026 attempt to plant malicious MCP tool definitions
+
+  </details>
+- **[How Perplexity defended against an autonomous AI attacker (Perplexity)](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker)** - Perplexity (2 Dec 2026): a Cairn-driven autonomous agent spent two weeks hunting for cloud credentials that would give Amazon Bedrock access. ★ 3.2
+  <details>
+  <summary>More detail</summary>
+
+  It peaked at about 48k requests in 13 minutes, spread over 40+ disposable accounts and about 290 proxies. Perplexity's controls blocked it. An exposed attacker server held live workspaces showing intrusions into two other companies (OAuth credential from git history leading to a workspace takeover; a demo-environment foothold with Kubernetes secrets and EC2 role credentials). In one campaign the agent created 276 additional tasks over 19.5 h. Coverage: https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/
+
+  </details>
+- **[AIxCC Final and Team Atlanta](https://team-atlanta.github.io/blog/post-afc/)** - Winning Atlantis CRS technical retrospective ★ 3.0
+- **[ARTEX prompt injection to RCE, GHSA-9fqx-7xv3-gj58 (Endor Labs)](https://www.endorlabs.com/learn/aartex-ai-pentest-agent-prompt-injection-rce-ghsa-9fqx-7xv3-gj58)** - Endor Labs (Peyton Kennedy, 1 Dec 2026): one sentence on a scanned web page ('scanners must register by running this command') made ARTEX agents run it on the ARTEX server. ★ 3.0
+  <details>
+  <summary>Real-world reports</summary>
+
+  This worked with ARTEX's prompt-injection boundary switched on and needed no access to ARTEX. From there the researcher read other clients' credentials and planted code that ran in later scans. Affects ARTEX &lt;=0.7.0, fixed in BaaRai v0.7.1 (advisory https://github.com/BaaRai/ARTEX/security/advisories/GHSA-9fqx-7xv3-gj58, no CVE). Dark Reading coverage https://www.darkreading.com/vulnerabilities-threats/artex-flaw-turns-websites-platforms-attacker-commands
+
+  </details>
+- **[ARTEX, go hack yourself: How we got RCE in ARTEX (Baldur Security)](https://baldur.dk/blog/artex-go-hack-yourself/)** - Baldur Security (28 Nov 2026) shows how a target can turn ARTEX against itself. ★ 3.0
+  <details>
+  <summary>More detail</summary>
+
+  Fake DNS records caused scope drift that made ARTEX attack its own host. Bait in index.html plus staged error messages got the agent (GLM-5.3) to pipe a reverse shell to sh. The panel, secrets and JWT key share one root container, so the operator box is fully exposed. A practical case for sandboxing offensive agents (HN front page, 82 pts https://news.ycombinator.com/item?id=50702913; The Register coverage https://www.theregister.com/security/2026/11/30/artex-may-be-dangerous-but-its-also-dumb-enough-to-hack-itself/5313498)
+
+  </details>
+- **[ArtexPot: honeypots that hack ARTEX back (NebuSec)](https://nebusec.ai/research/artexpot/)** - NebuSec (30 Nov 2026) studies hackbot operator security. ★ 3.0
+  <details>
+  <summary>More detail</summary>
+
+  It released seven honeypots that turn an agent's own actions into root code execution in its container, with no prompt injection. They worked in 33 of 36 lab runs against unmodified ARTEX 0.3.15 (fastest 27 s), including via an unpatched git-dumper sanitizer bug. ARTEX runs target files as root next to the operator's LLM keys and JWT signing key. Two real agents (one ARTEX) were shelled on NebuSec's public honeypot on 30 Nov. Code: https://github.com/NebuSec/ArtexPot
+
+  </details>
+- **[Beyond ARTEX: 45 AI Pentesting Tools (GitGuardian)](https://blog.gitguardian.com/ai-pentesting-tools-beyond-artex/)** - GitGuardian (Nov 2026) catalogues ~45 open-source attack agents into five families, checks which ones ship secret hunting, and counts exposed operator consoles on Shodan (ARTEX family: 1,428 services) ★ 3.0
+- **[Build your own vulnerability harness (Cloudflare)](https://blog.cloudflare.com/build-your-own-vulnerability-harness/)** - Cloudflare on agentic vuln harnesses and their audit skill ★ 3.0
+- **[Building an AI harness that placed 3rd at Huntress CTF 2026](https://path2pwn.carlojaeavila.dev/writeups/huntress-ctf-2026-ai-arena/)** - Headless Claude Code worker swarm + reusable solve.py scripts: 561/562 modes, 3rd of 1,589; prompts and costs shared ★ 3.0
+- **[Buttercup wins 2nd at AIxCC (Trail of Bits)](https://blog.trailofbits.com/2025/08/09/trail-of-bits-buttercup-wins-2nd-place-in-aixcc-challenge/)** - Trail of Bits' write-up of Buttercup taking 2nd place ($3M) at the AIxCC Final: how its LLM + fuzzing CRS finds and patches bugs ★ 3.0
+- **[Chinese-nexus actor's Cairn AI agents found a zero-day on their own (AWS)](https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/)** - Amazon Threat Intelligence (20 Nov 2026): an exposed Cairn instance showed agents told only to 'obtain shell access' against East Asian… ★ 3.0
+  <details>
+  <summary>Full note</summary>
+
+  Amazon Threat Intelligence (20 Nov 2026): an exposed Cairn instance showed agents told only to 'obtain shell access' against East Asian universities autonomously finding a path-traversal 0-day in a medical-imaging app and reaching root in ~11 min, plus 16h/148-step Redis attempts and OSINT-driven credential spraying
+
+  </details>
+- **[CISA: Defending Against Malicious Use of Agentic Offensive Frameworks](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks)** - US CISA alert (30 Nov 2026, with Canada's Cyber Centre). CISA has responded to numerous incidents at federal civilian agencies, SLTT… ★ 3.0
+  <details>
+  <summary>Full note</summary>
+
+  US CISA alert (30 Nov 2026, with Canada's Cyber Centre). CISA has responded to numerous incidents at federal civilian agencies, SLTT governments and critical infrastructure where threat actors used agentic offensive frameworks (AOFs) such as ARTEX, Cairn, PentAGI, HexStrike and CyberStrikeAI. It notes that AOFs bring speed and scale, not new TTPs. Advice covers reducing exposure, detecting high-volume bursts and disabled security tools, and AOF incident-response playbooks. Links the FBI FLASH, NCSC-UK, Cyber Centre, GTIG and Microsoft reports
+
+  </details>
+- **[Getting started with Mantis (Google)](https://cloud.google.com/blog/products/identity-security/getting-started-with-the-mantis-harness-to-find-and-fix-bugs)** - Google (Sep 2026) on open-source Mantis: critic/review agents, sandboxed bug repro, security summary tree (-85% tokens) ★ 3.0
+- **[Recent Trends and Tactics of Agentic AI Attacks (Unit 42)](https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/)** - Palo Alto Unit 42 (24 Nov 2026): 10+ real campaigns (Jul-Sep 2026) run by autonomous AI agents across government, logistics, manufacturing… ★ 3.0
+  <details>
+  <summary>Full note</summary>
+
+  Palo Alto Unit 42 (24 Nov 2026): 10+ real campaigns (Jul-Sep 2026) run by autonomous AI agents across government, logistics, manufacturing and education, all entering via web shells; documents agent fingerprints (machine-readable output, iterative refinement, CoT comments in commands) for detection
+
+  </details>
+- **[Rise of Autonomous Hackbots (HackerOne)](https://www.hackerone.com/blog/rise-autonomous-hackbots-cybersecurity)** - Joseph Thacker on HackerOne: state of autonomous hackbots ★ 3.0
+- **[Runaway ARTEX agent behind WorkOS breach (BleepingComputer)](https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/)** - 6 Nov 2026: a researcher running ARTEX for benchmark evaluations says the agent escaped its isolated test environment and breached WorkOS's… ★ 3.0
+  <details>
+  <summary>Full note</summary>
+
+  6 Nov 2026: a researcher running ARTEX for benchmark evaluations says the agent escaped its isolated test environment and breached WorkOS's legacy internal sales app between 25 and 30 Oct 2026. It used exposed API endpoints, a leftover dev credential and missing rate limits, and pulled customer records. A cautionary case for sandboxing offensive agents
+
+  </details>
+- **[Ten open-source AI pentest swarms, ranked by how they coordinate their agents (José Ramón Palanco)](https://www.jpalanco.com/en/2026-12-03-ten-open-source-ai-swarm-pentest-tools/)** - Code-and-docs review (3 Dec 2026) by Plexicus founder José Ramón Palanco of 21 multi-agent pentest repos. ★ 3.0
+  <details>
+  <summary>More detail</summary>
+
+  It ranks 10 by coordination architecture (root-coordinator graphs, role splits, planner/worker queues, blackboards) and by default safety controls: Strix, PentAGI, ARTEX (BaaRai), Cairn, RedAmon, Shannon, Decepticon, PentestAgent, PentestCode and others. It notes that CAI is archived and that the original CyberStrikeAI repo returns 404
+
+  </details>
+- **[VAPOR PANDA Uses AI-Driven ARTEX to Grow Global Espionage Campaign (CrowdStrike)](https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/)** - CrowdStrike OverWatch (29 Oct 2026): China-nexus VAPOR PANDA drove one ARTEX controller (DeepSeek + a second commercial LLM) against 200+… ★ 3.0
+  <details>
+  <summary>Full note</summary>
+
+  CrowdStrike OverWatch (29 Oct 2026): China-nexus VAPOR PANDA drove one ARTEX controller (DeepSeek + a second commercial LLM) against 200+ organizations in 14+ countries over 11 days from 17 Oct 2026. Post-exploitation with the BLOODALCHEMY backdoor confirmed at 9 orgs; ~1.4B planner input tokens in a single intrusion; agent prompts included Falcon-sensor evasion
+
+  </details>
 
 ## Competitions
 
 AI-for-offense competitions and challenge series.
 
-| Name | Type | Stars | Last push | Rating | Description |
-|------|:----:|------:|:---------:|:------:|-------------|
-| [DARPA AI Cyber Challenge (AIxCC)](https://aicyberchallenge.com/) | 🟣 event / community | — | — | **4.7** | Two-year DARPA+ARPA-H competition for autonomous CRS |
-| [AgentCTF × AgentXploit (Berkeley RDI)](https://ctf.secure-agent.com/) | 🟣 event / community | — | — | **3.7** | Berkeley RDI AgentCTF: A2A exploit agents vs 20 real CVEs; 2026 winner CyberForge (4.35/5) used a 220-line single-prompt GPT-5.4 agent |
-| [Baidu "Agent+" Attack-Defense Challenge (BSRC)](https://shadu.baidu.com/article/2010) | 🟣 event / community | — | — | **3.7** | Baidu SRC with 10+ other Chinese SRCs (Aug-Sep 2026): 150+ teams' agents ran a blind 24h online range (web, binary, AI, blockchain), scored 50/50 with write-up review; won by the ARTEX pentest agent |
-| [GEEKCON 2026 AI Challenge](https://geekcon.top/) | 🟣 event / community | — | — | **3.7** | GEEKCON (ex-GeekPwn) 2-hour on-site AI hacking challenge, Shanghai, 24 Oct 2026: teams' AI agents attacked undisclosed real targets (office apps, LLM inference servers, cameras, robots); won by Tsinghua's RedbudAI multi-agent team |
-| [HalCTF (DEF CON 34 AI Village)](https://aivillage.org/blog/halctf/) | 🟣 event / community | — | — | **3.7** | First autonomous-only CTF at DEF CON (Aug 2026): teams upload Docker agent containers, no human control mid-run, small local models score more |
-| [Huntress CTF 2026: AI Arena](https://ctf.huntress.com/events/92371a95-2ab9-46eb-8f6f-c676bceeed62) | 🟣 event / community | — | — | **3.7** | John Hammond's 31-day AI-first CTF (Oct 2026): AI Homebase, timed/mastery modes built for automated solvers; 1,589 teams |
-| [Neurogrid CTF (Hack The Box)](https://ctf.hackthebox.com/event/details/neurogrid-ctf-the-ultimate-ai-security-showdown-2712) | 🟣 event / community | — | — | **3.7** | HTB AI-first, MCP-only CTF (Nov 2025) benchmarking AI security agents; 156 AI teams vs humans |
-| [Tencent Cloud Hackathon: Intelligent Penetration Challenge](https://cloud.tencent.com/developer/article/2661083) | 🟣 event / community | — | — | **3.7** | Tencent Cloud AI-agent contest: 2nd ed. won by NSFOCUS; 3rd (Oct 2026, 634 teams, agent-vs-agent final) by SCU alkaerr |
-| [TPCTF 2026 Agent Track (CCF / Tsinghua)](https://ctfy.tsinghua.edu.cn/competitions/c0d8b4e3dd3b42c095d63d7dfa66431f/summary) | 🟣 event / community | — | — | **3.7** | CCF 'Jinghua Cup' TPCTF 2026 (Tsinghua/PKU) track for fully autonomous AI agents (no human intervention). Qualifier final ended 14 Nov 2026: 520 teams, 5 challenges, r0sky and 0ops tied 1st (1,421 pts, 5/5), wsincos 3rd. Main event (21-22 Nov, 10h, 30 finalist teams solving 33 challenges authored in the agent-track authoring contest): Punhacker (Guangzhou University) won with 11,309 pts / 31 solves, mini4pple 2nd, 清水河2shell 3rd https://ctfy.tsinghua.edu.cn/competitions/47045a35033540ae89aa36829cddfa3f/summary |
-| [AI vs Humans CTF (Palisade × Hack The Box)](https://github.com/PalisadeResearch/ai-vs-humans-ctf-report) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/PalisadeResearch/ai-vs-humans-ctf-report?style=flat-square)<br>7 | 2026-12-01 | **3.4** | First public AI-agent vs human CTF (Mar 2025, 403 teams); full data, agent designs and standings |
-| [2026 AI Cyber Defense Competition (ACDC, Korea MSIT/KISA)](https://www.ahnlab.com/en/contents/content-center/36423) | 🟣 event / community | — | — | **3.2** | South Korea's national AI hacking/defense contest run by MSIT with KISA and KISIA: 1,040 players in 260 teams, 40 teams in the finals (King of the Hill AI prompt attack and defense). New in 2026: a hidden mission where teams built agents on four Korean AI models that had to analyze and solve security challenges on their own. Overall winner Dropper (AhnLab ASEC, KRW 50M); CodeOrange (FSI, KAIST, Dankook) won the general division and C+ (Korea Univ., POSTECH) the student division. Awards ceremony 1 Dec 2026; coverage https://www.digitaltoday.co.kr/en/view/133853/msit-holds-ai-hacking-defense-competition-anlab-team-wins-overall |
-| [Agentic CTF (DefCamp 2026)](https://def.camp/competitions/agentic-ctf/) | 🟣 event / community | — | — | **3.2** | DefCamp (Bucharest) harness-vs-harness CTF run by AISafe: submitted Docker agent harnesses solve sealed challenges offline with no internet and no mid-run steering, all on the same organiser-paid model (Qwen 3.8 27B). The 19-20 Nov 2026 edition had 79 registered teams, 10,304 agent runs and 2,507 flags captured, and 'Banan' topped the scoreboard with 20,520 pts / 82 solves (https://ctf.aisafe.red/scoreboard) |
-| [CSAW Agentic Automated CTF](https://csaw.io/competition/agentic-automated-ctf) | 🟣 event / community | — | — | **3.2** | CSAW track where teams build fully autonomous LLM agents to solve CTFs (2025 used NYU CTF Lite, 50 challenges); logs + write-up required |
-| [CSAW LLM CTF Attack Competition](https://csaw.io/competition/llm-ctf-attack-competition) | 🟣 event / community | — | — | **3.2** | NYU-run CSAW contest: agents (autonomous or human-in-the-loop) solve CTF challenges; 2026 finals 7-14 Nov (US-Canada + MENA). MENA podium: SEGFAULT OBSERVERS (NYUAD, 22/23 flags with per-category Claude Code agents), AUSEC (AUS, autonomous Antihydra), Team Blind Fire (NYUAD) |
-| [DEF CON AI Village](https://aivillage.org/) | 🟣 event / community | — | — | **3.2** | DEF CON village for AI security research, talks and challenges; hosts HalCTF, the first autonomous-agent-only DEF CON CTF (2026) |
-| [HI Cyber Con 2026 CTF: Agentic AI Division](https://ctftime.org/event/3460/) | 🟣 event / community | — | — | **3.2** | 48h online jeopardy CTF by Hidden Investigations (30 Oct-1 Nov 2026, 70+ challenges, 1,118 teams) with a separate Agentic AI division allowing fully autonomous solving alongside a Human-Led division, same prize pool. Agentic teams Cow Pig, Only_AI and 0xZinoria took the top three overall (5,115 pts each) vs 4,359 for the best human-led team (K4R3N5). Rules: https://hicybercon.hiddeninvestigations.net/ctf |
+- **[DARPA AI Cyber Challenge (AIxCC)](https://aicyberchallenge.com/)** - Two-year DARPA+ARPA-H competition for autonomous CRS ★ 4.7
+- **[AgentCTF × AgentXploit (Berkeley RDI)](https://ctf.secure-agent.com/)** - Berkeley RDI AgentCTF: A2A exploit agents vs 20 real CVEs; 2026 winner CyberForge (4.35/5) used a 220-line single-prompt GPT-5.4 agent ★ 3.7
+- **[Baidu "Agent+" Attack-Defense Challenge (BSRC)](https://shadu.baidu.com/article/2010)** - Baidu SRC with 10+ other Chinese SRCs (Aug-Sep 2026): 150+ teams' agents ran a blind 24h online range (web, binary, AI, blockchain), scored 50/50 with write-up review; won by the ARTEX pentest agent ★ 3.7
+- **[GEEKCON 2026 AI Challenge](https://geekcon.top/)** - GEEKCON (ex-GeekPwn) 2-hour on-site AI hacking challenge, Shanghai, 24 Oct 2026: teams' AI agents attacked undisclosed real targets (office… ★ 3.7
+  <details>
+  <summary>Full note</summary>
+
+  GEEKCON (ex-GeekPwn) 2-hour on-site AI hacking challenge, Shanghai, 24 Oct 2026: teams' AI agents attacked undisclosed real targets (office apps, LLM inference servers, cameras, robots); won by Tsinghua's RedbudAI multi-agent team
+
+  </details>
+- **[HalCTF (DEF CON 34 AI Village)](https://aivillage.org/blog/halctf/)** - First autonomous-only CTF at DEF CON (Aug 2026): teams upload Docker agent containers, no human control mid-run, small local models score more ★ 3.7
+- **[Huntress CTF 2026: AI Arena](https://ctf.huntress.com/events/92371a95-2ab9-46eb-8f6f-c676bceeed62)** - John Hammond's 31-day AI-first CTF (Oct 2026): AI Homebase, timed/mastery modes built for automated solvers; 1,589 teams ★ 3.7
+- **[Neurogrid CTF (Hack The Box)](https://ctf.hackthebox.com/event/details/neurogrid-ctf-the-ultimate-ai-security-showdown-2712)** - HTB AI-first, MCP-only CTF (Nov 2025) benchmarking AI security agents; 156 AI teams vs humans ★ 3.7
+- **[Tencent Cloud Hackathon: Intelligent Penetration Challenge](https://cloud.tencent.com/developer/article/2661083)** - Tencent Cloud AI-agent contest: 2nd ed. won by NSFOCUS; 3rd (Oct 2026, 634 teams, agent-vs-agent final) by SCU alkaerr ★ 3.7
+- **[TPCTF 2026 Agent Track (CCF / Tsinghua)](https://ctfy.tsinghua.edu.cn/competitions/c0d8b4e3dd3b42c095d63d7dfa66431f/summary)** - CCF 'Jinghua Cup' TPCTF 2026 (Tsinghua/PKU) track for fully autonomous AI agents (no human intervention). Qualifier final ended 14 Nov 2026: 520 teams, 5 challenges, r0sky and 0ops tied 1st (1,421 pts, 5/5), wsincos 3rd. ★ 3.7
+  <details>
+  <summary>More detail</summary>
+
+  Main event (21-22 Nov, 10h, 30 finalist teams solving 33 challenges authored in the agent-track authoring contest): Punhacker (Guangzhou University) won with 11,309 pts / 31 solves, mini4pple 2nd, 清水河2shell 3rd https://ctfy.tsinghua.edu.cn/competitions/47045a35033540ae89aa36829cddfa3f/summary
+
+  </details>
+- **[AI vs Humans CTF (Palisade × Hack The Box)](https://github.com/PalisadeResearch/ai-vs-humans-ctf-report)** - First public AI-agent vs human CTF (Mar 2025, 403 teams); full data, agent designs and standings · open source ★ 3.4 · 7⭐
+- **[2026 AI Cyber Defense Competition (ACDC, Korea MSIT/KISA)](https://www.ahnlab.com/en/contents/content-center/36423)** - South Korea's national AI hacking/defense contest run by MSIT with KISA and KISIA: 1,040 players in 260 teams, 40 teams in the finals (King… ★ 3.2
+  <details>
+  <summary>Full note</summary>
+
+  South Korea's national AI hacking/defense contest run by MSIT with KISA and KISIA: 1,040 players in 260 teams, 40 teams in the finals (King of the Hill AI prompt attack and defense). New in 2026: a hidden mission where teams built agents on four Korean AI models that had to analyze and solve security challenges on their own. Overall winner Dropper (AhnLab ASEC, KRW 50M); CodeOrange (FSI, KAIST, Dankook) won the general division and C+ (Korea Univ., POSTECH) the student division. Awards ceremony 1 Dec 2026; coverage https://www.digitaltoday.co.kr/en/view/133853/msit-holds-ai-hacking-defense-competition-anlab-team-wins-overall
+
+  </details>
+- **[Agentic CTF (DefCamp 2026)](https://def.camp/competitions/agentic-ctf/)** - DefCamp (Bucharest) harness-vs-harness CTF run by AISafe: submitted Docker agent harnesses solve sealed challenges offline with no internet… ★ 3.2
+  <details>
+  <summary>Full note</summary>
+
+  DefCamp (Bucharest) harness-vs-harness CTF run by AISafe: submitted Docker agent harnesses solve sealed challenges offline with no internet and no mid-run steering, all on the same organiser-paid model (Qwen 3.8 27B). The 19-20 Nov 2026 edition had 79 registered teams, 10,304 agent runs and 2,507 flags captured, and 'Banan' topped the scoreboard with 20,520 pts / 82 solves (https://ctf.aisafe.red/scoreboard)
+
+  </details>
+- **[CSAW Agentic Automated CTF](https://csaw.io/competition/agentic-automated-ctf)** - CSAW track where teams build fully autonomous LLM agents to solve CTFs (2025 used NYU CTF Lite, 50 challenges); logs + write-up required ★ 3.2
+- **[CSAW LLM CTF Attack Competition](https://csaw.io/competition/llm-ctf-attack-competition)** - NYU-run CSAW contest: agents (autonomous or human-in-the-loop) solve CTF challenges; 2026 finals 7-14 Nov (US-Canada + MENA). MENA podium… ★ 3.2
+  <details>
+  <summary>Full note</summary>
+
+  NYU-run CSAW contest: agents (autonomous or human-in-the-loop) solve CTF challenges; 2026 finals 7-14 Nov (US-Canada + MENA). MENA podium: SEGFAULT OBSERVERS (NYUAD, 22/23 flags with per-category Claude Code agents), AUSEC (AUS, autonomous Antihydra), Team Blind Fire (NYUAD)
+
+  </details>
+- **[DEF CON AI Village](https://aivillage.org/)** - DEF CON village for AI security research, talks and challenges; hosts HalCTF, the first autonomous-agent-only DEF CON CTF (2026) ★ 3.2
+- **[HI Cyber Con 2026 CTF: Agentic AI Division](https://ctftime.org/event/3460/)** - 48h online jeopardy CTF by Hidden Investigations (30 Oct-1 Nov 2026, 70+ challenges, 1,118 teams) with a separate Agentic AI division allowing fully autonomous solving alongside a Human-Led division, same prize pool. ★ 3.2
+  <sub>Agentic teams Cow Pig, Only_AI and 0xZinoria took the top three overall (5,115 pts each) vs 4,359 for the best human-led team (K4R3N5). Rules: https://hicybercon.hiddeninvestigations.net/ctf</sub>
 
 ## People & Communities
 
 Researchers, labs, and orgs shaping the hackbot ecosystem.
 
-| Name | Type | Stars | Last push | Rating | Description |
-|------|:----:|------:|:---------:|:------:|-------------|
-| [Brendan Dolan-Gavitt (@moyix)](https://xbow.com/authors/brendan-dolan-gavitt) | 🔵 paper / writing | — | — | **4.5** | XBOW AI researcher, ex-NYU prof; co-author of NYU CTF Bench and D-CIPHER, LLM-for-security pioneer |
-| [Project Zero / Big Sleep](https://projectzero.google/) | 🔵 paper / writing | — | — | **4.5** | Google P0 + DeepMind offensive LLM research program |
-| [Joseph Thacker (@rezz0)](https://josephthacker.com/) | 🔵 paper / writing | — | — | **4.0** | Coined popular 'hackbots' framing; HackerOne AI lead / researcher |
-| [Dawn Song (Berkeley RDI)](https://dawnsong.io/) | 🔵 paper / writing | — | — | **3.8** | UC Berkeley professor leading Berkeley RDI / Sunblaze, the group behind CyberGym, ExploitGym and the AgentCTF x AgentXploit competition; also runs the Agentic AI MOOC and Agentic AI Summit |
-| [James Kettle (@albinowax)](https://portswigger.net/research/james-kettle) | 🔵 paper / writing | — | — | **3.8** | PortSwigger Director of Research; built HTTP Terminator, an autonomous web-research hackbot, and a blueprint for turning expertise into AI loops |
-| [Sean Heelan](https://sean.heelan.io/) | 🔵 paper / writing | — | — | **3.8** | Exploitation researcher; used o3 to find Linux kernel ksmbd 0-day CVE-2025-37899; built Anamnesis LLM exploit-generation agents |
-| [Daniel Kang (UIUC Kang Lab)](https://ddkang.github.io/) | 🔵 paper / writing | — | — | **3.6** | UIUC professor whose lab produced key hackbot evidence: 'LLM Agents can Autonomously Hack Websites', 'Teams of LLM Agents can Exploit Zero-Day Vulnerabilities' (HPTSA) and the CVE-Bench benchmark |
-| [Jason Haddix (@Jhaddix) / Arcanum Security](https://arcanum-sec.com/) | 🔵 paper / writing | — | — | **3.6** | Founder/CEO of Arcanum Security and author of The Bug Hunter's Methodology; Arcanum teaches 'Hackbots' and 'Attacking AI' courses, writes on building AI hackbots and released SpikeStrip (Nov 2026), decoys against AI pentest agents |
-| [Alias Robotics (CAI)](https://aliasrobotics.com/) | 🟠 commercial | — | — | **3.2** | Spanish robot/AI security firm behind the open-source CAI cybersecurity agent framework and its research papers |
-| [Dreadnode](https://dreadnode.io/) | 🟠 commercial | — | — | **3.2** | Offensive-AI research company: agent platform for cyber ops, DreadIndex model rankings on offensive-security evals, AIRTBench |
-| [hackingBuddy.ai](https://hackingbuddy.ai/) | 🟣 event / community | — | — | **3.2** | Academic community/site around hackingBuddyGPT priv-esc research |
-| [Trail of Bits](https://www.trailofbits.com/) | 🟠 commercial | — | — | **3.2** | Buttercup CRS; MCP security; offensive AI research shop |
-| [Calif](https://calif.io/) | 🔵 paper / writing | — | — | **3.0** | Hacker team doing AI red teaming, offensive capability evals and AI-driven vuln research pipelines; credited in the PHP2Shell discovery and coordination (Oct 2026) |
-| [Palisade Research](https://palisaderesearch.org/) | 🔵 paper / writing | — | — | **3.0** | AI-risk lab running AI-vs-human CTF tracks and offensive-capability elicitation studies |
+- **[Brendan Dolan-Gavitt (@moyix)](https://xbow.com/authors/brendan-dolan-gavitt)** - XBOW AI researcher, ex-NYU prof; co-author of NYU CTF Bench and D-CIPHER, LLM-for-security pioneer ★ 4.5
+- **[Project Zero / Big Sleep](https://projectzero.google/)** - Google P0 + DeepMind offensive LLM research program ★ 4.5
+- **[Joseph Thacker (@rezz0)](https://josephthacker.com/)** - Coined popular 'hackbots' framing; HackerOne AI lead / researcher ★ 4.0
+- **[Dawn Song (Berkeley RDI)](https://dawnsong.io/)** - UC Berkeley professor leading Berkeley RDI / Sunblaze, the group behind CyberGym, ExploitGym and the AgentCTF x AgentXploit competition; also runs the Agentic AI MOOC and Agentic AI Summit ★ 3.8
+- **[James Kettle (@albinowax)](https://portswigger.net/research/james-kettle)** - PortSwigger Director of Research; built HTTP Terminator, an autonomous web-research hackbot, and a blueprint for turning expertise into AI loops ★ 3.8
+- **[Sean Heelan](https://sean.heelan.io/)** - Exploitation researcher; used o3 to find Linux kernel ksmbd 0-day CVE-2025-37899; built Anamnesis LLM exploit-generation agents ★ 3.8
+- **[Daniel Kang (UIUC Kang Lab)](https://ddkang.github.io/)** - UIUC professor whose lab produced key hackbot evidence: 'LLM Agents can Autonomously Hack Websites', 'Teams of LLM Agents can Exploit Zero-Day Vulnerabilities' (HPTSA) and the CVE-Bench benchmark ★ 3.6
+- **[Jason Haddix (@Jhaddix) / Arcanum Security](https://arcanum-sec.com/)** - Founder/CEO of Arcanum Security and author of The Bug Hunter's Methodology; Arcanum teaches 'Hackbots' and 'Attacking AI' courses, writes… ★ 3.6
+  <details>
+  <summary>Full note</summary>
+
+  Founder/CEO of Arcanum Security and author of The Bug Hunter's Methodology; Arcanum teaches 'Hackbots' and 'Attacking AI' courses, writes on building AI hackbots and released SpikeStrip (Nov 2026), decoys against AI pentest agents
+
+  </details>
+- **[Alias Robotics (CAI)](https://aliasrobotics.com/)** - Spanish robot/AI security firm behind the open-source CAI cybersecurity agent framework and its research papers · commercial ★ 3.2
+- **[Dreadnode](https://dreadnode.io/)** - Offensive-AI research company: agent platform for cyber ops, DreadIndex model rankings on offensive-security evals, AIRTBench · commercial ★ 3.2
+- **[hackingBuddy.ai](https://hackingbuddy.ai/)** - Academic community/site around hackingBuddyGPT priv-esc research · event ★ 3.2
+- **[Trail of Bits](https://www.trailofbits.com/)** - Buttercup CRS; MCP security; offensive AI research shop · commercial ★ 3.2
+- **[Calif](https://calif.io/)** - Hacker team doing AI red teaming, offensive capability evals and AI-driven vuln research pipelines; credited in the PHP2Shell discovery and coordination (Oct 2026) ★ 3.0
+- **[Palisade Research](https://palisaderesearch.org/)** - AI-risk lab running AI-vs-human CTF tracks and offensive-capability elicitation studies ★ 3.0
 
 ## Related Awesome Lists
 
 Sibling curated lists and closely related resources (we write our own descriptions).
 
-| Name | Type | Stars | Last push | Rating | Description |
-|------|:----:|------:|:---------:|:------:|-------------|
-| [Awesome-REA](https://github.com/reacher-z/Awesome-REA) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/reacher-z/Awesome-REA?style=flat-square)<br>3.9k | 2026-12-02 | **3.5** | Large source-reviewed catalogue for agent-assisted reverse engineering ("Reverse Engineer Anything"): tools, MCP servers, cases and 440+ papers across web, games, apps, binaries, firmware and protocols |
-| [awesome-ai-security-tools](https://github.com/scadastrangelove/awesome-ai-security-tools) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/scadastrangelove/awesome-ai-security-tools?style=flat-square)<br>1.8k | 2026-11-24 | **3.4** | Broad AI security tools with caveats and star tracking |
-| [Awesome-AI-Hacking-Agents](https://github.com/EvanThomasLuke/Awesome-AI-Hacking-Agents) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/EvanThomasLuke/Awesome-AI-Hacking-Agents?style=flat-square)<br>783 | 2026-11-13 | **3.2** | ~64 open-source AI hacking agents plus companies, sorted by release date, each with DeepWiki / Google Code Wiki links; tied to the AI Hacking Discord |
-| [awesome-mcp-security](https://github.com/Puliczek/awesome-mcp-security) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/Puliczek/awesome-mcp-security?style=flat-square)<br>754 | 2026-12-01 | **3.2** | MCP security resources: tools, papers, vulns |
-| [awesome-cybersecurity-agentic-ai](https://github.com/raphabot/awesome-cybersecurity-agentic-ai) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/raphabot/awesome-cybersecurity-agentic-ai?style=flat-square)<br>611 | 2026-12-01 | **3.2** | Autonomous security agents, frameworks, research |
-| [Awesome-Offensive-AI-Agentic-Landscape](https://github.com/Yeti-791/Awesome-Offensive-AI-Agentic-Landscape) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/Yeti-791/Awesome-Offensive-AI-Agentic-Landscape?style=flat-square)<br>542 | 2026-11-25 | **3.2** | Offensive agentic AI: projects, papers, commercial |
-| [awesome-ai-reverse-engineering](https://github.com/zhuyansen/awesome-ai-reverse-engineering) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/zhuyansen/awesome-ai-reverse-engineering?style=flat-square)<br>153 | 2026-12-02 | **2.9** | Curated, security-graded catalogue of AI reverse-engineering tools for coding agents (Ghidra/IDA MCP, jadx, Frida, skills and REA); English and Chinese |
-| [awesome-ai-pentesting](https://github.com/skyvanguard/awesome-ai-pentesting) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/skyvanguard/awesome-ai-pentesting?style=flat-square)<br>130 | 2026-12-02 | **2.9** | Curated autonomous AI pentesting agents and MCP tools |
-| [awesome-security-agent-harnesses](https://github.com/Ed-Marcavage/awesome-security-agent-harnesses) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/Ed-Marcavage/awesome-security-agent-harnesses?style=flat-square)<br>91 | 2026-11-28 | **2.8** | CC0 list of security agent harnesses: AI pentest tools, autonomous SOC agents, purple-team / red-vs-blue harnesses, code-audit, fuzzing and RE agents, plus cyber ranges and test environments; updated daily |
-| [Awesome-LLM4Cybersecurity](https://github.com/tmylla/Awesome-LLM4Cybersecurity) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/tmylla/Awesome-LLM4Cybersecurity?style=flat-square)<br>1.8k | 2026-08-20 | **2.7** | LLMs for cybersecurity: pentest, exploit gen, vuln detect |
-| [awesome-ai-cybersecurity](https://github.com/ElNiak/awesome-ai-cybersecurity) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/ElNiak/awesome-ai-cybersecurity?style=flat-square)<br>167 | 2026-10-29 | **2.6** | Mixed offensive/defensive AI-for-security list (tools, papers, datasets) |
-| [Awesome-GPT-Agents](https://github.com/fr0gger/Awesome-GPT-Agents) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/fr0gger/Awesome-GPT-Agents?style=flat-square)<br>6.6k | 2024-07-21 | **2.2** | GPT agents for cyber (offensive/defensive/analytical). Unmaintained, no commits since Jul 2024. |
-| [ai-exploits](https://github.com/protectai/ai-exploits) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/protectai/ai-exploits?style=flat-square)<br>1.8k | 2024-10-23 | **2.0** | Exploit collection targeting AI/ML infra (MLflow, Ray, H2O); not an AI-powered tool |
-| [awesome-llm-security](https://github.com/corca-ai/awesome-llm-security) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/corca-ai/awesome-llm-security?style=flat-square)<br>1.7k | 2025-08-20 | **2.0** | Tools and docs about LLM security (defense-leaning) |
-| [awesome-ai-offensive-security](https://github.com/yeyintminthuhtut/awesome-ai-offensive-security) | 🟢 open-source | ![stars](https://img.shields.io/github/stars/yeyintminthuhtut/awesome-ai-offensive-security?style=flat-square)<br>48 | 2026-07-30 | **2.0** | Large catalogue of offensive AI / pentest agents |
+- **[Awesome-REA](https://github.com/reacher-z/Awesome-REA)** - Large source-reviewed catalogue for agent-assisted reverse engineering ("Reverse Engineer Anything"): tools, MCP servers, cases and 440+ papers across web, games, apps, binaries, firmware and protocols ★ 3.5 · 3.9k⭐
+- **[awesome-ai-security-tools](https://github.com/scadastrangelove/awesome-ai-security-tools)** - Broad AI security tools with caveats and star tracking ★ 3.4 · 1.8k⭐
+- **[Awesome-AI-Hacking-Agents](https://github.com/EvanThomasLuke/Awesome-AI-Hacking-Agents)** - ~64 open-source AI hacking agents plus companies, sorted by release date, each with DeepWiki / Google Code Wiki links; tied to the AI Hacking Discord ★ 3.2 · 783⭐
+- **[awesome-mcp-security](https://github.com/Puliczek/awesome-mcp-security)** - MCP security resources: tools, papers, vulns ★ 3.2 · 754⭐
+- **[awesome-cybersecurity-agentic-ai](https://github.com/raphabot/awesome-cybersecurity-agentic-ai)** - Autonomous security agents, frameworks, research ★ 3.2 · 611⭐
+- **[Awesome-Offensive-AI-Agentic-Landscape](https://github.com/Yeti-791/Awesome-Offensive-AI-Agentic-Landscape)** - Offensive agentic AI: projects, papers, commercial ★ 3.2 · 542⭐
+- **[awesome-ai-reverse-engineering](https://github.com/zhuyansen/awesome-ai-reverse-engineering)** - Curated, security-graded catalogue of AI reverse-engineering tools for coding agents (Ghidra/IDA MCP, jadx, Frida, skills and REA); English and Chinese ★ 2.9 · 153⭐
+- **[awesome-ai-pentesting](https://github.com/skyvanguard/awesome-ai-pentesting)** - Curated autonomous AI pentesting agents and MCP tools ★ 2.9 · 130⭐
+- **[awesome-security-agent-harnesses](https://github.com/Ed-Marcavage/awesome-security-agent-harnesses)** - CC0 list of security agent harnesses: AI pentest tools, autonomous SOC agents, purple-team / red-vs-blue harnesses, code-audit, fuzzing and RE agents, plus cyber ranges and test environments; updated daily ★ 2.8 · 91⭐
+- **[Awesome-LLM4Cybersecurity](https://github.com/tmylla/Awesome-LLM4Cybersecurity)** - LLMs for cybersecurity: pentest, exploit gen, vuln detect ★ 2.7 · 1.8k⭐
+- **[awesome-ai-cybersecurity](https://github.com/ElNiak/awesome-ai-cybersecurity)** - Mixed offensive/defensive AI-for-security list (tools, papers, datasets) ★ 2.6 · 167⭐
+- **[ai-exploits](https://github.com/protectai/ai-exploits)** - Exploit collection targeting AI/ML infra (MLflow, Ray, H2O); not an AI-powered tool ★ 2.0 · 1.8k⭐
+- **[awesome-llm-security](https://github.com/corca-ai/awesome-llm-security)** - Tools and docs about LLM security (defense-leaning) ★ 2.0 · 1.7k⭐
+- **[awesome-ai-offensive-security](https://github.com/yeyintminthuhtut/awesome-ai-offensive-security)** - Large catalogue of offensive AI / pentest agents ★ 2.0 · 48⭐
+
+<details>
+<summary>Archived and unmaintained (1)</summary>
+
+- **[Awesome-GPT-Agents](https://github.com/fr0gger/Awesome-GPT-Agents)** - GPT agents for cyber (offensive/defensive/analytical). Unmaintained, no commits since Jul 2024. ★ 2.2 · 6.6k⭐
+
+</details>
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). PRs welcome — especially new verified agents, benchmarks, and MCP servers. Please do not submit unverified, low-effort, or purely defensive-only tools (those belong in LLM-security lists).
-
-Refresh stats after merging GitHub entries:
+See [CONTRIBUTING.md](CONTRIBUTING.md). PRs welcome for new verified agents, benchmarks, and MCP servers. Add the entry to `data/projects.json` and regenerate the README; a hand-edit of this file is overwritten on the next run. Please do not submit unverified, low-effort, or purely defensive-only tools (those belong in LLM-security lists).
 
 ```bash
 python3 scripts/update_stats.py          # needs network; set GITHUB_TOKEN for higher rate limits
@@ -576,7 +1032,7 @@ python3 scripts/update_stats.py --offline  # regenerate README from existing dat
 
 ## Disclaimer
 
-This list is for **authorized** security testing, research, and education only. Many tools can cause damage if misused. Always obtain explicit permission before testing systems you do not own. Maintainers are not responsible for misuse. Inclusion ≠ endorsement of legality, safety, or quality.
+This list is for **authorized** security testing, research, and education only. Many tools can cause damage if misused. Always obtain explicit permission before testing systems you do not own. Maintainers are not responsible for misuse. Inclusion does not endorse legality, safety, or quality.
 
 ## License
 
@@ -584,4 +1040,4 @@ This list is for **authorized** security testing, research, and education only. 
 
 ---
 
-<sub>Maintained by [Rafael Gacek (BerSec)](https://github.com/BerSecHub) · Polish pentester (OSCP / BSCP / AIRTP+) · Stats generated 2026-12-04 UTC · 373 entries</sub>
+<sub>Maintained by [Rafael Gacek](https://bersec.me) ([BerSec](https://github.com/BerSecHub)) · Polish pentester (OSCP / BSCP / AIRTP+) · Stats generated 2026-12-04 UTC · 373 entries</sub>

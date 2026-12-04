@@ -23,7 +23,7 @@ Out of scope (open a discussion if unsure):
 
 ## Entry format
 
-Add the project to `data/projects.json` (preferred) **or** open a PR that edits the README and we will sync JSON.
+Add the project to `data/projects.json`. The README is generated from that file; a hand-edit of `README.md` is overwritten the next time `scripts/update_stats.py` runs.
 
 Required fields:
 
@@ -42,7 +42,7 @@ Required fields:
 ```
 
 - `type`: `open-source` | `commercial` | `event` | `paper` (`event` = competition, conference, or community site; rated like commercial, base 3.2)
-- `note`: original wording; do **not** copy descriptions wholesale from other awesome lists
+- `note`: original wording; do **not** copy descriptions wholesale from other awesome lists. One sentence is enough. Longer context (a real-attack report, an advisory) can stay in the same field — the README keeps a short lead on the line and folds the rest
 - After adding GitHub entries, run:
 
   ```bash
@@ -60,14 +60,14 @@ Required fields:
 
 ## Rating & stars
 
-Ratings (1.0–5.0) are computed by `scripts/update_stats.py` from stars (capped), last push, and a small prestige boost table. Do not hand-edit ratings unless you are updating the rubric in that script. Live Shields.io badges in the README always hit GitHub; numeric stars/ratings come from the last script run.
+Ratings (1.0–5.0) are computed by `scripts/update_stats.py` from stars (capped), last push, and a small prestige boost table. Do not hand-edit ratings unless you are updating the rubric in that script. The README shows each score as `★ 4.3 · 12.1k⭐` on the entry line. How the score is built, and how long notes are folded, is in [docs/methodology.md](docs/methodology.md), which the same script generates.
 
 ## Pull request process
 
 1. Fork and create a branch.
 2. Add/update `data/projects.json`.
 3. Run `python3 scripts/update_stats.py` (or `--offline` if you only changed non-GitHub fields).
-4. Ensure README tables still look sane.
+4. Ensure the generated README still reads as one line per entry, with long notes folded.
 5. Open a PR with a short rationale and the verified URL.
 
 ## Code of conduct
