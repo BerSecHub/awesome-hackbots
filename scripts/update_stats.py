@@ -167,6 +167,14 @@ BOOSTS = {
     "microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework": 0.5,
     # Only if optional entry C2 (SCAN-MCP, ICSE 2027) is added; paper base 3.0 + 0.3 = 3.3.
     "arxiv.org/abs/2611.36552": 0.3,
+    # 2026-12-04 verified additions (modest; same 0.4-1.5 rubric).
+    # Hyenas: 266 CVEs (73.7% critical or high) including the Linux kernel, 91% on CyberGym (#1 as of Aug 2026).
+    # Paper base 3.0 + 0.8 = 3.8 (same band as Sean Heelan / Dawn Song).
+    "arxiv.org/abs/2612.04546": 0.8,
+    # Perplexity Cairn campaign write-up; +0.2 so the verified 3.2 holds (paper base is 3.0).
+    "perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker": 0.2,
+    # AWS MadPot 12-month AI-agent findings (Amy Herzog, re:Invent); +0.2 so the verified 3.2 holds (paper base is 3.0).
+    "aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence": 0.2,
 }
 
 # Above this, a star total is not credible adoption for this list (REA: ~393k

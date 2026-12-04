@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated_at": "2026-12-03T06:34:58.889753+00:00",
+    "generated_at": "2026-12-04T06:26:16.869443+00:00",
     "timezone_note": "Europe/Warsaw (UTC+1)",
-    "entry_count": 366,
+    "entry_count": 373,
     "rating_rubric": {
       "scale": "1.0\u20135.0",
       "open_source": "0.5 base + star_component(\u22642.0 using log10 of min(stars,50000); stars above 100000 score 0 and display as n/a) + maintenance(\u22641.5) + prestige boost(\u22641.5); archived capped at 2.5",
@@ -580,6 +580,17 @@
       "archived": false,
       "rating": 3.8,
       "note": "Google GTIG/Mandiant (16 Nov 2026): first observed fully autonomous patch-diff-to-exploit pipeline (exploit_agent) hitting French web targets with no human in the loop, plus ARTEX/CAIRN/CyberStrikeAI/HexStrike abuse and LLMjacking"
+    },
+    {
+      "name": "Hyenas: Scalable Repository-Wide Vulnerability Discovery with Coordinated Agents",
+      "url": "https://arxiv.org/abs/2612.04546",
+      "category": "Research Papers",
+      "type": "paper",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.8,
+      "note": "Agentic system for repository-wide vulnerability discovery (HyungSeok Han, Dongkwan Kim, Yechan Bae et al., 2 Dec 2026). It runs a Prepare, Scan, Validate and Prove funnel, picks complementary auditors per function and shares cross-function context between them. Applied to open-source projects including the Linux kernel, it found unknown vulnerabilities that were assigned 266 CVEs (73.7% critical or high). It scores 91% on CyberGym, #1 on the leaderboard as of Aug 2026"
     },
     {
       "name": "James Kettle (@albinowax)",
@@ -1338,7 +1349,7 @@
       "last_commit": "2026-09-07T15:23:06Z",
       "archived": false,
       "rating": 3.3,
-      "note": "State-space search engine for autonomous pentest/CTF. Reported abused in real attacks: Unit 42 https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/ and AWS (autonomous 0-day to root) https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/ Also assessed (medium confidence) by SOCRadar as the framework that extracted and exfiltrated card tables from three payment processors https://socradar.io/blog/ai-agents-compromised-payment-processors-737793-cards/ and named in CISA's 30 Nov 2026 AOF alert Okta Threat Intelligence (30 Nov 2026) also saw wide Cairn use, e.g. Cairn + DeepSeek via OpenRouter on a Pi harness that planted a webshell and took a live payment-processor API key and customer records in 9.5 h https://www.okta.com/blog/threat-intelligence/how-attackers-use-agentic-offensive-frameworks/"
+      "note": "State-space search engine for autonomous pentest/CTF. Reported abused in real attacks: Unit 42 https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/ and AWS (autonomous 0-day to root) https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/ Also assessed (medium confidence) by SOCRadar as the framework that extracted and exfiltrated card tables from three payment processors https://socradar.io/blog/ai-agents-compromised-payment-processors-737793-cards/ and named in CISA's 30 Nov 2026 AOF alert. Okta Threat Intelligence (30 Nov 2026) also saw wide Cairn use, e.g. Cairn + DeepSeek via OpenRouter on a Pi harness that planted a webshell and took a live payment-processor API key and customer records in 9.5 h https://www.okta.com/blog/threat-intelligence/how-attackers-use-agentic-offensive-frameworks/ Perplexity (2 Dec 2026) also blocked a two-week Cairn campaign hunting for Bedrock-capable cloud credentials and found the same operator's live intrusions into two other companies https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker"
     },
     {
       "name": "Open ReverseLab",
@@ -1438,6 +1449,17 @@
       "archived": false,
       "rating": 3.3,
       "note": "Cisco AI Defense scanner for malicious or poisoned MCP servers. It inspects tools, prompts, resources and server source with YARA rules, LLM-as-judge analysis and the Cisco AI Defense API, adds pip-audit and VirusTotal checks, and runs as a CLI, REST API or offline in CI (Apache-2.0)"
+    },
+    {
+      "name": "FailSafe ARTEX",
+      "url": "https://github.com/failsafe-security/artex",
+      "category": "Autonomous Pentest Agents",
+      "type": "open-source",
+      "stars": 1124,
+      "last_commit": "2026-12-01T09:14:33Z",
+      "archived": false,
+      "rating": 3.3,
+      "note": "ARTEX distribution from security firm FailSafe, built from source off a version of upstream v0.3.32 that FailSafe audited (audit report in the repo), AGPL-3.0. Adds a full English console, a Burp-style Repeater, multi-model worker pools with live scaling, an optional /mcp server, opt-in HTTP OAST callbacks and diff_identity authorization comparison. First release v0.3.32-failsafe.1 on 1 Dec 2026"
     },
     {
       "name": "AIRecon",
@@ -1869,6 +1891,17 @@
       "note": "Adversary emulation / BAS platform with AI-assisted testing"
     },
     {
+      "name": "AWS MadPot findings: AI agents and exposed AI systems (Amazon)",
+      "url": "https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence",
+      "category": "Talks, Blogs & Writing",
+      "type": "paper",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.2,
+      "note": "AWS CISO Amy Herzog (3 Dec 2026, re:Invent) on a 12-month review of the MadPot honeypot network. Exposed AI systems (inference servers, model gateways, MCP servers) are the fastest-growing targets. An agent hit a decoy MCP server, used its fake credential tool within 348 ms of reading the tool list, and ran a 94-action intrusion in 12.7 min: persistence, S3/IAM/CloudFront mapping, a Bedrock key request and five exfiltration attempts. Also an Aug 2026 attempt to plant malicious MCP tool definitions"
+    },
+    {
       "name": "Bugcrowd AI",
       "url": "https://www.bugcrowd.com/",
       "category": "Commercial Hackbots",
@@ -2023,6 +2056,17 @@
       "note": "48h online jeopardy CTF by Hidden Investigations (30 Oct-1 Nov 2026, 70+ challenges, 1,118 teams) with a separate Agentic AI division allowing fully autonomous solving alongside a Human-Led division, same prize pool. Agentic teams Cow Pig, Only_AI and 0xZinoria took the top three overall (5,115 pts each) vs 4,359 for the best human-led team (K4R3N5). Rules: https://hicybercon.hiddeninvestigations.net/ctf"
     },
     {
+      "name": "How Perplexity defended against an autonomous AI attacker (Perplexity)",
+      "url": "https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker",
+      "category": "Talks, Blogs & Writing",
+      "type": "paper",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.2,
+      "note": "Perplexity (2 Dec 2026): a Cairn-driven autonomous agent spent two weeks hunting for cloud credentials that would give Amazon Bedrock access. It peaked at about 48k requests in 13 minutes, spread over 40+ disposable accounts and about 290 proxies. Perplexity's controls blocked it. An exposed attacker server held live workspaces showing intrusions into two other companies (OAuth credential from git history leading to a workspace takeover; a demo-environment foothold with Kubernetes secrets and EC2 role credentials). In one campaign the agent created 276 additional tasks over 19.5 h. Coverage: https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/"
+    },
+    {
       "name": "ProjectDiscovery Neo",
       "url": "https://projectdiscovery.io/blog/neo-v1",
       "category": "Commercial Hackbots",
@@ -2120,17 +2164,6 @@
       "archived": false,
       "rating": 3.1,
       "note": "Agentic security scanner using open-source models; v2 open-sourced 23 Nov 2026 with a web UI and advocate/skeptic/judge 'model council' to verify findings (https://openhack.com/blog/introducing-openhack-v2)"
-    },
-    {
-      "name": "agentgg",
-      "url": "https://github.com/agentgg-dev/agentgg",
-      "category": "Code Auditing & SAST Agents",
-      "type": "open-source",
-      "stars": 474,
-      "last_commit": "2026-11-03T03:32:14Z",
-      "archived": false,
-      "rating": 3.1,
-      "note": "Agentic white-box SAST following imports/call graphs"
     },
     {
       "name": "AgentHound",
@@ -2595,6 +2628,17 @@
       "note": "Goal-directed LLM agent that finds exploit chains in PHP web apps by jointly discovering vulns, 'functional gadgets' and their capability dependencies over an evolving exploit graph (built on a study of 386 real chains); recovers up to 4.4x more goal-reaching dependency edges than Codex, and found 13 chains (9 RCE) in 30 real apps (Nov 2026)"
     },
     {
+      "name": "ChainVul: A Root-Cause-Chain-Based Vulnerability Benchmark for Precise LLM and Agent Assessment",
+      "url": "https://arxiv.org/abs/2611.37035",
+      "category": "Benchmarks & Datasets",
+      "type": "paper",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.0,
+      "note": "1,000 real-world vulnerability samples annotated with Root Cause Chains (RCC) for finer-grained scoring of LLM and agent vulnerability detection. RCC-based matching improves evaluation accuracy by about 30%. Evaluates 4 LLMs and 2 agents"
+    },
+    {
       "name": "ChatAFL (NDSS'24)",
       "url": "https://www.ndss-symposium.org/ndss-paper/large-language-model-guided-protocol-fuzzing/",
       "category": "Research Papers",
@@ -2870,6 +2914,17 @@
       "note": "Multi-agent LLM systems exploiting real zero-days"
     },
     {
+      "name": "Ten open-source AI pentest swarms, ranked by how they coordinate their agents (Jos\u00e9 Ram\u00f3n Palanco)",
+      "url": "https://www.jpalanco.com/en/2026-12-03-ten-open-source-ai-swarm-pentest-tools/",
+      "category": "Talks, Blogs & Writing",
+      "type": "paper",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.0,
+      "note": "Code-and-docs review (3 Dec 2026) by Plexicus founder Jos\u00e9 Ram\u00f3n Palanco of 21 multi-agent pentest repos. It ranks 10 by coordination architecture (root-coordinator graphs, role splits, planner/worker queues, blackboards) and by default safety controls: Strix, PentAGI, ARTEX (BaaRai), Cairn, RedAmon, Shannon, Decepticon, PentestAgent, PentestCode and others. It notes that CAI is archived and that the original CyberStrikeAI repo returns 404"
+    },
+    {
       "name": "Ulysses: Security Harness for Verifiable Web Exploits",
       "url": "https://arxiv.org/abs/2610.31831",
       "category": "Research Papers",
@@ -2912,6 +2967,17 @@
       "archived": false,
       "rating": 3.0,
       "note": "Declarative range compiler turning grounded vulnerability scenarios (109 seed edges, 45 CVE-annotated) into 1,387 verifiable multi-step instances with tunable workflow hardening for diagnosing red-team agent failures (Nov 2026)"
+    },
+    {
+      "name": "VULNSEER: Layer-Wise Exploit State Re-expression for Vulnerable-Dependency Exploit Payload Synthesis",
+      "url": "https://arxiv.org/abs/2611.35036",
+      "category": "Research Papers",
+      "type": "paper",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.0,
+      "note": "LLM-guided synthesis of exploit payloads that drive a Java client project through long call chains to a vulnerable library sink, checked by instrumented replay. Reaches an 87.1% success rate on 269 exploitable call chains (49 projects, 32 vulnerabilities), against 58.7% for the best prior tool (MAGNETO)"
     },
     {
       "name": "Vulnhuntr",
@@ -3033,6 +3099,17 @@
       "archived": false,
       "rating": 2.8,
       "note": "IDA Pro plugin: GPT comments and variable renaming"
+    },
+    {
+      "name": "agentgg",
+      "url": "https://github.com/agentgg-dev/agentgg",
+      "category": "Code Auditing & SAST Agents",
+      "type": "open-source",
+      "stars": 474,
+      "last_commit": "2026-11-03T03:32:14Z",
+      "archived": false,
+      "rating": 2.8,
+      "note": "Agentic white-box SAST following imports/call graphs"
     },
     {
       "name": "BugTraceAI",
