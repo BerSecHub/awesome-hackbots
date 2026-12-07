@@ -180,6 +180,9 @@ BOOSTS = {
     "perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker": 0.2,
     # AWS MadPot 12-month AI-agent findings (Amy Herzog, re:Invent); +0.2 so the verified 3.2 holds (paper base is 3.0).
     "aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence": 0.2,
+    # 2026-12-07 verified additions (modest; same 0.4-1.5 rubric).
+    # Sophos CTU ARTEX financial campaign; paper base 3.0 + 0.5 = 3.5 (same band as FBI FLASH / Unit 42 / AWS MadPot).
+    "sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign": 0.5,
 }
 
 # Above this, a star total is not credible adoption for this list (REA: ~393k
