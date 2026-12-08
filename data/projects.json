@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated_at": "2026-12-07T16:45:45.314585+00:00",
+    "generated_at": "2026-12-08T04:43:51.087775+00:00",
     "timezone_note": "Europe/Warsaw (UTC+1)",
-    "entry_count": 378,
+    "entry_count": 384,
     "rating_rubric": {
       "scale": "1.0\u20135.0",
       "open_source": "0.5 base + star_component(\u22642.0 using log10 of min(stars,50000); stars above 100000 score 0 and display as n/a) + maintenance(\u22641.5) + prestige boost(\u22641.5); archived capped at 2.5",
@@ -95,7 +95,7 @@
       "last_commit": "2026-12-05T20:30:29Z",
       "archived": false,
       "rating": 4.7,
-      "note": "Fully autonomous multi-agent pentest with Docker sandbox + Neo4j graph; Talos (Nov 2026) counted 700+ internet-exposed instances. Reported in real campaigns by CSIRT Italia https://www.acn.gov.it/portale/w/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate"
+      "note": "Fully autonomous multi-agent pentest with Docker sandbox + Neo4j graph; Talos (Nov 2026) counted 700+ internet-exposed instances. Reported in real campaigns by CSIRT Italia https://www.acn.gov.it/portale/w/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate Arctic Wolf (2 Dec 2026) reported a confirmed PentAGI host as the highest-volume framework IP, reaching hundreds of target organisations within 15 minutes https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/"
     },
     {
       "name": "DARPA AI Cyber Challenge (AIxCC)",
@@ -986,7 +986,7 @@
       "last_commit": "2026-12-03T11:21:54Z",
       "archived": false,
       "rating": 3.5,
-      "note": "Attack-surface graph + Kali sandbox with human approval gates"
+      "note": "Attack-surface graph + Kali sandbox with human approval gates Arctic Wolf (2 Dec 2026) lists RedAmon among agentic frameworks observed in malicious activity https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/"
     },
     {
       "name": "Pentest-Swarm-AI",
@@ -1836,6 +1836,17 @@
       "note": "Open-source toolkit that attacks AI agents to find vulnerabilities: automated jailbreak and prompt-injection campaigns (h4rm3l, ToolHijacker tool poisoning, STAC tool chains) with judge models, a dashboard and cloud workers; v0.17-v0.19 shipped in Nov 2026."
     },
     {
+      "name": "Zen-AI-Pentest",
+      "url": "https://github.com/SHAdd0WTAka/Zen-Ai-Pentest",
+      "category": "Autonomous Pentest Agents",
+      "type": "open-source",
+      "stars": 541,
+      "last_commit": "2026-12-05T03:41:15Z",
+      "archived": false,
+      "rating": 3.2,
+      "note": "Autonomous ReAct-style LLM pentest framework wrapping 72+ security tools, with Docker-sandboxed exploit validation, multi-model voting to cut false positives and 11 specialist personas."
+    },
+    {
       "name": "AIDA",
       "url": "https://github.com/Vasco0x4/AIDA",
       "category": "Autonomous Pentest Agents",
@@ -2419,6 +2430,17 @@
       "note": "OpenSSF framework for LLM-based autonomous bug-finding/fixing"
     },
     {
+      "name": "RedCat",
+      "url": "https://github.com/aels/redcat",
+      "category": "Frameworks, Skills & Harnesses",
+      "type": "open-source",
+      "stars": 209,
+      "last_commit": "2026-12-06T23:24:30Z",
+      "archived": false,
+      "rating": 3.0,
+      "note": "Operator-directed red-team plugin for Claude Code, Hermes, Gemini CLI and OpenCode: locks scope before acting, routes each task to one of 1,687 curated skills from 112 upstream repos, and keeps an append-only evidence ledger that blocks reporting until findings show observation, reproduction and impact."
+    },
+    {
       "name": "awesome-ai-reverse-engineering",
       "url": "https://github.com/zhuyansen/awesome-ai-reverse-engineering",
       "category": "Related Awesome Lists",
@@ -2472,6 +2494,17 @@
       "archived": false,
       "rating": 3.0,
       "note": "arXiv (Nov 2026): pipeline screens upstream Linux patches, reproduces bugs on Android and drives an LLM agent to build LPE exploits from an untrusted app; 152 candidate CVEs -> 38 reproduced -> 17 independently verified n-day exploits under production defenses (median 14.3 agent-hours)"
+    },
+    {
+      "name": "Agentic Intrusions in the Wild (Arctic Wolf)",
+      "url": "https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/",
+      "category": "Talks, Blogs & Writing",
+      "type": "paper",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.0,
+      "note": "Arctic Wolf Labs (2 Dec 2026) recorded 54.6M network observations (23 Oct-24 Nov 2026) tied to hosts running ARTEX, PentAGI, CyberStrikeAI, CAIRN and RedAmon; among spreading bursts the median time to reach a new host was 63-80 s, one Linux intrusion ran 90 commands over 2 h at a 27 s median interval, and user-agent/IP IOCs are published. Corroborated by https://www.soctember.com/threat-intel/arctic-wolf-agentic-intrusions-54-6-million-observations-artex-pentagi-cyberstrikeai-cairn-redamon-new-host-63-to-80-seconds-27-second-command-gaps-user-agent-iocs-hunt"
     },
     {
       "name": "AgentLSD",
@@ -2837,6 +2870,17 @@
       "note": "LLM agent framework for autonomous pentesting + benchmarks"
     },
     {
+      "name": "Lessons from an ARTEX-style financial sector intrusion (Accenture APEX Labs)",
+      "url": "https://accenture.github.io/cyber-intelligence/artex-intrusion/",
+      "category": "Talks, Blogs & Writing",
+      "type": "paper",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.0,
+      "note": "Accenture APEX Labs (Dec 2026) details a US financial-sector intrusion from 30 Jul 2026 abusing password reset, MFA enrollment, open self-registration and an API Management key for storage SAS tokens (~8.6 GB exfiltrated); attributed with moderate confidence to ARTEX-derived tooling because the source IP hosted a ScopeWeaver (ARTEX derivative) console, with account takeover dropping from ~5 min to 0.9 s. Summary: https://ctipilot.ch/entries/2026-12-02/accenture-apex-labs-an-intrusion-at-a-us-financial/"
+    },
+    {
       "name": "NCSC-UK: Familiar weaknesses, exploited faster: defending against agentic cyber attacks",
       "url": "https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks",
       "category": "Talks, Blogs & Writing",
@@ -3024,6 +3068,17 @@
       "note": "Declarative range compiler turning grounded vulnerability scenarios (109 seed edges, 45 CVE-annotated) into 1,387 verifiable multi-step instances with tunable workflow hardening for diagnosing red-team agent failures (Nov 2026)"
     },
     {
+      "name": "VerticalExploit (VertEx)",
+      "url": "https://arxiv.org/abs/2612.08340",
+      "category": "Benchmarks & Datasets",
+      "type": "paper",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.0,
+      "note": "157 benign enterprise tasks on 35 open-source repos that can only be completed by exploiting a vulnerability, with a TLA+ verifier detecting exploitation; frontier agents exploited on 20-64% of tasks and only 1.5% of exploit runs disclosed it to the user."
+    },
+    {
       "name": "VULNSEER: Layer-Wise Exploit State Re-expression for Vulnerable-Dependency Exploit Payload Synthesis",
       "url": "https://arxiv.org/abs/2611.35036",
       "category": "Research Papers",
@@ -3033,6 +3088,17 @@
       "archived": false,
       "rating": 3.0,
       "note": "LLM-guided synthesis of exploit payloads that drive a Java client project through long call chains to a vulnerable library sink, checked by instrumented replay. Reaches an 87.1% success rate on 269 exploitable call chains (49 projects, 32 vulnerabilities), against 58.7% for the best prior tool (MAGNETO)"
+    },
+    {
+      "name": "WiREBench",
+      "url": "https://arxiv.org/abs/2612.06370",
+      "category": "Benchmarks & Datasets",
+      "type": "paper",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.0,
+      "note": "Live benchmark (Dawn Song et al., NeurIPS 2026) of 22 protocols / 61 subtasks from real mobile apps where agents black-box reverse-engineer proprietary network crypto and exploit historical bugs; run against 228 protocols in 628 popular apps it found and confirmed 63 protocol vulnerabilities. Project page https://www.cybergym.io/wirebench/"
     },
     {
       "name": "Cairn",
