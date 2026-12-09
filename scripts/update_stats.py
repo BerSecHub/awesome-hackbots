@@ -183,6 +183,12 @@ BOOSTS = {
     # 2026-12-07 verified additions (modest; same 0.4-1.5 rubric).
     # Sophos CTU ARTEX financial campaign; paper base 3.0 + 0.5 = 3.5 (same band as FBI FLASH / Unit 42 / AWS MadPot).
     "sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign": 0.5,
+    # 2026-12-09 verified additions (modest; same 0.4-1.5 rubric).
+    # DeepAudit is +0.1 so the verified 3.7 holds (formula alone rounds to 3.6).
+    "lintsinghua/deepaudit": 0.1,
+    # FBI PSA I-120526-PSA; paper base 3.0 + 0.5 = 3.5 (same band as the FBI FLASH).
+    # The FLASH key is the CSA path, so this PSA URL needs its own key.
+    "ic3.gov/psa/2026/psa261205": 0.5,
 }
 
 # Above this, a star total is not credible adoption for this list (REA: ~393k
