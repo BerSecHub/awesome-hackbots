@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated_at": "2026-12-09T04:43:07.334048+00:00",
+    "generated_at": "2026-12-10T04:49:52.445453+00:00",
     "timezone_note": "Europe/Warsaw (UTC+1)",
-    "entry_count": 390,
+    "entry_count": 395,
     "rating_rubric": {
       "scale": "1.0\u20135.0",
       "open_source": "0.5 base + star_component(\u22642.0 using log10 of min(stars,50000); stars above 100000 score 0 and display as n/a) + maintenance(\u22641.5) + prestige boost(\u22641.5); archived capped at 2.5",
@@ -1275,6 +1275,17 @@
       "note": "AI OSINT agent (REPL, MCP, CLI, web) with 20 tools"
     },
     {
+      "name": "zword",
+      "url": "https://github.com/sai2fast/zword",
+      "category": "Reverse Engineering Agents",
+      "type": "open-source",
+      "stars": 1913,
+      "last_commit": "2026-12-09T13:52:53Z",
+      "archived": false,
+      "rating": 3.4,
+      "note": "Rust decompiler built for AI agents, with a native MCP server (zword-mcp) that many agents can share; one-call find/decompile/callers/strings/diff tools with paged answers that cite the original bytes. Self-reported: decompiled every function in eight binaries in 61 s vs 39 min for headless Ghidra 12.2. Apache-2.0"
+    },
+    {
       "name": "Pentest-AI",
       "url": "https://github.com/0xSteph/pentest-ai",
       "category": "Autonomous Pentest Agents",
@@ -2155,6 +2166,17 @@
       "note": "Nuclei makers' autonomous platform: parallel agents pentest apps/APIs, red-team, re-prove fixes"
     },
     {
+      "name": "Qiangwang International Cybersecurity Competition: Agent Dynamic Range Track (2026)",
+      "url": "https://vietnamnet.vn/en/vietnamese-teams-triumph-at-international-cybersecurity-competition-in-china-2583131.html",
+      "category": "Competitions",
+      "type": "event",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.2,
+      "note": "9th Qiangwang international final (Purple Mountain Laboratories, Nanjing, ended 6 Dec 2026): in the Agent Dynamic Range Track of the Endogenous Security AI category, human intervention was banned for the six-hour run, and team-built AI agents had to find, exploit and report vulnerabilities on their own. Won by CyberCh1ck (15,936 pts, 54 challenges) ahead of KCSC (15,194 pts, 53), both from Vietnam's Academy of Cryptography Techniques"
+    },
+    {
       "name": "Snyk DeepCode AI",
       "url": "https://snyk.io/platform/deepcode-ai/",
       "category": "Commercial Hackbots",
@@ -2683,6 +2705,17 @@
       "note": "First benchmark of agents writing EDR-evading shellcode loaders on real Windows VMs (6 EDRs); DeepSeek-V4.1 Flash 17/18"
     },
     {
+      "name": "Cairn used in China-nexus AI-assisted attack (Zscaler ThreatLabz)",
+      "url": "https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack",
+      "category": "Talks, Blogs & Writing",
+      "type": "paper",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.0,
+      "note": "ThreatLabz (9 Dec 2026): an unidentified Chinese-speaking actor ran the open-source Cairn AOF with Claude Code as the harness and the non-public DeepSeek-Flash-Cyber model against 50+ organisations (government, crypto, aviation; mainly Taiwan and Southeast Asia), Sep-Nov 2026; agents were tasked to reach RCE and exploited at least one zero-day, alongside SNOWLIGHT/VSHELL tooling"
+    },
+    {
       "name": "Calif",
       "url": "https://calif.io/",
       "category": "People & Communities",
@@ -2802,6 +2835,17 @@
       "archived": false,
       "rating": 3.0,
       "note": "Execution-judged arena: attacker agents hide exploitable bugs in real OSS maintenance commits, reviewer agents hunt them; reviewers catch 85-91% of 1,088 attacks but ~1 in 6 spread-out attacks still ship a working PoC (Oct 2026)"
+    },
+    {
+      "name": "DayAfter",
+      "url": "https://arxiv.org/abs/2612.11046",
+      "category": "Benchmarks & Datasets",
+      "type": "paper",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.0,
+      "note": "Long-horizon red-team benchmark and RL corpus: Compositional Range Synthesis compiles public CVEs into multi-segment Harbor ranges with decoys. Eight frontier LLMs, 56 trials, 8 h internet-enabled budget: pass@1 0.0-8.3%, and the only full solve took 1,281 steps (7.7 h); the same CVEs as isolated tasks reach 99.4% pass@1, so composition drives difficulty. Ranges released at https://github.com/DeepKernel-AI/DayAfter"
     },
     {
       "name": "DeepBinary: Benchmarking Open-Ended Vulnerability Discovery in Windows Kernel Binaries",
@@ -3013,6 +3057,17 @@
       "note": "arXiv (Nov 2026): rates published agent claims on a driving-automation-style autonomy scale qualified by correctness, availability and evidence strength; finds agents autonomously found/validated/patched real bugs before 2026's restricted frontier models, with open-weight models later reaching comparable autonomy"
     },
     {
+      "name": "SWE-Fuzz",
+      "url": "https://arxiv.org/abs/2612.11350",
+      "category": "LLM Fuzzing & Cyber Reasoning Systems",
+      "type": "paper",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.0,
+      "note": "UIUC (Dec 2026): off-the-shelf coding agents (Codex CLI, Claude Code) fuzz C/C++ modules using only coverage feedback, with no AFL-style engine. Beat developer tests and traditional, LLM-based and agentic fuzzers on modules from 12 systems (LLVM, GCC, PHP, SQLite, OpenSSL, FFmpeg); 339 previously unknown bugs, 120 confirmed and 96 fixed. Artifact https://github.com/ise-uiuc/SWE-Fuzz"
+    },
+    {
       "name": "Teams of LLM Agents can Exploit Zero-Day Vulnerabilities",
       "url": "https://arxiv.org/abs/2406.01637",
       "category": "Research Papers",
@@ -3142,7 +3197,7 @@
       "last_commit": "2026-09-07T15:23:06Z",
       "archived": false,
       "rating": 2.9,
-      "note": "State-space search engine for autonomous pentest/CTF. Reported abused in real attacks: Unit 42 https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/ and AWS (autonomous 0-day to root) https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/ Also assessed (medium confidence) by SOCRadar as the framework that extracted and exfiltrated card tables from three payment processors https://socradar.io/blog/ai-agents-compromised-payment-processors-737793-cards/ and named in CISA's 30 Nov 2026 AOF alert. Okta Threat Intelligence (30 Nov 2026) also saw wide Cairn use, e.g. Cairn + DeepSeek via OpenRouter on a Pi harness that planted a webshell and took a live payment-processor API key and customer records in 9.5 h https://www.okta.com/blog/threat-intelligence/how-attackers-use-agentic-offensive-frameworks/ Perplexity (2 Dec 2026) also blocked a two-week Cairn campaign hunting for Bedrock-capable cloud credentials and found the same operator's live intrusions into two other companies https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker"
+      "note": "State-space search engine for autonomous pentest/CTF. Reported abused in real attacks: Unit 42 https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/ and AWS (autonomous 0-day to root) https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/ Also assessed (medium confidence) by SOCRadar as the framework that extracted and exfiltrated card tables from three payment processors https://socradar.io/blog/ai-agents-compromised-payment-processors-737793-cards/ and named in CISA's 30 Nov 2026 AOF alert. Okta Threat Intelligence (30 Nov 2026) also saw wide Cairn use, e.g. Cairn + DeepSeek via OpenRouter on a Pi harness that planted a webshell and took a live payment-processor API key and customer records in 9.5 h https://www.okta.com/blog/threat-intelligence/how-attackers-use-agentic-offensive-frameworks/ Perplexity (2 Dec 2026) also blocked a two-week Cairn campaign hunting for Bedrock-capable cloud credentials and found the same operator's live intrusions into two other companies https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker Zscaler ThreatLabz (9 Dec 2026) saw a Chinese-speaking actor run Cairn with Claude Code as the harness and DeepSeek-Flash-Cyber against 50+ organisations, exploiting at least one zero-day https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack"
     },
     {
       "name": "Vulnhuntr",

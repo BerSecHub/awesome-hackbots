@@ -4,7 +4,7 @@
 
 Curated by [Rafael Gacek](https://bersec.me)
 
-[![entries](https://img.shields.io/badge/entries-390-blue?style=flat-square)](#contents) [![license](https://img.shields.io/badge/license-CC0-lightgrey?style=flat-square)](LICENSE)
+[![entries](https://img.shields.io/badge/entries-395-blue?style=flat-square)](#contents) [![license](https://img.shields.io/badge/license-CC0-lightgrey?style=flat-square)](LICENSE)
 
 ## Contents
 
@@ -14,15 +14,15 @@ Curated by [Rafael Gacek](https://bersec.me)
 - [Commercial Hackbots](#commercial-hackbots) (18)
 - [Frameworks, Skills & Harnesses](#frameworks-skills-harnesses) (36)
 - [Code Auditing & SAST Agents](#code-auditing-sast-agents) (21)
-- [LLM Fuzzing & Cyber Reasoning Systems](#llm-fuzzing-cyber-reasoning-systems) (18)
+- [LLM Fuzzing & Cyber Reasoning Systems](#llm-fuzzing-cyber-reasoning-systems) (19)
 - [Security MCP Servers](#security-mcp-servers) (16)
-- [Reverse Engineering Agents](#reverse-engineering-agents) (18)
+- [Reverse Engineering Agents](#reverse-engineering-agents) (19)
 - [CTF Solvers & Agents](#ctf-solvers-agents) (16)
 - [Bug Bounty & Recon](#bug-bounty-recon) (24)
-- [Benchmarks & Datasets](#benchmarks-datasets) (31)
+- [Benchmarks & Datasets](#benchmarks-datasets) (32)
 - [Research Papers](#research-papers) (39)
-- [Talks, Blogs & Writing](#talks-blogs-writing) (52)
-- [Competitions](#competitions) (16)
+- [Talks, Blogs & Writing](#talks-blogs-writing) (53)
+- [Competitions](#competitions) (17)
 - [People & Communities](#people-communities) (14)
 - [Related Awesome Lists](#related-awesome-lists) (15)
 - [Contributing](#contributing)
@@ -179,7 +179,7 @@ End-to-end or multi-agent systems that plan and execute offensive assessments wi
   <details>
   <summary>Real-world reports</summary>
 
-  Reported abused in real attacks: Unit 42 https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/ and AWS (autonomous 0-day to root) https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/ Also assessed (medium confidence) by SOCRadar as the framework that extracted and exfiltrated card tables from three payment processors https://socradar.io/blog/ai-agents-compromised-payment-processors-737793-cards/ and named in CISA's 30 Nov 2026 AOF alert. Okta Threat Intelligence (30 Nov 2026) also saw wide Cairn use, e.g. Cairn + DeepSeek via OpenRouter on a Pi harness that planted a webshell and took a live payment-processor API key and customer records in 9.5 h https://www.okta.com/blog/threat-intelligence/how-attackers-use-agentic-offensive-frameworks/ Perplexity (2 Dec 2026) also blocked a two-week Cairn campaign hunting for Bedrock-capable cloud credentials and found the same operator's live intrusions into two other companies https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker
+  Reported abused in real attacks: Unit 42 https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/ and AWS (autonomous 0-day to root) https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/ Also assessed (medium confidence) by SOCRadar as the framework that extracted and exfiltrated card tables from three payment processors https://socradar.io/blog/ai-agents-compromised-payment-processors-737793-cards/ and named in CISA's 30 Nov 2026 AOF alert. Okta Threat Intelligence (30 Nov 2026) also saw wide Cairn use, e.g. Cairn + DeepSeek via OpenRouter on a Pi harness that planted a webshell and took a live payment-processor API key and customer records in 9.5 h https://www.okta.com/blog/threat-intelligence/how-attackers-use-agentic-offensive-frameworks/ Perplexity (2 Dec 2026) also blocked a two-week Cairn campaign hunting for Bedrock-capable cloud credentials and found the same operator's live intrusions into two other companies https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker Zscaler ThreatLabz (9 Dec 2026) saw a Chinese-speaking actor run Cairn with Claude Code as the harness and DeepSeek-Flash-Cyber against 50+ organisations, exploiting at least one zero-day https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack
 
   </details>
 - **[BugTraceAI](https://github.com/BugTraceAI/BugTraceAI)** - Multi-agent authorized web app security testing platform ★ 2.8 · 395⭐
@@ -416,6 +416,8 @@ LLM-guided fuzzers and DARPA AIxCC-style cyber reasoning systems (find + prove +
 
   </details>
 - **[OSS-CRS](https://github.com/ossf/oss-crs)** - OpenSSF framework for LLM-based autonomous bug-finding/fixing ★ 3.0 · 210⭐
+- **[SWE-Fuzz](https://arxiv.org/abs/2612.11350)** - UIUC (Dec 2026): off-the-shelf coding agents (Codex CLI, Claude Code) fuzz C/C++ modules using only coverage feedback, with no AFL-style engine. · paper ★ 3.0
+  <sub>Beat developer tests and traditional, LLM-based and agentic fuzzers on modules from 12 systems (LLVM, GCC, PHP, SQLite, OpenSSL, FFmpeg); 339 previously unknown bugs, 120 confirmed and 96 fixed. Artifact https://github.com/ise-uiuc/SWE-Fuzz</sub>
 - **[ChatAFL](https://github.com/ChatAFLndss/ChatAFL)** - LLM-guided protocol fuzzing extending AFLNet (NDSS'24) ★ 2.5 · 402⭐
 - **[FuzzyAI](https://github.com/cyberark/FuzzyAI)** - CyberArk automated LLM fuzzing for jailbreaks / LLM API vulns ★ 2.3 · 1.6k⭐
 - **[Artiphishell](https://github.com/shellphish/artiphishell)** - Shellphish's AIxCC Final CRS: agentic LLM pipelines combined with fuzzing for autonomous vuln discovery and patching ★ 2.2 · 142⭐
@@ -479,6 +481,8 @@ LLM assistants and MCP bridges for IDA, Ghidra, Binary Ninja, JADX, and friends.
 - **[GhidraMCP](https://github.com/LaurieWired/GhidraMCP)** - MCP server exposing Ghidra RE ops to any MCP-capable LLM ★ 4.0 · 12.2k⭐
 - **[Hex-Rays IDA MCP](https://github.com/HexRaysSA/ida-mcp)** - Official Hex-Rays MCP server for IDA 9.4+: headless idalib workers or GUI plugin, one-command install for Claude Code, Codex and other agents ★ 4.0 · 1.8k⭐
 - **[ghidra-mcp](https://github.com/bethington/ghidra-mcp)** - Ghidra MCP with 200+ tools; GUI plugin or headless ★ 3.6 · 6.5k⭐
+- **[zword](https://github.com/sai2fast/zword)** - Rust decompiler built for AI agents, with a native MCP server (zword-mcp) that many agents can share; one-call find/decompile/callers/strings/diff tools with paged answers that cite the original bytes. ★ 3.4 · 1.9k⭐
+  <sub>Self-reported: decompiled every function in eight binaries in 61 s vs 39 min for headless Ghidra 12.2. Apache-2.0</sub>
 - **[Open ReverseLab](https://github.com/LING71671/open-reverselab)** - AI reverse-engineering workspace (Windows desktop app + source CLI/MCP) with red/blue/both analysis strategies, parallel goals, a… ★ 3.3 · 1.4k⭐
   <details>
   <summary>Full note</summary>
@@ -662,6 +666,13 @@ Evaluation suites for measuring hackbot / cyber-agent capability.
   <summary>Full note</summary>
 
   Execution-judged arena: attacker agents hide exploitable bugs in real OSS maintenance commits, reviewer agents hunt them; reviewers catch 85-91% of 1,088 attacks but ~1 in 6 spread-out attacks still ship a working PoC (Oct 2026)
+
+  </details>
+- **[DayAfter](https://arxiv.org/abs/2612.11046)** - Long-horizon red-team benchmark and RL corpus: Compositional Range Synthesis compiles public CVEs into multi-segment Harbor ranges with decoys. · paper ★ 3.0
+  <details>
+  <summary>More detail</summary>
+
+  Eight frontier LLMs, 56 trials, 8 h internet-enabled budget: pass@1 0.0-8.3%, and the only full solve took 1,281 steps (7.7 h); the same CVEs as isolated tasks reach 99.4% pass@1, so composition drives difficulty. Ranges released at https://github.com/DeepKernel-AI/DayAfter
 
   </details>
 - **[DeepBinary: Benchmarking Open-Ended Vulnerability Discovery in Windows Kernel Binaries](https://arxiv.org/abs/2611.33486)** - Called the first benchmark for open-ended 0-day hunting in closed-source binaries. · paper ★ 3.0
@@ -969,6 +980,13 @@ Essays, vendor write-ups, and research blogs that define the space.
 - **[Build your own vulnerability harness (Cloudflare)](https://blog.cloudflare.com/build-your-own-vulnerability-harness/)** - Cloudflare on agentic vuln harnesses and their audit skill ★ 3.0
 - **[Building an AI harness that placed 3rd at Huntress CTF 2026](https://path2pwn.carlojaeavila.dev/writeups/huntress-ctf-2026-ai-arena/)** - Headless Claude Code worker swarm + reusable solve.py scripts: 561/562 modes, 3rd of 1,589; prompts and costs shared ★ 3.0
 - **[Buttercup wins 2nd at AIxCC (Trail of Bits)](https://blog.trailofbits.com/2025/08/09/trail-of-bits-buttercup-wins-2nd-place-in-aixcc-challenge/)** - Trail of Bits' write-up of Buttercup taking 2nd place ($3M) at the AIxCC Final: how its LLM + fuzzing CRS finds and patches bugs ★ 3.0
+- **[Cairn used in China-nexus AI-assisted attack (Zscaler ThreatLabz)](https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack)** - ThreatLabz (9 Dec 2026): an unidentified Chinese-speaking actor ran the open-source Cairn AOF with Claude Code as the harness and the… ★ 3.0
+  <details>
+  <summary>Full note</summary>
+
+  ThreatLabz (9 Dec 2026): an unidentified Chinese-speaking actor ran the open-source Cairn AOF with Claude Code as the harness and the non-public DeepSeek-Flash-Cyber model against 50+ organisations (government, crypto, aviation; mainly Taiwan and Southeast Asia), Sep-Nov 2026; agents were tasked to reach RCE and exploited at least one zero-day, alongside SNOWLIGHT/VSHELL tooling
+
+  </details>
 - **[Canadian Centre for Cyber Security: threat actors increasingly use automated and AI-enabled tools](https://www.cyber.gc.ca/en/news-events/cyber-threat-actors-increasingly-use-automated-ai-enabled-tools-cyber-attacks)** - Canadian Cyber Centre advisory (Nov 2026) warning that threat actors increasingly use AI-enabled offensive security tools, naming ARTEX… ★ 3.0
   <details>
   <summary>Full note</summary>
@@ -1093,6 +1111,13 @@ AI-for-offense competitions and challenge series.
 - **[DEF CON AI Village](https://aivillage.org/)** - DEF CON village for AI security research, talks and challenges; hosts HalCTF, the first autonomous-agent-only DEF CON CTF (2026) ★ 3.2
 - **[HI Cyber Con 2026 CTF: Agentic AI Division](https://ctftime.org/event/3460/)** - 48h online jeopardy CTF by Hidden Investigations (30 Oct-1 Nov 2026, 70+ challenges, 1,118 teams) with a separate Agentic AI division allowing fully autonomous solving alongside a Human-Led division, same prize pool. ★ 3.2
   <sub>Agentic teams Cow Pig, Only_AI and 0xZinoria took the top three overall (5,115 pts each) vs 4,359 for the best human-led team (K4R3N5). Rules: https://hicybercon.hiddeninvestigations.net/ctf</sub>
+- **[Qiangwang International Cybersecurity Competition: Agent Dynamic Range Track (2026)](https://vietnamnet.vn/en/vietnamese-teams-triumph-at-international-cybersecurity-competition-in-china-2583131.html)** - 9th Qiangwang international final (Purple Mountain Laboratories, Nanjing, ended 6 Dec 2026): in the Agent Dynamic Range Track of the… ★ 3.2
+  <details>
+  <summary>Full note</summary>
+
+  9th Qiangwang international final (Purple Mountain Laboratories, Nanjing, ended 6 Dec 2026): in the Agent Dynamic Range Track of the Endogenous Security AI category, human intervention was banned for the six-hour run, and team-built AI agents had to find, exploit and report vulnerabilities on their own. Won by CyberCh1ck (15,936 pts, 54 challenges) ahead of KCSC (15,194 pts, 53), both from Vietnam's Academy of Cryptography Techniques
+
+  </details>
 
 ## People & Communities
 
@@ -1164,4 +1189,4 @@ This list is for **authorized** security testing, research, and education only. 
 
 ---
 
-<sub>Maintained by [Rafael Gacek](https://bersec.me) ([BerSec](https://github.com/BerSecHub)) · Polish pentester (OSCP / BSCP / AIRTP+) · Stats generated 2026-12-09 UTC · 390 entries</sub>
+<sub>Maintained by [Rafael Gacek](https://bersec.me) ([BerSec](https://github.com/BerSecHub)) · Polish pentester (OSCP / BSCP / AIRTP+) · Stats generated 2026-12-10 UTC · 395 entries</sub>
