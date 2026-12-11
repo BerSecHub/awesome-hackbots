@@ -4,7 +4,7 @@
 
 Curated by [Rafael Gacek](https://bersec.me)
 
-[![entries](https://img.shields.io/badge/entries-395-blue?style=flat-square)](#contents) [![license](https://img.shields.io/badge/license-CC0-lightgrey?style=flat-square)](LICENSE)
+[![entries](https://img.shields.io/badge/entries-400-blue?style=flat-square)](#contents) [![license](https://img.shields.io/badge/license-CC0-lightgrey?style=flat-square)](LICENSE)
 
 ## Contents
 
@@ -19,9 +19,9 @@ Curated by [Rafael Gacek](https://bersec.me)
 - [Reverse Engineering Agents](#reverse-engineering-agents) (19)
 - [CTF Solvers & Agents](#ctf-solvers-agents) (16)
 - [Bug Bounty & Recon](#bug-bounty-recon) (24)
-- [Benchmarks & Datasets](#benchmarks-datasets) (32)
-- [Research Papers](#research-papers) (39)
-- [Talks, Blogs & Writing](#talks-blogs-writing) (53)
+- [Benchmarks & Datasets](#benchmarks-datasets) (33)
+- [Research Papers](#research-papers) (41)
+- [Talks, Blogs & Writing](#talks-blogs-writing) (55)
 - [Competitions](#competitions) (17)
 - [People & Communities](#people-communities) (14)
 - [Related Awesome Lists](#related-awesome-lists) (15)
@@ -618,8 +618,8 @@ AI-assisted recon, scanning, reporting, and bounty workflows.
   </details>
 - **[BruteForceAI](https://github.com/MorDavid/BruteForceAI)** - LLM-powered brute-force combining AI reasoning with login attacks ★ 2.7 · 2k⭐
 - **[HTTP Terminator](https://github.com/PortSwigger/http-terminator)** - PortSwigger's AI HTTP-desync research pipeline (seeker→flamer→Burp validator→investigator) behind James Kettle's BH/DEF CON 2026 research ★ 2.7 · 133⭐
-- **[pentest-agents](https://github.com/H-mmer/pentest-agents)** - Bug-bounty agent suite (~50 agents, 2 MCP servers) for Claude Code/Codex/Gemini/Cursor with hunt loops ★ 2.6 · 1.4k⭐
 - **[DorkAgent](https://github.com/yee-yore/DorkAgent)** - LLM agents that generate, run and triage Google dorks (Serper/SerpApi) for bug-bounty recon ★ 2.4 · 341⭐
+- **[pentest-agents](https://github.com/H-mmer/pentest-agents)** - Bug-bounty agent suite (~50 agents, 2 MCP servers) for Claude Code/Codex/Gemini/Cursor with hunt loops ★ 2.2 · 1.4k⭐
 
 <details>
 <summary>Archived and unmaintained (1)</summary>
@@ -684,6 +684,8 @@ Evaluation suites for measuring hackbot / cyber-agent capability.
   </details>
 - **[DeepRed](https://arxiv.org/abs/2604.19354)** - TU Delft open-source CTF benchmark/agent harness (Kali attacker VM vs isolated VirtualBox targets) with partial-credit checkpoint scoring from public writeups; best of 10 LLMs reaches only 35% checkpoint completion. · paper ★ 3.0
   <sub>Code: github.com/AISE-TUDelft/DeepRed-LLMAgent</sub>
+- **[PatchlessBench](https://arxiv.org/abs/2612.13924)** - Otori AI benchmark (Dec 2026): can coding agents spot high-severity (CVSS 7+) fixes in public commits before an advisory exists? · paper ★ 3.0
+  <sub>Each task gives 5 repos and 200 recent commits (89 fixes total); across 8 agent configurations the best still misses 59%, and 31 of 89 fixes are raised by no agent in any attempt.</sub>
 - **[POMA: Process-Level Evaluation of Base LLMs in Vulnerability Exploitation](https://arxiv.org/abs/2611.30590)** - Pwn-Oriented Model Assessment (Nov 2026): fixes tools, targets, feedback and budget to isolate base-LLM exploitation skill from agent… · paper ★ 3.0
   <details>
   <summary>Full note</summary>
@@ -780,6 +782,13 @@ Foundational and recent papers on autonomous hacking, CTF agents, and CRS.
   arXiv (Nov 2026): pipeline screens upstream Linux patches, reproduces bugs on Android and drives an LLM agent to build LPE exploits from an untrusted app; 152 candidate CVEs -> 38 reproduced -> 17 independently verified n-day exploits under production defenses (median 14.3 agent-hours)
 
   </details>
+- **[AI Versus Hackers in Sustained Offensive Cyber Engagements](https://arxiv.org/abs/2612.08464)** - KTH study (Dec 2026) pits GPT-5.6 Sol, GLM-5.3 and DeepSeek-V4-Flash (140 runs, 4,054 h) against 1,266 course participants on a… ★ 3.0
+  <details>
+  <summary>Full note</summary>
+
+  KTH study (Dec 2026) pits GPT-5.6 Sol, GLM-5.3 and DeepSeek-V4-Flash (140 runs, 4,054 h) against 1,266 course participants on a 20-objective cyber range: GPT-5.6 Sol fully compromised it in 33/35 runs and matched high performers faster and cheaper, GLM-5.3 ~matched the average participant, DeepSeek-V4-Flash reached full compromise only 3/70 times. All three showed poor opsec.
+
+  </details>
 - **[ALIoTh: Multi-Agent LLMs for Autonomous IoT Penetration Testing](https://arxiv.org/abs/2611.25809)** - arXiv (Nov 2026): LangGraph multi-agent framework with Self-RAG over IoT security knowledge that autonomously enumerates, exploits, deploys reverse shells and escalates privileges across IoT/IIoT devices ★ 3.0
 - **[ATLANTIS CRS](https://arxiv.org/abs/2509.14589)** - ATLANTIS: AI-driven Threat Localization, Analysis, and Triage ★ 3.0
 - **[AutoAttacker](https://arxiv.org/abs/2403.01038)** - A Large Language Model Guided System to Automate Attacks ★ 3.0
@@ -815,6 +824,8 @@ Foundational and recent papers on autonomous hacking, CTF agents, and CRS.
 - **[NYU CTF Bench](https://arxiv.org/abs/2406.05590)** - A Scalable LLM-driven CTF Benchmark for Cybersecurity ★ 3.0
 - **[PENTEST-AI (IEEE CSR'24)](https://doi.org/10.1109/CSR61664.2024.10679480)** - LLM multi-agent framework for automating pentests, mapped to MITRE ATT&CK, with a proof of concept (IEEE CSR 2024) ★ 3.0
 - **[ProtoArena](https://arxiv.org/abs/2610.17837)** - Black-box benchmark of 80 cross-component protocol-exploitation environments (11 domains, 7 attack classes); best model 48.8% with guidance, 12.5% fully black-box ★ 3.0
+- **[Scannolo: Rethinking LLM-based Web Vulnerability Scanning with Bounded Agency](https://arxiv.org/abs/2612.13578)** - Univ. of Milan + CISPA (8 Dec 2026): LLM web scanner that limits the model to three semantic judgments inside explicit control logic. ★ 3.0
+  <sub>Against 10 classical scanners and 2 agentic pentest tools on 17 instances of 8 web apps it found 49 of 73 confirmed true positives, 13 previously unknown (8 since fixed) and 34 found by no other tool; no public code yet.</sub>
 - **[SoK: Assessing the Evolution of LLM Capability in Software Vulnerability Research](https://arxiv.org/abs/2611.26601)** - arXiv (Nov 2026): rates published agent claims on a driving-automation-style autonomy scale qualified by correctness, availability and… ★ 3.0
   <details>
   <summary>Full note</summary>
@@ -1009,6 +1020,13 @@ Essays, vendor write-ups, and research blogs that define the space.
 
   </details>
 - **[Getting started with Mantis (Google)](https://cloud.google.com/blog/products/identity-security/getting-started-with-the-mantis-harness-to-find-and-fix-bugs)** - Google (Sep 2026) on open-source Mantis: critic/review agents, sandboxed bug repro, security summary tree (-85% tokens) ★ 3.0
+- **[Heist on Autopilot: CyberSuperMan's AI-agent intrusion into micro-lending platforms (Group-IB)](https://www.group-ib.com/blog/cybersuperman-ai-agent/)** - Group-IB (10 Dec 2026) recovered the operator's own logs: a CyberStrikeAI agent (alongside ARTEX consoles) ran a 54-hour intrusion into a… ★ 3.0
+  <details>
+  <summary>Full note</summary>
+
+  Group-IB (10 Dec 2026) recovered the operator's own logs: a CyberStrikeAI agent (alongside ARTEX consoles) ran a 54-hour intrusion into a South American non-bank lender, generating 2,192 webshell templates and ~400 scripts and reaching 15.6M financial records via 16 linked SQL servers. The wider report counts AI-driven intrusions at 54 financial organisations Aug–early Dec 2026 and 12,491 exposed AI attack-framework servers on 6 Dec (+86% vs 5 Nov).
+
+  </details>
 - **[Lessons from an ARTEX-style financial sector intrusion (Accenture APEX Labs)](https://accenture.github.io/cyber-intelligence/artex-intrusion/)** - Accenture APEX Labs (Dec 2026) details a US financial-sector intrusion from 30 Jul 2026 abusing password reset, MFA enrollment, open… ★ 3.0
   <details>
   <summary>Full note</summary>
@@ -1021,6 +1039,13 @@ Essays, vendor write-ups, and research blogs that define the space.
   <summary>Full note</summary>
 
   UK NCSC (24 Nov 2026, updated 3 Dec): a marked rise since September 2026 in incidents involving agentic offensive frameworks (ARTEX; also Cairn, PentAGI, RedAmon, Xalgorix, Darkmoon), causing service downtime and system compromise. The frameworks exploit old weaknesses (leaked credentials, IaC misconfigurations, default or missing authentication, API flaws), not novel bugs. Defender checklist covers exposure, authentication, rate limiting and deception
+
+  </details>
+- **[NemesIIS: AI Agents Joined the Edge Exploitation Playbook in Four Hours (Bitdefender)](https://www.bitdefender.com/en-us/blog/businessinsights/nemesiis-ai-agents-join-edge-exploitation-playbook-in-four-hours)** - Bitdefender (10 Dec 2026) timed agentic follow-on to IIS RCE CVE-2026-142748: first ARTEX-style deployment (AV-killer kit + v8agent RAT)… ★ 3.0
+  <details>
+  <summary>Full note</summary>
+
+  Bitdefender (10 Dec 2026) timed agentic follow-on to IIS RCE CVE-2026-142748: first ARTEX-style deployment (AV-killer kit + v8agent RAT) 4h25m after first exploitation, reaching 66 organizations; 96 of 655 analysed organizations in 62 countries rated high-confidence agentic. Cynet independently reports ARTEX-FLEET post-exploitation tied to NemesIIS.
 
   </details>
 - **[Recent Trends and Tactics of Agentic AI Attacks (Unit 42)](https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/)** - Palo Alto Unit 42 (24 Nov 2026): 10+ real campaigns (Jul-Sep 2026) run by autonomous AI agents across government, logistics, manufacturing… ★ 3.0
@@ -1056,7 +1081,7 @@ Essays, vendor write-ups, and research blogs that define the space.
   <details>
   <summary>Full note</summary>
 
-  CrowdStrike OverWatch (29 Oct 2026): China-nexus VAPOR PANDA drove one ARTEX controller (DeepSeek + a second commercial LLM) against 200+ organizations in 14+ countries over 11 days from 17 Oct 2026. Post-exploitation with the BLOODALCHEMY backdoor confirmed at 9 orgs; ~1.4B planner input tokens in a single intrusion; agent prompts included Falcon-sensor evasion
+  CrowdStrike OverWatch (29 Oct 2026): China-nexus VAPOR PANDA drove one ARTEX controller (DeepSeek + a second commercial LLM) against 200+ organizations in 14+ countries over 11 days from 17 Oct 2026; BLOODALCHEMY post-exploitation confirmed at 9 orgs. Update (10 Dec 2026, https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/): ~290 organizations in almost 60 countries, ~200 Chinese-language operator prompts, 357,953 LLM calls across 9,068 agent sessions, ~29B input tokens on one host (~$1,400–2,800 at DeepSeek prices), code execution within ~6–16 h.
 
   </details>
 
@@ -1189,4 +1214,4 @@ This list is for **authorized** security testing, research, and education only. 
 
 ---
 
-<sub>Maintained by [Rafael Gacek](https://bersec.me) ([BerSec](https://github.com/BerSecHub)) · Polish pentester (OSCP / BSCP / AIRTP+) · Stats generated 2026-12-10 UTC · 395 entries</sub>
+<sub>Maintained by [Rafael Gacek](https://bersec.me) ([BerSec](https://github.com/BerSecHub)) · Polish pentester (OSCP / BSCP / AIRTP+) · Stats generated 2026-12-11 UTC · 400 entries</sub>

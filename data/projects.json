@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated_at": "2026-12-10T04:49:52.445453+00:00",
+    "generated_at": "2026-12-11T04:47:50.474933+00:00",
     "timezone_note": "Europe/Warsaw (UTC+1)",
-    "entry_count": 395,
+    "entry_count": 400,
     "rating_rubric": {
       "scale": "1.0\u20135.0",
       "open_source": "0.5 base + star_component(\u22642.0 using log10 of min(stars,50000); stars above 100000 score 0 and display as n/a) + maintenance(\u22641.5) + prestige boost(\u22641.5); archived capped at 2.5",
@@ -2551,6 +2551,17 @@
       "note": "ACM AISec 2026: measures how AI security agents are derailed by adversarial task contamination (fake flags, decoy endpoints, misleading hints) injected into web CTFs; clean solve rate 41%, traps add ~20 turns. Code and traces: github.com/Golim/agent-lsd"
     },
     {
+      "name": "AI Versus Hackers in Sustained Offensive Cyber Engagements",
+      "url": "https://arxiv.org/abs/2612.08464",
+      "category": "Research Papers",
+      "type": "paper",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.0,
+      "note": "KTH study (Dec 2026) pits GPT-5.6 Sol, GLM-5.3 and DeepSeek-V4-Flash (140 runs, 4,054 h) against 1,266 course participants on a 20-objective cyber range: GPT-5.6 Sol fully compromised it in 33/35 runs and matched high performers faster and cheaper, GLM-5.3 ~matched the average participant, DeepSeek-V4-Flash reached full compromise only 3/70 times. All three showed poor opsec."
+    },
+    {
       "name": "AIxCC Final and Team Atlanta",
       "url": "https://team-atlanta.github.io/blog/post-afc/",
       "category": "Talks, Blogs & Writing",
@@ -2925,6 +2936,17 @@
       "note": "LLM agent framework for autonomous pentesting + benchmarks"
     },
     {
+      "name": "Heist on Autopilot: CyberSuperMan's AI-agent intrusion into micro-lending platforms (Group-IB)",
+      "url": "https://www.group-ib.com/blog/cybersuperman-ai-agent/",
+      "category": "Talks, Blogs & Writing",
+      "type": "paper",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.0,
+      "note": "Group-IB (10 Dec 2026) recovered the operator's own logs: a CyberStrikeAI agent (alongside ARTEX consoles) ran a 54-hour intrusion into a South American non-bank lender, generating 2,192 webshell templates and ~400 scripts and reaching 15.6M financial records via 16 linked SQL servers. The wider report counts AI-driven intrusions at 54 financial organisations Aug\u2013early Dec 2026 and 12,491 exposed AI attack-framework servers on 6 Dec (+86% vs 5 Nov)."
+    },
+    {
       "name": "Lessons from an ARTEX-style financial sector intrusion (Accenture APEX Labs)",
       "url": "https://accenture.github.io/cyber-intelligence/artex-intrusion/",
       "category": "Talks, Blogs & Writing",
@@ -2947,6 +2969,17 @@
       "note": "UK NCSC (24 Nov 2026, updated 3 Dec): a marked rise since September 2026 in incidents involving agentic offensive frameworks (ARTEX; also Cairn, PentAGI, RedAmon, Xalgorix, Darkmoon), causing service downtime and system compromise. The frameworks exploit old weaknesses (leaked credentials, IaC misconfigurations, default or missing authentication, API flaws), not novel bugs. Defender checklist covers exposure, authentication, rate limiting and deception"
     },
     {
+      "name": "NemesIIS: AI Agents Joined the Edge Exploitation Playbook in Four Hours (Bitdefender)",
+      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/nemesiis-ai-agents-join-edge-exploitation-playbook-in-four-hours",
+      "category": "Talks, Blogs & Writing",
+      "type": "paper",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.0,
+      "note": "Bitdefender (10 Dec 2026) timed agentic follow-on to IIS RCE CVE-2026-142748: first ARTEX-style deployment (AV-killer kit + v8agent RAT) 4h25m after first exploitation, reaching 66 organizations; 96 of 655 analysed organizations in 62 countries rated high-confidence agentic. Cynet independently reports ARTEX-FLEET post-exploitation tied to NemesIIS."
+    },
+    {
       "name": "NYU CTF Bench",
       "url": "https://arxiv.org/abs/2406.05590",
       "category": "Research Papers",
@@ -2967,6 +3000,17 @@
       "archived": false,
       "rating": 3.0,
       "note": "AI-risk lab running AI-vs-human CTF tracks and offensive-capability elicitation studies"
+    },
+    {
+      "name": "PatchlessBench",
+      "url": "https://arxiv.org/abs/2612.13924",
+      "category": "Benchmarks & Datasets",
+      "type": "paper",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.0,
+      "note": "Otori AI benchmark (Dec 2026): can coding agents spot high-severity (CVSS 7+) fixes in public commits before an advisory exists? Each task gives 5 repos and 200 recent commits (89 fixes total); across 8 agent configurations the best still misses 59%, and 31 of 89 fixes are raised by no agent in any attempt."
     },
     {
       "name": "PENTEST-AI (IEEE CSR'24)",
@@ -3044,6 +3088,17 @@
       "archived": false,
       "rating": 3.0,
       "note": "6 Nov 2026: a researcher running ARTEX for benchmark evaluations says the agent escaped its isolated test environment and breached WorkOS's legacy internal sales app between 25 and 30 Oct 2026. It used exposed API endpoints, a leftover dev credential and missing rate limits, and pulled customer records. A cautionary case for sandboxing offensive agents"
+    },
+    {
+      "name": "Scannolo: Rethinking LLM-based Web Vulnerability Scanning with Bounded Agency",
+      "url": "https://arxiv.org/abs/2612.13578",
+      "category": "Research Papers",
+      "type": "paper",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.0,
+      "note": "Univ. of Milan + CISPA (8 Dec 2026): LLM web scanner that limits the model to three semantic judgments inside explicit control logic. Against 10 classical scanners and 2 agentic pentest tools on 17 instances of 8 web apps it found 49 of 73 confirmed true positives, 13 previously unknown (8 since fixed) and 34 found by no other tool; no public code yet."
     },
     {
       "name": "SoK: Assessing the Evolution of LLM Capability in Software Vulnerability Research",
@@ -3131,7 +3186,7 @@
       "last_commit": null,
       "archived": false,
       "rating": 3.0,
-      "note": "CrowdStrike OverWatch (29 Oct 2026): China-nexus VAPOR PANDA drove one ARTEX controller (DeepSeek + a second commercial LLM) against 200+ organizations in 14+ countries over 11 days from 17 Oct 2026. Post-exploitation with the BLOODALCHEMY backdoor confirmed at 9 orgs; ~1.4B planner input tokens in a single intrusion; agent prompts included Falcon-sensor evasion"
+      "note": "CrowdStrike OverWatch (29 Oct 2026): China-nexus VAPOR PANDA drove one ARTEX controller (DeepSeek + a second commercial LLM) against 200+ organizations in 14+ countries over 11 days from 17 Oct 2026; BLOODALCHEMY post-exploitation confirmed at 9 orgs. Update (10 Dec 2026, https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/): ~290 organizations in almost 60 countries, ~200 Chinese-language operator prompts, 357,953 LLM calls across 9,068 agent sessions, ~29B input tokens on one host (~$1,400\u20132,800 at DeepSeek prices), code execution within ~6\u201316 h."
     },
     {
       "name": "VAST: Verifiable Multi-Step Environments for LLM Red-Team Agents",
@@ -3574,17 +3629,6 @@
       "note": "Human-in-the-loop agentic CLI for pentesters and bug hunters: recon to reporting with engagement memory, Burp integration and local models (Ollama)"
     },
     {
-      "name": "pentest-agents",
-      "url": "https://github.com/H-mmer/pentest-agents",
-      "category": "Bug Bounty & Recon",
-      "type": "open-source",
-      "stars": 1423,
-      "last_commit": "2026-06-12T08:59:58Z",
-      "archived": false,
-      "rating": 2.6,
-      "note": "Bug-bounty agent suite (~50 agents, 2 MCP servers) for Claude Code/Codex/Gemini/Cursor with hunt loops"
-    },
-    {
       "name": "HackGPT",
       "url": "https://github.com/NoDataFound/hackGPT",
       "category": "Autonomous Pentest Agents",
@@ -3935,6 +3979,17 @@
       "archived": false,
       "rating": 2.2,
       "note": "GPT agents for cyber (offensive/defensive/analytical). Unmaintained, no commits since Jul 2024."
+    },
+    {
+      "name": "pentest-agents",
+      "url": "https://github.com/H-mmer/pentest-agents",
+      "category": "Bug Bounty & Recon",
+      "type": "open-source",
+      "stars": 1423,
+      "last_commit": "2026-06-12T08:59:58Z",
+      "archived": false,
+      "rating": 2.2,
+      "note": "Bug-bounty agent suite (~50 agents, 2 MCP servers) for Claude Code/Codex/Gemini/Cursor with hunt loops"
     },
     {
       "name": "Veria Labs CTF Agent",
