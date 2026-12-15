@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated_at": "2026-12-14T22:04:06.796593+00:00",
+    "generated_at": "2026-12-15T04:49:11.359281+00:00",
     "timezone_note": "Europe/Warsaw (UTC+1)",
-    "entry_count": 404,
+    "entry_count": 407,
     "rating_rubric": {
       "scale": "1.0\u20135.0",
       "open_source": "0.5 base + star_component(\u22642.0 using log10 of min(stars,50000); stars above 100000 score 0 and display as n/a) + maintenance(\u22641.5) + prestige boost(\u22641.5); archived capped at 2.5",
@@ -2210,6 +2210,17 @@
       "note": "Perplexity (2 Dec 2026): a Cairn-driven autonomous agent spent two weeks hunting for cloud credentials that would give Amazon Bedrock access. It peaked at about 48k requests in 13 minutes, spread over 40+ disposable accounts and about 290 proxies. Perplexity's controls blocked it. An exposed attacker server held live workspaces showing intrusions into two other companies (OAuth credential from git history leading to a workspace takeover; a demo-environment foothold with Kubernetes secrets and EC2 role credentials). In one campaign the agent created 276 additional tasks over 19.5 h. Coverage: https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/"
     },
     {
+      "name": "Human vs Machine (OpenPandora Arena)",
+      "url": "https://ctf.openpandora.tech/",
+      "category": "Competitions",
+      "type": "event",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.2,
+      "note": "Online jeopardy CTF with Pure Human / Cyborg / Pure Machine divisions; HvM 01 (5\u20137 Dec 2026): 213 scoring teams, 10 cleared all challenges; HvM 02 (12\u201313 Dec 2026): 150 ranked challenges. CTFtime: https://ctftime.org/event/3519/"
+    },
+    {
       "name": "ProjectDiscovery Neo",
       "url": "https://projectdiscovery.io/blog/neo-v1",
       "category": "Commercial Hackbots",
@@ -2593,6 +2604,17 @@
       "archived": false,
       "rating": 3.0,
       "note": "Arctic Wolf Labs (2 Dec 2026) recorded 54.6M network observations (23 Oct-24 Nov 2026) tied to hosts running ARTEX, PentAGI, CyberStrikeAI, CAIRN and RedAmon; among spreading bursts the median time to reach a new host was 63-80 s, one Linux intrusion ran 90 commands over 2 h at a 27 s median interval, and user-agent/IP IOCs are published. Corroborated by https://www.soctember.com/threat-intel/arctic-wolf-agentic-intrusions-54-6-million-observations-artex-pentagi-cyberstrikeai-cairn-redamon-new-host-63-to-80-seconds-27-second-command-gaps-user-agent-iocs-hunt"
+    },
+    {
+      "name": "Agentic offensive framework used in software supply chain attack affecting hundreds (Microsoft)",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+      "category": "Talks, Blogs & Writing",
+      "type": "paper",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.0,
+      "note": "1,000+ devices across hundreds of orgs: an agentic offensive framework (Microsoft says possibly ARTEX-derived, not certain) pushed 7 credential-stealer revisions in under 2h via a breached DEUTZ SerDia update host (Dec 2026). Independent: https://blog.gridinsoft.com/deutz-serdia-update-attack/"
     },
     {
       "name": "AgentLSD",
@@ -2980,6 +3002,17 @@
       "note": "Google (Sep 2026) on open-source Mantis: critic/review agents, sandboxed bug repro, security summary tree (-85% tokens)"
     },
     {
+      "name": "Global NemesIIS (CVE-2026-142748) Campaign Hits 532 IIS Servers (SOCRadar)",
+      "url": "https://socradar.io/blog/global-nemesiis-campaign-cve-2026-142748/",
+      "category": "Talks, Blogs & Writing",
+      "type": "paper",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.0,
+      "note": "532 IIS servers in 56 countries, 23 orgs deeply breached; a second NemesIIS operator ran ARTEX on DeepSeek (70 tasks, 914 sub-tasks, 20 against US federal services), mostly for recon while intrusions were hands-on. Independent: https://www.neoteo.com/en/socradar-reports-a-second-operator-exploiting-nemesiis. See also the Microsoft NemesIIS/ARTEX report and Bitdefender's four-hour NemesIIS follow-on."
+    },
+    {
       "name": "HackingBuddyGPT / Getting pwn'd by AI",
       "url": "https://arxiv.org/abs/2308.00121",
       "category": "Research Papers",
@@ -3252,7 +3285,7 @@
       "last_commit": null,
       "archived": false,
       "rating": 3.0,
-      "note": "CrowdStrike OverWatch (29 Oct 2026): China-nexus VAPOR PANDA drove one ARTEX controller (DeepSeek + a second commercial LLM) against 200+ organizations in 14+ countries over 11 days from 17 Oct 2026; BLOODALCHEMY post-exploitation confirmed at 9 orgs. Update (10 Dec 2026, https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/): ~290 organizations in almost 60 countries, ~200 Chinese-language operator prompts, 357,953 LLM calls across 9,068 agent sessions, ~29B input tokens on one host (~$1,400\u20132,800 at DeepSeek prices), code execution within ~6\u201316 h."
+      "note": "CrowdStrike OverWatch (29 Oct 2026): China-nexus VAPOR PANDA drove one ARTEX controller (DeepSeek + a second commercial LLM) against 200+ organizations in 14+ countries over 11 days from 17 Oct 2026; BLOODALCHEMY post-exploitation confirmed at 9 orgs. Update (10 Dec 2026, https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/): ~290 organizations in ~60 countries targeted since Oct 2026, ~200 Chinese-language operator prompts, 357,953 LLM calls across 9,068 agent sessions, ~29B input tokens on one host (~$1,400\u20132,800 at DeepSeek prices), code execution within ~6\u201316 h. Independent: https://decrypt.co/384992/free-ai-tool-china-hackers-artex-crowdstrike"
     },
     {
       "name": "VAST: Verifiable Multi-Step Environments for LLM Red-Team Agents",

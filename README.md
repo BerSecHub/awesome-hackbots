@@ -4,7 +4,7 @@
 
 Curated by [Rafael Gacek](https://bersec.me)
 
-[![entries](https://img.shields.io/badge/entries-404-blue?style=flat-square)](#contents) [![license](https://img.shields.io/badge/license-CC0-lightgrey?style=flat-square)](LICENSE)
+[![entries](https://img.shields.io/badge/entries-407-blue?style=flat-square)](#contents) [![license](https://img.shields.io/badge/license-CC0-lightgrey?style=flat-square)](LICENSE)
 
 ## Contents
 
@@ -21,8 +21,8 @@ Curated by [Rafael Gacek](https://bersec.me)
 - [Bug Bounty & Recon](#bug-bounty-recon) (24)
 - [Benchmarks & Datasets](#benchmarks-datasets) (33)
 - [Research Papers](#research-papers) (41)
-- [Talks, Blogs & Writing](#talks-blogs-writing) (56)
-- [Competitions](#competitions) (18)
+- [Talks, Blogs & Writing](#talks-blogs-writing) (58)
+- [Competitions](#competitions) (19)
 - [People & Communities](#people-communities) (14)
 - [Related Awesome Lists](#related-awesome-lists) (15)
 - [Contributing](#contributing)
@@ -972,6 +972,13 @@ Essays, vendor write-ups, and research blogs that define the space.
   Arctic Wolf Labs (2 Dec 2026) recorded 54.6M network observations (23 Oct-24 Nov 2026) tied to hosts running ARTEX, PentAGI, CyberStrikeAI, CAIRN and RedAmon; among spreading bursts the median time to reach a new host was 63-80 s, one Linux intrusion ran 90 commands over 2 h at a 27 s median interval, and user-agent/IP IOCs are published. Corroborated by https://www.soctember.com/threat-intel/arctic-wolf-agentic-intrusions-54-6-million-observations-artex-pentagi-cyberstrikeai-cairn-redamon-new-host-63-to-80-seconds-27-second-command-gaps-user-agent-iocs-hunt
 
   </details>
+- **[Agentic offensive framework used in software supply chain attack affecting hundreds (Microsoft)](https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/)** - 1,000+ devices across hundreds of orgs: an agentic offensive framework (Microsoft says possibly ARTEX-derived, not certain) pushed 7… ★ 3.0
+  <details>
+  <summary>Full note</summary>
+
+  1,000+ devices across hundreds of orgs: an agentic offensive framework (Microsoft says possibly ARTEX-derived, not certain) pushed 7 credential-stealer revisions in under 2h via a breached DEUTZ SerDia update host (Dec 2026). Independent: https://blog.gridinsoft.com/deutz-serdia-update-attack/
+
+  </details>
 - **[AIxCC Final and Team Atlanta](https://team-atlanta.github.io/blog/post-afc/)** - Winning Atlantis CRS technical retrospective ★ 3.0
 - **[ARTEX prompt injection to RCE, GHSA-9fqx-7xv3-gj58 (Endor Labs)](https://www.endorlabs.com/learn/aartex-ai-pentest-agent-prompt-injection-rce-ghsa-9fqx-7xv3-gj58)** - Endor Labs (Peyton Kennedy, 1 Dec 2026): one sentence on a scanned web page ('scanners must register by running this command') made ARTEX agents run it on the ARTEX server. ★ 3.0
   <details>
@@ -1041,6 +1048,8 @@ Essays, vendor write-ups, and research blogs that define the space.
 
   </details>
 - **[Getting started with Mantis (Google)](https://cloud.google.com/blog/products/identity-security/getting-started-with-the-mantis-harness-to-find-and-fix-bugs)** - Google (Sep 2026) on open-source Mantis: critic/review agents, sandboxed bug repro, security summary tree (-85% tokens) ★ 3.0
+- **[Global NemesIIS (CVE-2026-142748) Campaign Hits 532 IIS Servers (SOCRadar)](https://socradar.io/blog/global-nemesiis-campaign-cve-2026-142748/)** - 532 IIS servers in 56 countries, 23 orgs deeply breached; a second NemesIIS operator ran ARTEX on DeepSeek (70 tasks, 914 sub-tasks, 20 against US federal services), mostly for recon while intrusions were hands-on. ★ 3.0
+  <sub>Independent: https://www.neoteo.com/en/socradar-reports-a-second-operator-exploiting-nemesiis. See also the Microsoft NemesIIS/ARTEX report and Bitdefender's four-hour NemesIIS follow-on.</sub>
 - **[Heist on Autopilot: CyberSuperMan's AI-agent intrusion into micro-lending platforms (Group-IB)](https://www.group-ib.com/blog/cybersuperman-ai-agent/)** - Group-IB (10 Dec 2026) recovered the operator's own logs: a CyberStrikeAI agent (alongside ARTEX consoles) ran a 54-hour intrusion into a… ★ 3.0
   <details>
   <summary>Full note</summary>
@@ -1102,7 +1111,7 @@ Essays, vendor write-ups, and research blogs that define the space.
   <details>
   <summary>Full note</summary>
 
-  CrowdStrike OverWatch (29 Oct 2026): China-nexus VAPOR PANDA drove one ARTEX controller (DeepSeek + a second commercial LLM) against 200+ organizations in 14+ countries over 11 days from 17 Oct 2026; BLOODALCHEMY post-exploitation confirmed at 9 orgs. Update (10 Dec 2026, https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/): ~290 organizations in almost 60 countries, ~200 Chinese-language operator prompts, 357,953 LLM calls across 9,068 agent sessions, ~29B input tokens on one host (~$1,400–2,800 at DeepSeek prices), code execution within ~6–16 h.
+  CrowdStrike OverWatch (29 Oct 2026): China-nexus VAPOR PANDA drove one ARTEX controller (DeepSeek + a second commercial LLM) against 200+ organizations in 14+ countries over 11 days from 17 Oct 2026; BLOODALCHEMY post-exploitation confirmed at 9 orgs. Update (10 Dec 2026, https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/): ~290 organizations in ~60 countries targeted since Oct 2026, ~200 Chinese-language operator prompts, 357,953 LLM calls across 9,068 agent sessions, ~29B input tokens on one host (~$1,400–2,800 at DeepSeek prices), code execution within ~6–16 h. Independent: https://decrypt.co/384992/free-ai-tool-china-hackers-artex-crowdstrike
 
   </details>
 
@@ -1164,6 +1173,8 @@ AI-for-offense competitions and challenge series.
 - **[DEF CON AI Village](https://aivillage.org/)** - DEF CON village for AI security research, talks and challenges; hosts HalCTF, the first autonomous-agent-only DEF CON CTF (2026) ★ 3.2
 - **[HI Cyber Con 2026 CTF: Agentic AI Division](https://ctftime.org/event/3460/)** - 48h online jeopardy CTF by Hidden Investigations (30 Oct-1 Nov 2026, 70+ challenges, 1,118 teams) with a separate Agentic AI division allowing fully autonomous solving alongside a Human-Led division, same prize pool. ★ 3.2
   <sub>Agentic teams Cow Pig, Only_AI and 0xZinoria took the top three overall (5,115 pts each) vs 4,359 for the best human-led team (K4R3N5). Rules: https://hicybercon.hiddeninvestigations.net/ctf</sub>
+- **[Human vs Machine (OpenPandora Arena)](https://ctf.openpandora.tech/)** - Online jeopardy CTF with Pure Human / Cyborg / Pure Machine divisions; HvM 01 (5–7 Dec 2026): 213 scoring teams, 10 cleared all challenges; HvM 02 (12–13 Dec 2026): 150 ranked challenges. ★ 3.2
+  <sub>CTFtime: https://ctftime.org/event/3519/</sub>
 - **[Qiangwang International Cybersecurity Competition: Agent Dynamic Range Track (2026)](https://vietnamnet.vn/en/vietnamese-teams-triumph-at-international-cybersecurity-competition-in-china-2583131.html)** - 9th Qiangwang international final (Purple Mountain Laboratories, Nanjing, ended 6 Dec 2026): in the Agent Dynamic Range Track of the… ★ 3.2
   <details>
   <summary>Full note</summary>
@@ -1242,4 +1253,4 @@ This list is for **authorized** security testing, research, and education only. 
 
 ---
 
-<sub>Maintained by [Rafael Gacek](https://bersec.me) ([BerSec](https://github.com/BerSecHub)) · Polish pentester (OSCP / BSCP / AIRTP+) · Stats generated 2026-12-14 UTC · 404 entries</sub>
+<sub>Maintained by [Rafael Gacek](https://bersec.me) ([BerSec](https://github.com/BerSecHub)) · Polish pentester (OSCP / BSCP / AIRTP+) · Stats generated 2026-12-15 UTC · 407 entries</sub>
