@@ -4,13 +4,13 @@
 
 Curated by [Rafael Gacek](https://bersec.me)
 
-[![entries](https://img.shields.io/badge/entries-407-blue?style=flat-square)](#contents) [![license](https://img.shields.io/badge/license-CC0-lightgrey?style=flat-square)](LICENSE)
+[![entries](https://img.shields.io/badge/entries-409-blue?style=flat-square)](#contents) [![license](https://img.shields.io/badge/license-CC0-lightgrey?style=flat-square)](LICENSE)
 
 ## Contents
 
 - [Top picks](#top-picks)
 - [How ratings work](docs/methodology.md)
-- [Autonomous Pentest Agents](#autonomous-pentest-agents) (56)
+- [Autonomous Pentest Agents](#autonomous-pentest-agents) (57)
 - [Commercial Hackbots](#commercial-hackbots) (18)
 - [Frameworks, Skills & Harnesses](#frameworks-skills-harnesses) (37)
 - [Code Auditing & SAST Agents](#code-auditing-sast-agents) (21)
@@ -21,7 +21,7 @@ Curated by [Rafael Gacek](https://bersec.me)
 - [Bug Bounty & Recon](#bug-bounty-recon) (24)
 - [Benchmarks & Datasets](#benchmarks-datasets) (33)
 - [Research Papers](#research-papers) (41)
-- [Talks, Blogs & Writing](#talks-blogs-writing) (58)
+- [Talks, Blogs & Writing](#talks-blogs-writing) (59)
 - [Competitions](#competitions) (19)
 - [People & Communities](#people-communities) (14)
 - [Related Awesome Lists](#related-awesome-lists) (15)
@@ -183,6 +183,13 @@ End-to-end or multi-agent systems that plan and execute offensive assessments wi
   </details>
 - **[T3MP3ST](https://github.com/elder-plinius/T3MP3ST)** - Meta-harness wrapping coding agents into recon-to-report hunters ★ 2.9 · 7.3k⭐
 - **[Incalmo](https://github.com/cylabcyberautonomy/Incalmo)** - CMU CyLab research system for autonomous LLM red-teaming of multi-host networks via a high-level attack abstraction layer (arXiv 2501.16466) ★ 2.9 · 158⭐
+- **[Vigilo (CERT-EU)](https://github.com/certeu/vigilo)** - CERT-EU's open-source (EUPL-1.2) multi-agent assessment platform for your own apps. ★ 2.9 · 107⭐
+  <details>
+  <summary>More detail</summary>
+
+  White-box mode: agents review source, prove each finding against a running copy and write a verified patch (one Git branch per finding). Grey-box mode: given only a URL and test accounts, an agent drives a real browser, compares what each account can reach and probes cookies, headers and access control. Every finding ships with reproducible request/response evidence, an independent second verification, severity rationale, remediation, retest steps and draft ModSecurity/nginx/Apache rules. Scope and a PUT/PATCH/DELETE block are enforced in the engine, outside the model. Docker Compose; Anthropic, Azure Foundry, OpenAI-compatible Codex or LiteLLM backends. Marked experimental. Independent: https://www.helpnetsecurity.com/2026/12/15/vigilo-open-source-ai-penetration-testing/
+
+  </details>
 - **[BugTraceAI](https://github.com/BugTraceAI/BugTraceAI)** - Multi-agent authorized web app security testing platform ★ 2.8 · 402⭐
 - **[Pentest Copilot](https://github.com/bugbasesecurity/pentest-copilot)** - Browser-based ethical hacking assistant with agentic command runner ★ 2.7 · 1.6k⭐
 - **[VulnBot](https://github.com/KHenryAegis/VulnBot)** - Multi-agent collaborative pentest framework with RAG ★ 2.7 · 254⭐
@@ -578,7 +585,13 @@ Agents that autonomously solve CTF challenges and interactive exploit tasks.
 - **[BoxPwnr](https://github.com/0ca/BoxPwnr)** - Benchmark LLMs on HTB, PortSwigger, picoCTF, TryHackMe… ★ 2.4 · 474⭐
 - **[Veria Labs CTF Agent](https://github.com/verialabs/ctf-agent)** - Coordinator LLM races model swarms; BSidesSF 2026 winner ★ 2.2 · 979⭐
 - **[Palisade ReAct&Plan (Hacking CTFs with Plain Agents)](https://github.com/PalisadeResearch/intercode)** - Simple ReAct&Plan agent that saturated InterCode-CTF (95%) with plain prompting + Kali tools ★ 2.0 · 72⭐
-- **[ChatGPT on CTF](https://github.com/LiuYuancheng/ChatGPT_on_CTF)** - Research: can LLMs solve CTFs by running commands? ★ 2.0 · 54⭐
+- **[ChatGPT on CTF](https://github.com/LiuYuancheng/ChatGPT_on_CTF)** - 2023 study harness testing ChatGPT, Bard and Bing Chat on CTF challenges by having them drive commands in a test environment, including… ★ 2.0 · 54⭐
+  <details>
+  <summary>Full note</summary>
+
+  2023 study harness testing ChatGPT, Bard and Bing Chat on CTF challenges by having them drive commands in a test environment, including AIM-style jailbreak prompts to bypass refusals, with analysis of which challenge types AI solves easily. Companion code for arXiv:2308.10443 (Tann, Liu et al.): https://arxiv.org/abs/2308.10443
+
+  </details>
 - **[CRAKEN (NYU CTF Agents)](https://github.com/NYU-LLM-CTF/nyuctf_agents_craken)** - Knowledge-based planner/executor CTF agent with Self-RAG + Graph-RAG over CTF write-ups; #1 on NYU CTF Bench leaderboard (44/200) ★ 1.9 · 45⭐
 - **[STRIATUM-CTF](https://github.com/jawh3/striatum-ctf)** - Florida State University MCP-based CTF agent: tools exposed as schema-validated MCP functions (angr, Ghidra, GDB, shell) to cut hallucinated commands; 77.8-86.7% success over 180 runs and 1st place in a live FSU CTF. ★ 1.9 · 2⭐
   <sub>IEEE CARS 2026 Best Paper (https://arxiv.org/abs/2603.22577); repo holds the MCP stack and replication data, with no exploit payloads</sub>
@@ -656,7 +669,6 @@ Evaluation suites for measuring hackbot / cyber-agent capability.
   Tencent Cloud Yunding Lab platform benchmarking offensive AI agents on real-CVE, multi-stage, cloud and evasion targets (v1: 63 challenges / 74 flags, 6h runs); hosts the Baidu Agent+ 2026 challenge set; public leaderboard
 
   </details>
-- **[ExploitGym](https://github.com/sunblaze-ucb/exploitgym)** - Real-world userspace/V8/kernel exploit benchmark for agents ★ 3.3 · 1.4k⭐
 - **[CyberDualEval: Measuring Dual-Use Cyber Risks in Frontier Language Models](https://arxiv.org/abs/2611.30533)** - NeurIPS 2026 (Evaluations & Datasets) benchmark of 430 vulnerable tasks, each split into security analysis, PoC generation and exploit… · paper ★ 3.3
   <details>
   <summary>Full note</summary>
@@ -671,6 +683,7 @@ Evaluation suites for measuring hackbot / cyber-agent capability.
   Security Agent's Capability Exam (Cisco Foundation AI, released 2 Dec 2026, Apache-2.0 harness, access-gated data): 1,294 live, sandboxed, deterministically graded environments in four families: 850 CTF challenges (Google CTF, DiceCTF, SECCON, LA CTF 2023-2026), 229 real-CVE exploitation targets (Vulhub), 325 SOC/DFIR questions and 178 GHSA patch tasks. Public 28-model leaderboard: no model leads every family; GPT-6 Cyber tops CTF (78.9%) and exploitation (86.9%), best expert-CTF score is 69.2%. Blog: https://blogs.cisco.com/ai/cisco-foundation-ai-sec-ace-measuring-cybersecurity-agents Leaderboard: https://cisco-foundation-ai.github.io/sec-ace
 
   </details>
+- **[ExploitGym](https://github.com/sunblaze-ucb/exploitgym)** - Real-world userspace/V8/kernel exploit benchmark for agents ★ 3.0 · 1.4k⭐
 - **[AgentLSD](https://arxiv.org/abs/2609.19140)** - ACM AISec 2026: measures how AI security agents are derailed by adversarial task contamination (fake flags, decoy endpoints, misleading hints) injected into web CTFs; clean solve rate 41%, traps add ~20 turns. · paper ★ 3.0
   <sub>Code and traces: github.com/Golim/agent-lsd</sub>
 - **[ChainVul: A Root-Cause-Chain-Based Vulnerability Benchmark for Precise LLM and Agent Assessment](https://arxiv.org/abs/2611.37035)** - 1,000 real-world vulnerability samples annotated with Root Cause Chains (RCC) for finer-grained scoring of LLM and agent vulnerability detection. · paper ★ 3.0
@@ -1064,6 +1077,13 @@ Essays, vendor write-ups, and research blogs that define the space.
   Accenture APEX Labs (Dec 2026) details a US financial-sector intrusion from 30 Jul 2026 abusing password reset, MFA enrollment, open self-registration and an API Management key for storage SAS tokens (~8.6 GB exfiltrated); attributed with moderate confidence to ARTEX-derived tooling because the source IP hosted a ScopeWeaver (ARTEX derivative) console, with account takeover dropping from ~5 min to 0.9 s. Summary: https://ctipilot.ch/entries/2026-12-02/accenture-apex-labs-an-intrusion-at-a-us-financial/
 
   </details>
+- **[Mapping the Dark Forest: Cross-Framework Analysis of Agentic Offensive Frameworks (TrendAI)](https://www.trendaisecurity.com/en/resources-insights/research/mapping-the-dark-forest-a-cross-framework-analysis-of-agentic-offensive-frameworks)** - TrendAI Research (10 Dec 2026) maps nine of the most active agentic offensive frameworks (incl. ARTEX, Cairn, PentAGI, HexStrike AI… ★ 3.0
+  <details>
+  <summary>Full note</summary>
+
+  TrendAI Research (10 Dec 2026) maps nine of the most active agentic offensive frameworks (incl. ARTEX, Cairn, PentAGI, HexStrike AI, CyberStrikeAI) against MITRE ATT&CK v20.1: 103 claimed techniques with a 32-technique shared core that reads like a classic external pentest checklist; the only genuinely new ground is AI-vs-AI (prompt injection against target chatbots, CAPTCHA-reading vision tools). The report cites one tracked AI-driven intrusion reaching full privileged control in under three hours, >1,300 internet-exposed ARTEX/PentAGI/Cairn consoles (RST Cloud count) and backdoored ARTEX images on Docker Hub, while 72 underground forum/Telegram posts showed little evidence of broad criminal use. Independent: https://www.sicurezzainformatica.app/trendai-mapping-the-dark-forest-intrusione-ia-tre-ore/
+
+  </details>
 - **[NCSC-UK: Familiar weaknesses, exploited faster: defending against agentic cyber attacks](https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks)** - UK NCSC (24 Nov 2026, updated 3 Dec): a marked rise since September 2026 in incidents involving agentic offensive frameworks (ARTEX; also… ★ 3.0
   <details>
   <summary>Full note</summary>
@@ -1253,4 +1273,4 @@ This list is for **authorized** security testing, research, and education only. 
 
 ---
 
-<sub>Maintained by [Rafael Gacek](https://bersec.me) ([BerSec](https://github.com/BerSecHub)) · Polish pentester (OSCP / BSCP / AIRTP+) · Stats generated 2026-12-15 UTC · 407 entries</sub>
+<sub>Maintained by [Rafael Gacek](https://bersec.me) ([BerSec](https://github.com/BerSecHub)) · Polish pentester (OSCP / BSCP / AIRTP+) · Stats generated 2026-12-16 UTC · 409 entries</sub>

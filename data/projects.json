@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated_at": "2026-12-15T04:49:11.359281+00:00",
+    "generated_at": "2026-12-16T04:47:16.149634+00:00",
     "timezone_note": "Europe/Warsaw (UTC+1)",
-    "entry_count": 407,
+    "entry_count": 409,
     "rating_rubric": {
       "scale": "1.0\u20135.0",
       "open_source": "0.5 base + star_component(\u22642.0 using log10 of min(stars,50000); stars above 100000 score 0 and display as n/a) + maintenance(\u22641.5) + prestige boost(\u22641.5); archived capped at 2.5",
@@ -1473,17 +1473,6 @@
       "note": "AI reverse-engineering workspace (Windows desktop app + source CLI/MCP) with red/blue/both analysis strategies, parallel goals, a Web/CTF/APK/PE knowledge base and MCP connectors for Ghidra, Frida, x64dbg and Rizin; Apache-2.0"
     },
     {
-      "name": "ExploitGym",
-      "url": "https://github.com/sunblaze-ucb/exploitgym",
-      "category": "Benchmarks & Datasets",
-      "type": "open-source",
-      "stars": 1351,
-      "last_commit": "2026-11-14T04:53:32Z",
-      "archived": false,
-      "rating": 3.3,
-      "note": "Real-world userspace/V8/kernel exploit benchmark for agents"
-    },
-    {
       "name": "PentestCode",
       "url": "https://github.com/s0ld13rr/pentestcode",
       "category": "Autonomous Pentest Agents",
@@ -2441,6 +2430,17 @@
       "note": "Agent skills turning coding assistants into SAST scanners"
     },
     {
+      "name": "ExploitGym",
+      "url": "https://github.com/sunblaze-ucb/exploitgym",
+      "category": "Benchmarks & Datasets",
+      "type": "open-source",
+      "stars": 1351,
+      "last_commit": "2026-11-14T04:53:32Z",
+      "archived": false,
+      "rating": 3.0,
+      "note": "Real-world userspace/V8/kernel exploit benchmark for agents"
+    },
+    {
       "name": "AutoCVE",
       "url": "https://github.com/larlarua/AutoCVE",
       "category": "Code Auditing & SAST Agents",
@@ -3057,6 +3057,17 @@
       "note": "Accenture APEX Labs (Dec 2026) details a US financial-sector intrusion from 30 Jul 2026 abusing password reset, MFA enrollment, open self-registration and an API Management key for storage SAS tokens (~8.6 GB exfiltrated); attributed with moderate confidence to ARTEX-derived tooling because the source IP hosted a ScopeWeaver (ARTEX derivative) console, with account takeover dropping from ~5 min to 0.9 s. Summary: https://ctipilot.ch/entries/2026-12-02/accenture-apex-labs-an-intrusion-at-a-us-financial/"
     },
     {
+      "name": "Mapping the Dark Forest: Cross-Framework Analysis of Agentic Offensive Frameworks (TrendAI)",
+      "url": "https://www.trendaisecurity.com/en/resources-insights/research/mapping-the-dark-forest-a-cross-framework-analysis-of-agentic-offensive-frameworks",
+      "category": "Talks, Blogs & Writing",
+      "type": "paper",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.0,
+      "note": "TrendAI Research (10 Dec 2026) maps nine of the most active agentic offensive frameworks (incl. ARTEX, Cairn, PentAGI, HexStrike AI, CyberStrikeAI) against MITRE ATT&CK v20.1: 103 claimed techniques with a 32-technique shared core that reads like a classic external pentest checklist; the only genuinely new ground is AI-vs-AI (prompt injection against target chatbots, CAPTCHA-reading vision tools). The report cites one tracked AI-driven intrusion reaching full privileged control in under three hours, >1,300 internet-exposed ARTEX/PentAGI/Cairn consoles (RST Cloud count) and backdoored ARTEX images on Docker Hub, while 72 underground forum/Telegram posts showed little evidence of broad criminal use. Independent: https://www.sicurezzainformatica.app/trendai-mapping-the-dark-forest-intrusione-ia-tre-ore/"
+    },
+    {
       "name": "NCSC-UK: Familiar weaknesses, exploited faster: defending against agentic cyber attacks",
       "url": "https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks",
       "category": "Talks, Blogs & Writing",
@@ -3473,6 +3484,17 @@
       "archived": false,
       "rating": 2.9,
       "note": "ARTEX-based CTF agent: built on RuoJi6/ARTEX with the SRC-hunting features removed and the pentest workflow turned into a CTF workflow (AGPL-3.0). Shares the ARTEX codebase that the FBI FLASH (https://www.ic3.gov/CSA/2026/261113.pdf) reports as abused."
+    },
+    {
+      "name": "Vigilo (CERT-EU)",
+      "url": "https://github.com/certeu/vigilo",
+      "category": "Autonomous Pentest Agents",
+      "type": "open-source",
+      "stars": 107,
+      "last_commit": "2026-12-15T22:41:25Z",
+      "archived": false,
+      "rating": 2.9,
+      "note": "CERT-EU's open-source (EUPL-1.2) multi-agent assessment platform for your own apps. White-box mode: agents review source, prove each finding against a running copy and write a verified patch (one Git branch per finding). Grey-box mode: given only a URL and test accounts, an agent drives a real browser, compares what each account can reach and probes cookies, headers and access control. Every finding ships with reproducible request/response evidence, an independent second verification, severity rationale, remediation, retest steps and draft ModSecurity/nginx/Apache rules. Scope and a PUT/PATCH/DELETE block are enforced in the engine, outside the model. Docker Compose; Anthropic, Azure Foundry, OpenAI-compatible Codex or LiteLLM backends. Marked experimental. Independent: https://www.helpnetsecurity.com/2026/12/15/vigilo-open-source-ai-penetration-testing/"
     },
     {
       "name": "awesome-security-agent-harnesses",
@@ -4220,7 +4242,7 @@
       "last_commit": "2026-08-18T06:44:17Z",
       "archived": false,
       "rating": 2.0,
-      "note": "Research: can LLMs solve CTFs by running commands?"
+      "note": "2023 study harness testing ChatGPT, Bard and Bing Chat on CTF challenges by having them drive commands in a test environment, including AIM-style jailbreak prompts to bypass refusals, with analysis of which challenge types AI solves easily. Companion code for arXiv:2308.10443 (Tann, Liu et al.): https://arxiv.org/abs/2308.10443"
     },
     {
       "name": "awesome-ai-offensive-security",
