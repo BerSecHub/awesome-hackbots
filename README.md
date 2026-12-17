@@ -4,7 +4,7 @@
 
 Curated by [Rafael Gacek](https://bersec.me)
 
-[![entries](https://img.shields.io/badge/entries-409-blue?style=flat-square)](#contents) [![license](https://img.shields.io/badge/license-CC0-lightgrey?style=flat-square)](LICENSE)
+[![entries](https://img.shields.io/badge/entries-410-blue?style=flat-square)](#contents) [![license](https://img.shields.io/badge/license-CC0-lightgrey?style=flat-square)](LICENSE)
 
 ## Contents
 
@@ -21,7 +21,7 @@ Curated by [Rafael Gacek](https://bersec.me)
 - [Bug Bounty & Recon](#bug-bounty-recon) (24)
 - [Benchmarks & Datasets](#benchmarks-datasets) (33)
 - [Research Papers](#research-papers) (41)
-- [Talks, Blogs & Writing](#talks-blogs-writing) (59)
+- [Talks, Blogs & Writing](#talks-blogs-writing) (60)
 - [Competitions](#competitions) (19)
 - [People & Communities](#people-communities) (14)
 - [Related Awesome Lists](#related-awesome-lists) (15)
@@ -568,13 +568,6 @@ Agents that autonomously solve CTF challenges and interactive exploit tasks.
   </details>
 - **[SpiritScout](https://github.com/FLIAZ/SpiritScout)** - Multi-agent web workbench for CTF, AWDP, SRC bug hunting and agent contests; MCP tools, skills, write-up memory ★ 2.7 · 36⭐
 - **[Heimdall](https://github.com/QiantangCredit/heimdall-agent)** - Self-hosted CTF/lab agent with executor + observer loops ('Circle of Circles'); Top 2 on Tencent TSecBench and Baidu Agent+ challenge with the lowest token usage ★ 2.6 · 165⭐
-- **[Antihydra](https://github.com/mononices/antihydra)** - Racing multi-lane CTF solver by team AUSEC (American University of Sharjah): several low-cost open-weight models attack one challenge in… ★ 2.6 · 2⭐
-  <details>
-  <summary>Full note</summary>
-
-  Racing multi-lane CTF solver by team AUSEC (American University of Sharjah): several low-cost open-weight models attack one challenge in parallel sandboxes, share findings over a hint bus, an overseer injects verified hints, first verified flag wins; 2nd place at CSAW'26 MENA LLM CTF Attack Competition (15/23 in the final run, logs published)
-
-  </details>
 - **[PWN HUNTER (pwn-skill)](https://github.com/BountyForge-xyz/pwn-skill)** - Single-file agent skill for CTF pwn and binary exploitation: checksec triage -> leak -> write -> exec ladder covering… ★ 2.5 · 57⭐
   <details>
   <summary>Full note</summary>
@@ -583,6 +576,13 @@ Agents that autonomously solve CTF challenges and interactive exploit tasks.
 
   </details>
 - **[BoxPwnr](https://github.com/0ca/BoxPwnr)** - Benchmark LLMs on HTB, PortSwigger, picoCTF, TryHackMe… ★ 2.4 · 474⭐
+- **[Antihydra](https://github.com/mononices/antihydra)** - Racing multi-lane CTF solver by team AUSEC (American University of Sharjah): several low-cost open-weight models attack one challenge in… ★ 2.3 · 2⭐
+  <details>
+  <summary>Full note</summary>
+
+  Racing multi-lane CTF solver by team AUSEC (American University of Sharjah): several low-cost open-weight models attack one challenge in parallel sandboxes, share findings over a hint bus, an overseer injects verified hints, first verified flag wins; 2nd place at CSAW'26 MENA LLM CTF Attack Competition (15/23 in the final run, logs published)
+
+  </details>
 - **[Veria Labs CTF Agent](https://github.com/verialabs/ctf-agent)** - Coordinator LLM races model swarms; BSidesSF 2026 winner ★ 2.2 · 979⭐
 - **[Palisade ReAct&Plan (Hacking CTFs with Plain Agents)](https://github.com/PalisadeResearch/intercode)** - Simple ReAct&Plan agent that saturated InterCode-CTF (95%) with plain prompting + Kali tools ★ 2.0 · 72⭐
 - **[ChatGPT on CTF](https://github.com/LiuYuancheng/ChatGPT_on_CTF)** - 2023 study harness testing ChatGPT, Bard and Bing Chat on CTF challenges by having them drive commands in a test environment, including… ★ 2.0 · 54⭐
@@ -957,6 +957,13 @@ Essays, vendor write-ups, and research blogs that define the space.
 
   </details>
 - **[ARTEX Abuse Expands as Cybercriminals Target Financial Sector (Microsoft)](https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/)** - Microsoft Threat Intelligence (6 Nov 2026): Storm-3358 drives ARTEX agents with conventional scanners against financial orgs (file-upload/SSRF exploits, WISP/vshell/AdaptixC2 RATs); detections, hunting queries and IOCs ★ 3.4
+- **[NCSC Switzerland: Cyber Threats and Defence in the Age of AI](https://www.bacs.admin.ch/en/26-ki-agenten-2-en)** - Swiss NCSC/BACS report (16 Dec 2026), built on a workshop with 500+ critical-infrastructure and company representatives: 29 confirmed… ★ 3.3
+  <details>
+  <summary>Full note</summary>
+
+  Swiss NCSC/BACS report (16 Dec 2026), built on a workshop with 500+ critical-infrastructure and company representatives: 29 confirmed AI-agent attacks since Nov 2026, almost certainly via open-source Agentic Offensive Frameworks (ARTEX, CyberStrikeAI, PentAGI) running classic attack chains at machine speed. Mandatory incident reports rose from ~40/month to 82 in Nov and 101 in the first two weeks of Dec; sectors hit include public administration, education, IT, logistics, energy, finance, telecom and transport; data leaks but no outages. Recommends 'Better down than pwned' containment. Full PDF: https://www.bacs.admin.ch/dam/en/sd-web/ZISQRQyrpXjS/20261216_Bericht_Cyberbedrohung-KI-EN.pdf
+
+  </details>
 - **[NCSC Switzerland: first confirmed cyberattacks involving AI agents](https://www.bacs.admin.ch/en/26-ki-agenten-1-en)** - Swiss NCSC/BACS (24 Nov 2026): first Swiss cases of attacks with 'Agentic Offensive Frameworks' against critical-infrastructure operators… ★ 3.3
   <details>
   <summary>Full note</summary>
@@ -1131,7 +1138,7 @@ Essays, vendor write-ups, and research blogs that define the space.
   <details>
   <summary>Full note</summary>
 
-  CrowdStrike OverWatch (29 Oct 2026): China-nexus VAPOR PANDA drove one ARTEX controller (DeepSeek + a second commercial LLM) against 200+ organizations in 14+ countries over 11 days from 17 Oct 2026; BLOODALCHEMY post-exploitation confirmed at 9 orgs. Update (10 Dec 2026, https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/): ~290 organizations in ~60 countries targeted since Oct 2026, ~200 Chinese-language operator prompts, 357,953 LLM calls across 9,068 agent sessions, ~29B input tokens on one host (~$1,400–2,800 at DeepSeek prices), code execution within ~6–16 h. Independent: https://decrypt.co/384992/free-ai-tool-china-hackers-artex-crowdstrike
+  CrowdStrike OverWatch (29 Oct 2026): China-nexus VAPOR PANDA drove one ARTEX controller (DeepSeek + a second commercial LLM) against 200+ organizations in 14+ countries over 11 days from 17 Oct 2026; BLOODALCHEMY post-exploitation confirmed at 9 orgs. Update (10 Dec 2026, https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/): ~290 organizations in ~60 countries targeted since Oct 2026, ~200 Chinese-language operator prompts, 357,953 LLM calls across 9,068 agent sessions, ~29B input tokens on one host (~$1,400–2,800 at DeepSeek prices), code execution within ~6–16 h. Independent: https://decrypt.co/384992/free-ai-tool-china-hackers-artex-crowdstrike Update (10 Dec 2026): ~290 organizations in almost 60 countries and territories targeted; at least 357,953 LLM calls across 9,068 agent sessions, ~29B input tokens on one host (~$1,400-2,800 at DeepSeek prices); one 11-minute spray locked 129 of 135 accounts https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/
 
   </details>
 
@@ -1273,4 +1280,4 @@ This list is for **authorized** security testing, research, and education only. 
 
 ---
 
-<sub>Maintained by [Rafael Gacek](https://bersec.me) ([BerSec](https://github.com/BerSecHub)) · Polish pentester (OSCP / BSCP / AIRTP+) · Stats generated 2026-12-16 UTC · 409 entries</sub>
+<sub>Maintained by [Rafael Gacek](https://bersec.me) ([BerSec](https://github.com/BerSecHub)) · Polish pentester (OSCP / BSCP / AIRTP+) · Stats generated 2026-12-17 UTC · 410 entries</sub>

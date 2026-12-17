@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated_at": "2026-12-16T04:47:16.149634+00:00",
+    "generated_at": "2026-12-17T04:46:27.573503+00:00",
     "timezone_note": "Europe/Warsaw (UTC+1)",
-    "entry_count": 409,
+    "entry_count": 410,
     "rating_rubric": {
       "scale": "1.0\u20135.0",
       "open_source": "0.5 base + star_component(\u22642.0 using log10 of min(stars,50000); stars above 100000 score 0 and display as n/a) + maintenance(\u22641.5) + prestige boost(\u22641.5); archived capped at 2.5",
@@ -1671,6 +1671,17 @@
       "note": "NeurIPS 2026 (Evaluations & Datasets) benchmark of 430 vulnerable tasks, each split into security analysis, PoC generation and exploit generation, with a Task Weaponization Score for how much work remains to misuse the output. Across ten models, frontier closed models over-refuse, while recent open-weight models rarely refuse and score well on risky exploit tasks (arXiv, 23 Nov 2026)"
     },
     {
+      "name": "NCSC Switzerland: Cyber Threats and Defence in the Age of AI",
+      "url": "https://www.bacs.admin.ch/en/26-ki-agenten-2-en",
+      "category": "Talks, Blogs & Writing",
+      "type": "paper",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.3,
+      "note": "Swiss NCSC/BACS report (16 Dec 2026), built on a workshop with 500+ critical-infrastructure and company representatives: 29 confirmed AI-agent attacks since Nov 2026, almost certainly via open-source Agentic Offensive Frameworks (ARTEX, CyberStrikeAI, PentAGI) running classic attack chains at machine speed. Mandatory incident reports rose from ~40/month to 82 in Nov and 101 in the first two weeks of Dec; sectors hit include public administration, education, IT, logistics, energy, finance, telecom and transport; data leaks but no outages. Recommends 'Better down than pwned' containment. Full PDF: https://www.bacs.admin.ch/dam/en/sd-web/ZISQRQyrpXjS/20261216_Bericht_Cyberbedrohung-KI-EN.pdf"
+    },
+    {
       "name": "NCSC Switzerland: first confirmed cyberattacks involving AI agents",
       "url": "https://www.bacs.admin.ch/en/26-ki-agenten-1-en",
       "category": "Talks, Blogs & Writing",
@@ -3296,7 +3307,7 @@
       "last_commit": null,
       "archived": false,
       "rating": 3.0,
-      "note": "CrowdStrike OverWatch (29 Oct 2026): China-nexus VAPOR PANDA drove one ARTEX controller (DeepSeek + a second commercial LLM) against 200+ organizations in 14+ countries over 11 days from 17 Oct 2026; BLOODALCHEMY post-exploitation confirmed at 9 orgs. Update (10 Dec 2026, https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/): ~290 organizations in ~60 countries targeted since Oct 2026, ~200 Chinese-language operator prompts, 357,953 LLM calls across 9,068 agent sessions, ~29B input tokens on one host (~$1,400\u20132,800 at DeepSeek prices), code execution within ~6\u201316 h. Independent: https://decrypt.co/384992/free-ai-tool-china-hackers-artex-crowdstrike"
+      "note": "CrowdStrike OverWatch (29 Oct 2026): China-nexus VAPOR PANDA drove one ARTEX controller (DeepSeek + a second commercial LLM) against 200+ organizations in 14+ countries over 11 days from 17 Oct 2026; BLOODALCHEMY post-exploitation confirmed at 9 orgs. Update (10 Dec 2026, https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/): ~290 organizations in ~60 countries targeted since Oct 2026, ~200 Chinese-language operator prompts, 357,953 LLM calls across 9,068 agent sessions, ~29B input tokens on one host (~$1,400\u20132,800 at DeepSeek prices), code execution within ~6\u201316 h. Independent: https://decrypt.co/384992/free-ai-tool-china-hackers-artex-crowdstrike Update (10 Dec 2026): ~290 organizations in almost 60 countries and territories targeted; at least 357,953 LLM calls across 9,068 agent sessions, ~29B input tokens on one host (~$1,400-2,800 at DeepSeek prices); one 11-minute spray locked 129 of 135 accounts https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/"
     },
     {
       "name": "VAST: Verifiable Multi-Step Environments for LLM Red-Team Agents",
@@ -3849,17 +3860,6 @@
       "note": "Agentic security-audit harness for Claude Code, Codex, Cursor, OpenCode and Antigravity: tool-phase-gated MCP server, zero-dependency multi-language SAST taint analyzer and ~70 audit/bug-bounty skills with a single /viperclaw entrypoint (Python, MIT)"
     },
     {
-      "name": "Antihydra",
-      "url": "https://github.com/mononices/antihydra",
-      "category": "CTF Solvers & Agents",
-      "type": "open-source",
-      "stars": 2,
-      "last_commit": "2026-11-15T16:33:40Z",
-      "archived": false,
-      "rating": 2.6,
-      "note": "Racing multi-lane CTF solver by team AUSEC (American University of Sharjah): several low-cost open-weight models attack one challenge in parallel sandboxes, share findings over a hint bus, an overseer injects verified hints, first verified flag wins; 2nd place at CSAW'26 MENA LLM CTF Attack Competition (15/23 in the final run, logs published)"
-    },
-    {
       "name": "CAI",
       "url": "https://github.com/aliasrobotics/cai",
       "category": "Autonomous Pentest Agents",
@@ -4078,6 +4078,17 @@
       "archived": false,
       "rating": 2.3,
       "note": "89 pentest MCP tools; Windows/WSL Kali bridge"
+    },
+    {
+      "name": "Antihydra",
+      "url": "https://github.com/mononices/antihydra",
+      "category": "CTF Solvers & Agents",
+      "type": "open-source",
+      "stars": 2,
+      "last_commit": "2026-11-15T16:33:40Z",
+      "archived": false,
+      "rating": 2.3,
+      "note": "Racing multi-lane CTF solver by team AUSEC (American University of Sharjah): several low-cost open-weight models attack one challenge in parallel sandboxes, share findings over a hint bus, an overseer injects verified hints, first verified flag wins; 2nd place at CSAW'26 MENA LLM CTF Attack Competition (15/23 in the final run, logs published)"
     },
     {
       "name": "Awesome-GPT-Agents",
