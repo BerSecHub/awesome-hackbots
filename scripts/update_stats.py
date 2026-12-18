@@ -189,6 +189,9 @@ BOOSTS = {
     # FBI PSA I-120526-PSA; paper base 3.0 + 0.5 = 3.5 (same band as the FBI FLASH).
     # The FLASH key is the CSA path, so this PSA URL needs its own key.
     "ic3.gov/psa/2026/psa261205": 0.5,
+    # 2026-12-18 verified additions (modest; same 0.4-1.5 rubric).
+    # Google Gemini Titanium; commercial base 3.2 + 0.8 = 4.0 (same band as GPT-6 Cyber).
+    "blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense": 0.8,
 }
 
 # Above this, a star total is not credible adoption for this list (REA: ~393k
