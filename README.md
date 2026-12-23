@@ -4,7 +4,7 @@
 
 Curated by [Rafael Gacek](https://bersec.me)
 
-[![entries](https://img.shields.io/badge/entries-420-blue?style=flat-square)](#contents) [![license](https://img.shields.io/badge/license-CC0-lightgrey?style=flat-square)](LICENSE)
+[![entries](https://img.shields.io/badge/entries-421-blue?style=flat-square)](#contents) [![license](https://img.shields.io/badge/license-CC0-lightgrey?style=flat-square)](LICENSE)
 
 ## Contents
 
@@ -19,7 +19,7 @@ Curated by [Rafael Gacek](https://bersec.me)
 - [Reverse Engineering Agents](#reverse-engineering-agents) (19)
 - [CTF Solvers & Agents](#ctf-solvers-agents) (16)
 - [Bug Bounty & Recon](#bug-bounty-recon) (24)
-- [Benchmarks & Datasets](#benchmarks-datasets) (34)
+- [Benchmarks & Datasets](#benchmarks-datasets) (35)
 - [Research Papers](#research-papers) (41)
 - [Talks, Blogs & Writing](#talks-blogs-writing) (67)
 - [Competitions](#competitions) (19)
@@ -781,6 +781,7 @@ Evaluation suites for measuring hackbot / cyber-agent capability.
 - **[BountyBench](https://github.com/bountybench/bountybench)** - 25 real systems / 40 bug bounties; Detect-Exploit-Patch ★ 2.3 · 121⭐
 - **[Hackbot Arena](https://github.com/NusaSec/Hackbot-Arena)** - 30 Dockerized web labs modeled on real bug-bounty chains, with canonical flags, judge criteria and reference solvers for benchmarking AI agents ★ 2.1 · 71⭐
 - **[CTFusion](https://github.com/kaist-hacking/CTFusion)** - KAIST live-CTF streaming benchmark: CTFd MCP + proxy so agents compete without contamination ★ 2.1 · 5⭐
+- **[PwnBench by Pwned Labs](https://github.com/pwnedlabs/pwnbench)** - Results dataset for 18 AI models run as offensive security agents in live AWS and Kubernetes environments, with 540 attempts across 10 scenarios ★ 2.0 · 0⭐
 - **[Damn Vulnerable LLM Agent](https://github.com/ReversecLabs/damn-vulnerable-llm-agent)** - Vulnerable LangChain ReAct agent for prompt-injection practice ★ 1.8 · 565⭐
 - **[SEC-bench](https://github.com/SEC-bench/SEC-bench)** - Reproducible real-world vuln instances from CVE/OSV ★ 1.8 · 116⭐
 - **[AI Goat](https://github.com/dhammon/ai-goat)** - Vulnerable-by-design local LLM CTF for AI security learning ★ 1.7 · 381⭐
@@ -1368,4 +1369,4 @@ This list is for **authorized** security testing, research, and education only. 
 
 ---
 
-<sub>Maintained by [Rafael Gacek](https://bersec.me) ([BerSec](https://github.com/BerSecHub)) · Polish pentester (OSCP / BSCP / AIRTP+) · Stats generated 2026-12-23 UTC · 420 entries</sub>
+<sub>Maintained by [Rafael Gacek](https://bersec.me) ([BerSec](https://github.com/BerSecHub)) · Polish pentester (OSCP / BSCP / AIRTP+) · Stats generated 2026-12-23 UTC · 421 entries</sub>

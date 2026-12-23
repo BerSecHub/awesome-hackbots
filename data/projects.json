@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated_at": "2026-12-23T04:54:56.571703+00:00",
+    "generated_at": "2026-12-23T13:37:18.128999+00:00",
     "timezone_note": "Europe/Warsaw (UTC+1)",
-    "entry_count": 420,
+    "entry_count": 421,
     "rating_rubric": {
       "scale": "1.0\u20135.0",
       "open_source": "0.5 base + star_component(\u22642.0 using log10 of min(stars,50000); stars above 100000 score 0 and display as n/a) + maintenance(\u22641.5) + prestige boost(\u22641.5); archived capped at 2.5",
@@ -4375,6 +4375,17 @@
       "archived": false,
       "rating": 2.0,
       "note": "2023 study harness testing ChatGPT, Bard and Bing Chat on CTF challenges by having them drive commands in a test environment, including AIM-style jailbreak prompts to bypass refusals, with analysis of which challenge types AI solves easily. Companion code for arXiv:2308.10443 (Tann, Liu et al.): https://arxiv.org/abs/2308.10443"
+    },
+    {
+      "name": "PwnBench by Pwned Labs",
+      "url": "https://github.com/pwnedlabs/pwnbench",
+      "category": "Benchmarks & Datasets",
+      "type": "open-source",
+      "stars": 0,
+      "last_commit": "2026-12-22T11:51:47Z",
+      "archived": false,
+      "rating": 2.0,
+      "note": "Results dataset for 18 AI models run as offensive security agents in live AWS and Kubernetes environments, with 540 attempts across 10 scenarios"
     },
     {
       "name": "REA",
