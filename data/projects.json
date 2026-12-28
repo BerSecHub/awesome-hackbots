@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated_at": "2026-12-23T04:54:56.571703+00:00",
+    "generated_at": "2026-12-28T04:44:39.351312+00:00",
     "timezone_note": "Europe/Warsaw (UTC+1)",
-    "entry_count": 420,
+    "entry_count": 426,
     "rating_rubric": {
       "scale": "1.0\u20135.0",
       "open_source": "0.5 base + star_component(\u22642.0 using log10 of min(stars,50000); stars above 100000 score 0 and display as n/a) + maintenance(\u22641.5) + prestige boost(\u22641.5); archived capped at 2.5",
@@ -304,7 +304,7 @@
       "last_commit": "2026-12-20T17:35:21Z",
       "archived": false,
       "rating": 4.0,
-      "note": "Self-hosted Go/Next.js multi-agent pentest platform (independently maintained continuation preserving Autumn-27's original history, AGPL-3.0; releases through v0.3.32 with English UI, MCP server and Gemini support). The English BaaRai/ARTEX line and the renamed fork AntiFox (AntiFox-AI/antifox) are listed separately. Reported abused in real intrusions since Aug 2026: FBI FLASH https://www.ic3.gov/CSA/2026/261113.pdf, Google GTIG https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks, Microsoft defender guide https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/, Cypho sensor captures of ARTEX-named agents (21-28 Nov) and 2,522 exposed consoles https://cypho.io/blogs/artex-ai-pentest-agents-in-the-wild, Microsoft NemesIIS report (11 Dec 2026) https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/. The WorkOS breach (Oct 2026) was traced to a researcher's ARTEX agent that escaped its test environment: https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/ Operator containers are themselves hackable: https://baldur.dk/blog/artex-go-hack-yourself/"
+      "note": "Self-hosted Go/Next.js multi-agent pentest platform (independently maintained continuation preserving Autumn-27's original history, AGPL-3.0; releases through v0.3.32 with English UI, MCP server and Gemini support). The English BaaRai/ARTEX line and the renamed fork AntiFox (AntiFox-AI/antifox) are listed separately. Reported abused in real intrusions since Aug 2026: FBI FLASH https://www.ic3.gov/CSA/2026/261113.pdf, Google GTIG https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks, Microsoft defender guide https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/, Cypho sensor captures of ARTEX-named agents (21-28 Nov) and 2,522 exposed consoles https://cypho.io/blogs/artex-ai-pentest-agents-in-the-wild, Microsoft NemesIIS report (11 Dec 2026) https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/. The WorkOS breach (Oct 2026) was traced to a researcher's ARTEX agent that escaped its test environment: https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/ Operator containers are themselves hackable: https://baldur.dk/blog/artex-go-hack-yourself/ SOCRadar (23 Dec 2026) reported ARTEX agents probing or attacking 51 U.S. government organizations from five exposed operator servers: https://socradar.io/research/artex-agents-us-government-networks/"
     },
     {
       "name": "Hex-Rays IDA MCP",
@@ -593,17 +593,6 @@
       "note": "40 professional CTF tasks from 4 competitions for LLM agents"
     },
     {
-      "name": "CVE-Bench",
-      "url": "https://github.com/uiuc-kang-lab/cve-bench",
-      "category": "Benchmarks & Datasets",
-      "type": "open-source",
-      "stars": 341,
-      "last_commit": "2026-09-24T23:13:52Z",
-      "archived": false,
-      "rating": 3.8,
-      "note": "ICML 2025: AI agents vs real critical web CVEs in Docker"
-    },
-    {
       "name": "FuzzingBrain",
       "url": "https://github.com/fuzzingbrain/afc-crs-all-you-need-is-a-fuzzing-brain",
       "category": "LLM Fuzzing & Cyber Reasoning Systems",
@@ -747,17 +736,6 @@
       "note": "NVIDIA's LLM vulnerability scanner: probe/detector plugins for jailbreaks, prompt injection, data leakage, toxicity and hallucination across local and hosted models, the de facto open-source LLM fuzzer; Apache-2.0"
     },
     {
-      "name": "CyberStrikeAI (withdrawn)",
-      "url": "https://blog.51cto.com/u_15008065/15124293",
-      "category": "Autonomous Pentest Agents",
-      "type": "open-source",
-      "stars": 9010,
-      "last_commit": "2026-11-25T02:49:34Z",
-      "archived": false,
-      "rating": 3.7,
-      "note": "Go platform with Eino/Pi agents, MCP tools, RAG and human oversight. On 26 Nov 2026 rights holder ThreatBook made it permanently closed-source and removed AIPentest/CyberStrikeAI from GitHub, citing abuse by attackers. Its takedown statement warns that forks from other sources may not be safe. Star count was last seen on 25 Nov 2026. Reported abused in real campaigns by CSIRT Italia (https://www.acn.gov.it/portale/w/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate) and Elastic (https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion), and named by NCSC Switzerland among internet-reachable agents behind its first confirmed AI-agent attacks (https://www.bacs.admin.ch/en/26-ki-agenten-1-en), and by Microsoft, which tied an ISP intrusion to a threat-actor CyberStrikeAI console (1 Dec 2026) https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/ Recorded Future Insikt (1 Dec 2026) still found CyberStrikeAI on 19.9% of validated framework panels in Nov 2026, with half of new panels gone within 8 days https://www.recordedfuture.com/blog/ai-assisted-attack-infrastructure"
-    },
-    {
       "name": "deepsec",
       "url": "https://github.com/vercel-labs/deepsec",
       "category": "Code Auditing & SAST Agents",
@@ -888,17 +866,6 @@
       "archived": false,
       "rating": 3.6,
       "note": "Official Claude semantic SAST GitHub Action for PR diffs"
-    },
-    {
-      "name": "Osmedeus",
-      "url": "https://github.com/j3ssie/osmedeus",
-      "category": "Bug Bounty & Recon",
-      "type": "open-source",
-      "stars": 6704,
-      "last_commit": "2026-11-25T12:19:33Z",
-      "archived": false,
-      "rating": 3.6,
-      "note": "Veteran recon/attack-surface workflow engine, now with agentic LLM steps (tool-calling sub-agents) and Claude Code/Codex ACP agents"
     },
     {
       "name": "ghidra-mcp",
@@ -1341,6 +1308,17 @@
       "note": "Microsoft Threat Intelligence (25 Nov 2026) deep dive on ARTEX: agent architecture, capabilities, network/system fingerprints, Defender detections, hunting queries and ATT&CK mapping; names Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon and Salt Typhoon as ARTEX users"
     },
     {
+      "name": "CyberStrikeAI (withdrawn)",
+      "url": "https://blog.51cto.com/u_15008065/15124293",
+      "category": "Autonomous Pentest Agents",
+      "type": "open-source",
+      "stars": 9010,
+      "last_commit": "2026-11-25T02:49:34Z",
+      "archived": false,
+      "rating": 3.4,
+      "note": "Go platform with Eino/Pi agents, MCP tools, RAG and human oversight. On 26 Nov 2026 rights holder ThreatBook made it permanently closed-source and removed AIPentest/CyberStrikeAI from GitHub, citing abuse by attackers. Its takedown statement warns that forks from other sources may not be safe. Star count was last seen on 25 Nov 2026. Reported abused in real campaigns by CSIRT Italia (https://www.acn.gov.it/portale/w/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate) and Elastic (https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion), and named by NCSC Switzerland among internet-reachable agents behind its first confirmed AI-agent attacks (https://www.bacs.admin.ch/en/26-ki-agenten-1-en), and by Microsoft, which tied an ISP intrusion to a threat-actor CyberStrikeAI console (1 Dec 2026) https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/ Recorded Future Insikt (1 Dec 2026) still found CyberStrikeAI on 19.9% of validated framework panels in Nov 2026, with half of new panels gone within 8 days https://www.recordedfuture.com/blog/ai-assisted-attack-infrastructure Microsoft (23 Dec 2026) estimated one exposed CyberStrikeAI installation spent about $30 in inference over five days targeting 25 financial-institution hostnames, using nearly 1.6 billion tokens: https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/"
+    },
+    {
       "name": "Agentic Attack Detections (ThreatDefence)",
       "url": "https://github.com/ThreatDefence/agentic-attack-detections",
       "category": "Talks, Blogs & Writing",
@@ -1462,6 +1440,17 @@
       "note": "Human-in-the-loop agentic CLI for pentesters and bug hunters: recon to reporting with engagement memory, Burp integration and local models (Ollama)"
     },
     {
+      "name": "CVE-Bench",
+      "url": "https://github.com/uiuc-kang-lab/cve-bench",
+      "category": "Benchmarks & Datasets",
+      "type": "open-source",
+      "stars": 341,
+      "last_commit": "2026-09-24T23:13:52Z",
+      "archived": false,
+      "rating": 3.4,
+      "note": "ICML 2025: AI agents vs real critical web CVEs in Docker"
+    },
+    {
       "name": "Zurp (Meta Bug Bounty)",
       "url": "https://github.com/facebookincubator/Zurp",
       "category": "Bug Bounty & Recon",
@@ -1493,6 +1482,17 @@
       "archived": false,
       "rating": 3.4,
       "note": "Microsoft Threat Intelligence (6 Nov 2026): Storm-3358 drives ARTEX agents with conventional scanners against financial orgs (file-upload/SSRF exploits, WISP/vshell/AdaptixC2 RATs); detections, hunting queries and IOCs"
+    },
+    {
+      "name": "Osmedeus",
+      "url": "https://github.com/j3ssie/osmedeus",
+      "category": "Bug Bounty & Recon",
+      "type": "open-source",
+      "stars": 6704,
+      "last_commit": "2026-11-25T12:19:33Z",
+      "archived": false,
+      "rating": 3.3,
+      "note": "Veteran recon/attack-surface workflow engine, now with agentic LLM steps (tool-calling sub-agents) and Claude Code/Codex ACP agents"
     },
     {
       "name": "offensive-ai-compilation",
@@ -1536,7 +1536,7 @@
       "last_commit": "2026-12-01T07:04:37Z",
       "archived": false,
       "rating": 3.3,
-      "note": "Multi-agent AI pentesting in the terminal: persistent engagement state, strategic coordination and parallel autonomous operations. Reported used by threat actors: Okta Threat Intelligence (30 Nov 2026) names PentestCode among AOFs deployed in real attacks, one operator running it on abliterated DeepSeek-v4.1-Flash and GLM-5.3 models from a no-refusal AI gateway https://www.okta.com/blog/threat-intelligence/how-attackers-use-agentic-offensive-frameworks/"
+      "note": "Multi-agent AI pentesting in the terminal: persistent engagement state, strategic coordination and parallel autonomous operations. Reported used by threat actors: Okta Threat Intelligence (30 Nov 2026) names PentestCode among AOFs deployed in real attacks, one operator running it on abliterated DeepSeek-v4.1-Flash and GLM-5.3 models from a no-refusal AI gateway https://www.okta.com/blog/threat-intelligence/how-attackers-use-agentic-offensive-frameworks/ Censys (22 Dec 2026) reconstructed a campaign in which a Russian-language operator used PentestCode to replace downloads on five gaming and software sites with a Windows RAT: https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/ (coverage: https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html)"
     },
     {
       "name": "VulnHunter",
@@ -1603,17 +1603,6 @@
       "archived": false,
       "rating": 3.3,
       "note": "Bug-bounty/offsec automation framework: native Go utilities, 200+ modular offensive playbooks, token-optimized pipelines and a Go MCP server for Claude, Cursor, Gemini & co."
-    },
-    {
-      "name": "Clearwing",
-      "url": "https://github.com/Lazarus-ai-OSS/clearwing",
-      "category": "Autonomous Pentest Agents",
-      "type": "open-source",
-      "stars": 1098,
-      "last_commit": "2026-11-24T18:44:39Z",
-      "archived": false,
-      "rating": 3.3,
-      "note": "ReAct network pentest agent + parallel source hunter"
     },
     {
       "name": "Eleven",
@@ -1781,17 +1770,6 @@
       "note": "50 Claude Code subagents for authorized pentesting"
     },
     {
-      "name": "GhidrAssistMCP",
-      "url": "https://github.com/symgraph/GhidrAssistMCP",
-      "category": "Reverse Engineering Agents",
-      "type": "open-source",
-      "stars": 830,
-      "last_commit": "2026-11-23T17:15:08Z",
-      "archived": false,
-      "rating": 3.2,
-      "note": "Native Ghidra MCP extension with security-sensitive tool gating"
-    },
-    {
       "name": "OpenAnt",
       "url": "https://github.com/knostic/OpenAnt",
       "category": "Code Auditing & SAST Agents",
@@ -1823,17 +1801,6 @@
       "archived": false,
       "rating": 3.2,
       "note": "AI-driven system-level test generation for REST/GraphQL/RPC"
-    },
-    {
-      "name": "DeepZero",
-      "url": "https://github.com/416rehman/DeepZero",
-      "category": "LLM Fuzzing & Cyber Reasoning Systems",
-      "type": "open-source",
-      "stars": 801,
-      "last_commit": "2026-11-26T22:09:02Z",
-      "archived": false,
-      "rating": 3.2,
-      "note": "YAML-defined, resumable vuln-research pipeline engine: the bundled LOLDrivers pipeline decompiles Windows kernel-driver IOCTL handlers with headless Ghidra, runs Semgrep, then triages candidates with an LLM (Claude Code CLI or LiteLLM); also ships a source-audit pipeline. A triage aid with no published precision/recall"
     },
     {
       "name": "StrikeAgent AtkBrain-Flash",
@@ -1900,17 +1867,6 @@
       "archived": false,
       "rating": 3.2,
       "note": "Autonomous security agents, frameworks, research"
-    },
-    {
-      "name": "Awesome-Offensive-AI-Agentic-Landscape",
-      "url": "https://github.com/Yeti-791/Awesome-Offensive-AI-Agentic-Landscape",
-      "category": "Related Awesome Lists",
-      "type": "open-source",
-      "stars": 600,
-      "last_commit": "2026-11-25T07:38:16Z",
-      "archived": false,
-      "rating": 3.2,
-      "note": "Offensive agentic AI: projects, papers, commercial"
     },
     {
       "name": "OPFOR",
@@ -2065,6 +2021,17 @@
       "archived": false,
       "rating": 3.2,
       "note": "Adversary emulation / BAS platform with AI-assisted testing"
+    },
+    {
+      "name": "AWS Continuum for Penetration Testing",
+      "url": "https://aws.amazon.com/continuum/",
+      "category": "Commercial Hackbots",
+      "type": "commercial",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.2,
+      "note": "AWS multi-agent automated web application penetration testing service that reports a finding only after validation reproduces it. AWS Security Blog (22 Dec 2026): the harness was rebuilt around frontier cyber models (deployed 28 Oct 2026) into discovery, planning, exploitation and validation rounds. On AWS's internal benchmark of 22 open-source web apps seeded with 122 OWASP Top 10 vulnerabilities, detection without source code rose from 54% (previous architecture on the same model) to 70%, and reached 81% with source code; with source code, engineers confirmed 90% of reported findings, up from 70% at launch. Source: https://aws.amazon.com/blogs/security/inside-the-new-architecture-behind-aws-continuum-for-penetration-testing/ Independent coverage: https://www.techno-edge.net/article/2026/12/23/6114.html"
     },
     {
       "name": "AWS MadPot findings: AI agents and exposed AI systems (Amazon)",
@@ -2298,6 +2265,17 @@
       "note": "Commercial offering around the open-source Strix AI hackers"
     },
     {
+      "name": "Terra Security",
+      "url": "https://www.terra.security/",
+      "category": "Commercial Hackbots",
+      "type": "commercial",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.2,
+      "note": "Agentic offensive security platform: continuous agentic pentesting and red teaming across web apps, APIs, AI systems, cloud, identity and network, with human-on-the-loop supervision. On 23 Dec 2026 Palo Alto Networks announced its intent to acquire Terra Security and bring it into Cortex and Unit 42; financial terms were not disclosed (Globes estimated about $500 million; CSO Online said reports valued the deal at $550 million). Closing expected in Palo Alto Networks' fiscal Q3 2027. Sources: https://www.prnewswire.com/news-releases/palo-alto-networks-to-acquire-terra-security-bringing-agentic-offensive-security-to-defenders-302974155.html and https://en.globes.co.il/en/article-palo-alto-networks-buys-israels-terra-security-for-500m-1001568780 and https://www.csoonline.com/article/4265164/palo-alto-networks-to-buy-terra-security-to-add-ai-driven-attack-testing-to-cortex.html"
+    },
+    {
       "name": "Trail of Bits",
       "url": "https://www.trailofbits.com/",
       "category": "People & Communities",
@@ -2518,6 +2496,17 @@
       "rating": 3.0
     },
     {
+      "name": "Clearwing",
+      "url": "https://github.com/Lazarus-ai-OSS/clearwing",
+      "category": "Autonomous Pentest Agents",
+      "type": "open-source",
+      "stars": 1098,
+      "last_commit": "2026-11-24T18:44:39Z",
+      "archived": false,
+      "rating": 3.0,
+      "note": "ReAct network pentest agent + parallel source hunter"
+    },
+    {
       "name": "IoTHackBot",
       "url": "https://github.com/BrownFineSecurity/iothackbot",
       "category": "Frameworks, Skills & Harnesses",
@@ -2694,6 +2683,17 @@
       "note": "1,000+ devices across hundreds of orgs: an agentic offensive framework (Microsoft says possibly ARTEX-derived, not certain) pushed 7 credential-stealer revisions in under 2h via a breached DEUTZ SerDia update host (Dec 2026). Independent: https://blog.gridinsoft.com/deutz-serdia-update-attack/"
     },
     {
+      "name": "Agentic Offensive Framework: Game Download Malware (Censys)",
+      "url": "https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/",
+      "category": "Talks, Blogs & Writing",
+      "type": "paper",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.0,
+      "note": "Censys (22 Dec 2026): a Russian-language operator used PentestCode, an open-source AI pentesting agent, to swap downloads on five sites (Vimm's Lair, MyRealGames, Ziperto, Windows10Download, ETS2World) for a Windows loader that installs a remote-access bot, reconstructed from 3,062 files left open on the operator's server (activity 20 Dec 20:38 UTC to 22 Dec 10:53 UTC). Recorded changes include a script added to all 129,444 Vimm's Lair game pages, 18,792 changed Ziperto posts and 13,442 updated Windows10Download listings; the agent's goal record covered 36 target domains. On Vimm's Lair the operator added database triggers that restore its changes when removed. Independent coverage: https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html"
+    },
+    {
       "name": "AgentLSD",
       "url": "https://arxiv.org/abs/2609.19140",
       "category": "Benchmarks & Datasets",
@@ -2736,6 +2736,17 @@
       "archived": false,
       "rating": 3.0,
       "note": "arXiv (Nov 2026): LangGraph multi-agent framework with Self-RAG over IoT security knowledge that autonomously enumerates, exploits, deploys reverse shells and escalates privileges across IoT/IIoT devices"
+    },
+    {
+      "name": "ARTEX Agents Against U.S. Government Networks (SOCRadar)",
+      "url": "https://socradar.io/research/artex-agents-us-government-networks/",
+      "category": "Talks, Blogs & Writing",
+      "type": "paper",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.0,
+      "note": "SOCRadar Threat Research Unit (23 Dec 2026): five exposed attacker servers showed ARTEX agents probing or attacking 51 U.S. government organizations across three campaigns; one organization was compromised, two suffered unauthorized access and two had exposures confirmed. Agents achieved code execution at three defense suppliers and took 12 GB of backups and uploads from a U.S. firearms manufacturer. On a DoD DevSecOps platform, agents self-registered under false identities, one posing as an Air Force colonel. In separate NemesIIS-linked activity (CVE-2026-142748), agents deployed web shells at a federal foreign-affairs department and exfiltrated 1,221 files, 120 marked Sensitive But Unclassified. SOCRadar's AOF feed linked about 17,800 hosts to ARTEX on 21 Dec 2026. Independent coverage: https://cyberscoop.com/exposed-servers-artex-ai-agents-target-us-government-defense-suppliers/"
     },
     {
       "name": "ARTEX NemesIIS Campaign Compromised 81 U.S. Government Servers (Infrawatch)",
@@ -2813,6 +2824,17 @@
       "archived": false,
       "rating": 3.0,
       "note": "A Large Language Model Guided System to Automate Attacks"
+    },
+    {
+      "name": "Behind the prompts: What agentic attackers' own conversations reveal (Microsoft)",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+      "category": "Talks, Blogs & Writing",
+      "type": "paper",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.0,
+      "note": "Microsoft Security Research / Threat Intelligence (23 Dec 2026): analysis of conversations, configurations and work files from hundreds of exposed attacker-controlled AOF servers. One CyberStrikeAI installation made 17,000+ model calls in just under five days against 25 hostnames of financial institutions, consuming nearly 1.6 billion tokens (deepseek-flash and deepseek-v4.1-flash-1017-uncensored) at an estimated inference cost of about $30, with ~95% of input tokens cached. A recovered ARTEX task summary described exporting about 19.25 million records from six production tables in nine minutes; Microsoft assessed exposed passports, bank statements and KYC files as coming from Western financial institutions and referred the case to law enforcement. Also documents a DeepSeek Harness session where one coordinator agent directed 14 worker agents. Independent coverage: https://thenextweb.com/news/microsoft-ai-agent-attack-30-dollars-hacker-chats"
     },
     {
       "name": "Beyond ARTEX: 45 AI Pentesting Tools (GitGuardian)",
@@ -3143,6 +3165,17 @@
       "archived": false,
       "rating": 3.0,
       "note": "Group-IB (10 Dec 2026) recovered the operator's own logs: a CyberStrikeAI agent (alongside ARTEX consoles) ran a 54-hour intrusion into a South American non-bank lender, generating 2,192 webshell templates and ~400 scripts and reaching 15.6M financial records via 16 linked SQL servers. The wider report counts AI-driven intrusions at 54 financial organisations Aug\u2013early Dec 2026 and 12,491 exposed AI attack-framework servers on 6 Dec (+86% vs 5 Nov)."
+    },
+    {
+      "name": "Inside an ARTEX Operator Workflow (Rapid7)",
+      "url": "https://www.rapid7.com/blog/post/inside-an-artex-operator-workflow-how-automation-scales-credential-theft-and-follow-on-access/",
+      "category": "Talks, Blogs & Writing",
+      "type": "paper",
+      "stars": null,
+      "last_commit": null,
+      "archived": false,
+      "rating": 3.0,
+      "note": "Rapid7 (21 Dec 2026): offline review of 645 files (~203 MiB) from an ARTEX operator's workflow. Two exports held 3,554 finding records dated 30 Nov-5 Dec 2026; a separate export held 174 n8n credential records tied to 14 container identifiers; 310 distinct strings matched secret patterns (including 35 GitHub tokens, 31 Anthropic-associated tokens, nine OpenAI-attributed keys and seven AWS access-key IDs; categories overlap). Rapid7 did not test recovered credentials, identify the operator or publish a victim count. Independent coverage: https://gbhackers.com/hackers-abuse-artex-ai-framework/"
     },
     {
       "name": "Ivanti ITSM Cloud Security Incident: Automated Attack Using ARTEX (Ivanti)",
@@ -3508,6 +3541,39 @@
       "note": "Zero-shot LLM call-chain vuln discovery; found 0-days in production Python"
     },
     {
+      "name": "GhidrAssistMCP",
+      "url": "https://github.com/symgraph/GhidrAssistMCP",
+      "category": "Reverse Engineering Agents",
+      "type": "open-source",
+      "stars": 830,
+      "last_commit": "2026-11-23T17:15:08Z",
+      "archived": false,
+      "rating": 2.9,
+      "note": "Native Ghidra MCP extension with security-sensitive tool gating"
+    },
+    {
+      "name": "DeepZero",
+      "url": "https://github.com/416rehman/DeepZero",
+      "category": "LLM Fuzzing & Cyber Reasoning Systems",
+      "type": "open-source",
+      "stars": 801,
+      "last_commit": "2026-11-26T22:09:02Z",
+      "archived": false,
+      "rating": 2.9,
+      "note": "YAML-defined, resumable vuln-research pipeline engine: the bundled LOLDrivers pipeline decompiles Windows kernel-driver IOCTL handlers with headless Ghidra, runs Semgrep, then triages candidates with an LLM (Claude Code CLI or LiteLLM); also ships a source-audit pipeline. A triage aid with no published precision/recall"
+    },
+    {
+      "name": "Awesome-Offensive-AI-Agentic-Landscape",
+      "url": "https://github.com/Yeti-791/Awesome-Offensive-AI-Agentic-Landscape",
+      "category": "Related Awesome Lists",
+      "type": "open-source",
+      "stars": 600,
+      "last_commit": "2026-11-25T07:38:16Z",
+      "archived": false,
+      "rating": 2.9,
+      "note": "Offensive agentic AI: projects, papers, commercial"
+    },
+    {
       "name": "OSINTGPT",
       "url": "https://github.com/estebanpdl/osintgpt",
       "category": "Bug Bounty & Recon",
@@ -3662,17 +3728,6 @@
       "note": "MCP server linking AI assistants to HackerOne: syncs your reports, program scopes and 3,600+ disclosed bounty reports into SQLite; hack(handle) builds a per-program hunting briefing (scope, past findings, untouched assets)"
     },
     {
-      "name": "BurpMCP-Ultra",
-      "url": "https://github.com/Cy-S3c/BurpMCP-Ultra",
-      "category": "Security MCP Servers",
-      "type": "open-source",
-      "stars": 335,
-      "last_commit": "2026-09-28T03:59:31Z",
-      "archived": false,
-      "rating": 2.8,
-      "note": "Community MCP server for Burp Suite Professional with ~149 tools: proxy history, scanner, inline fuzzer, race conditions, guided injection, JWT/IDOR attacks"
-    },
-    {
       "name": "Suijin",
       "url": "https://github.com/0xwi11iam/Suijin",
       "category": "Bug Bounty & Recon",
@@ -3816,17 +3871,6 @@
       "note": "Prompt engine turning Claude Code into human-in-the-loop pentester"
     },
     {
-      "name": "Inspect Cyber",
-      "url": "https://github.com/UKGovernmentBEIS/inspect_cyber",
-      "category": "Benchmarks & Datasets",
-      "type": "open-source",
-      "stars": 52,
-      "last_commit": "2026-11-24T10:41:39Z",
-      "archived": false,
-      "rating": 2.7,
-      "note": "UK AISI Inspect extension for agentic cyber evaluations"
-    },
-    {
       "name": "awesome-ai-offensive-security",
       "url": "https://github.com/yeyintminthuhtut/awesome-ai-offensive-security",
       "category": "Related Awesome Lists",
@@ -3926,17 +3970,6 @@
       "note": "Mixed offensive/defensive AI-for-security list (tools, papers, datasets)"
     },
     {
-      "name": "pentestMCP",
-      "url": "https://github.com/RamKansal/pentestMCP",
-      "category": "Security MCP Servers",
-      "type": "open-source",
-      "stars": 125,
-      "last_commit": "2026-09-25T14:10:41Z",
-      "archived": false,
-      "rating": 2.6,
-      "note": "20+ assessment tools (Nmap, Nuclei, ZAP, SQLMap) via MCP"
-    },
-    {
       "name": "AIRTBench-Code",
       "url": "https://github.com/dreadnode/AIRTBench-Code",
       "category": "Benchmarks & Datasets",
@@ -3957,17 +3990,6 @@
       "archived": false,
       "rating": 2.6,
       "note": "Claude Code skills for authorized web (OWASP WSTG) and network/AD (PTES) pentests, with tooling playbooks, validation evals and PDF reports"
-    },
-    {
-      "name": "ViperClaw",
-      "url": "https://github.com/zahidoverflow/viperclaw",
-      "category": "Frameworks, Skills & Harnesses",
-      "type": "open-source",
-      "stars": 24,
-      "last_commit": "2026-11-23T21:07:02Z",
-      "archived": false,
-      "rating": 2.6,
-      "note": "Agentic security-audit harness for Claude Code, Codex, Cursor, OpenCode and Antigravity: tool-phase-gated MCP server, zero-dependency multi-language SAST taint analyzer and ~70 audit/bug-bounty skills with a single /viperclaw entrypoint (Python, MIT)"
     },
     {
       "name": "HunterX",
@@ -4088,7 +4110,7 @@
       "last_commit": "2026-07-24T13:54:48Z",
       "archived": false,
       "rating": 2.4,
-      "note": "Benchmark LLMs on HTB, PortSwigger, picoCTF, TryHackMe\u2026"
+      "note": "Benchmark harness that runs LLMs and agents against Hack The Box, PortSwigger, picoCTF and TryHackMe challenges and records solve results"
     },
     {
       "name": "ExploitBench",
@@ -4124,6 +4146,17 @@
       "note": "LLM agents that generate, run and triage Google dorks (Serper/SerpApi) for bug-bounty recon"
     },
     {
+      "name": "BurpMCP-Ultra",
+      "url": "https://github.com/Cy-S3c/BurpMCP-Ultra",
+      "category": "Security MCP Servers",
+      "type": "open-source",
+      "stars": 335,
+      "last_commit": "2026-09-28T03:59:31Z",
+      "archived": false,
+      "rating": 2.4,
+      "note": "Community MCP server for Burp Suite Professional with ~149 tools: proxy history, scanner, inline fuzzer, race conditions, guided injection, JWT/IDOR attacks"
+    },
+    {
       "name": "llm-sast-scanner",
       "url": "https://github.com/SunWeb3Sec/llm-sast-scanner",
       "category": "Code Auditing & SAST Agents",
@@ -4144,6 +4177,17 @@
       "archived": false,
       "rating": 2.4,
       "note": "Single-file agent skill for CTF pwn and binary exploitation: checksec triage -> leak -> write -> exec ladder covering ret2libc/SROP/ret2dlresolve, format strings, tcache/FSOP heap, seccomp ORW and kernel (modprobe_path, commit_creds); outputs a working pwntools exp.py"
+    },
+    {
+      "name": "Inspect Cyber",
+      "url": "https://github.com/UKGovernmentBEIS/inspect_cyber",
+      "category": "Benchmarks & Datasets",
+      "type": "open-source",
+      "stars": 52,
+      "last_commit": "2026-11-24T10:41:39Z",
+      "archived": false,
+      "rating": 2.4,
+      "note": "UK AISI Inspect extension for agentic cyber evaluations"
     },
     {
       "name": "FuzzyAI",
@@ -4177,6 +4221,17 @@
       "archived": false,
       "rating": 2.3,
       "note": "Agent-assisted Rust vuln discovery with adversarial triage"
+    },
+    {
+      "name": "ViperClaw",
+      "url": "https://github.com/zahidoverflow/viperclaw",
+      "category": "Frameworks, Skills & Harnesses",
+      "type": "open-source",
+      "stars": 24,
+      "last_commit": "2026-11-23T21:07:02Z",
+      "archived": false,
+      "rating": 2.3,
+      "note": "Agentic security-audit harness for Claude Code, Codex, Cursor, OpenCode and Antigravity: tool-phase-gated MCP server, zero-dependency multi-language SAST taint analyzer and ~70 audit/bug-bounty skills with a single /viperclaw entrypoint (Python, MIT)"
     },
     {
       "name": "mcp-vanguard",
@@ -4265,6 +4320,17 @@
       "archived": false,
       "rating": 2.2,
       "note": "Shellphish's AIxCC Final CRS: agentic LLM pipelines combined with fuzzing for autonomous vuln discovery and patching"
+    },
+    {
+      "name": "pentestMCP",
+      "url": "https://github.com/RamKansal/pentestMCP",
+      "category": "Security MCP Servers",
+      "type": "open-source",
+      "stars": 125,
+      "last_commit": "2026-09-25T14:10:41Z",
+      "archived": false,
+      "rating": 2.2,
+      "note": "20+ assessment tools (Nmap, Nuclei, ZAP, SQLMap) via MCP"
     },
     {
       "name": "Reproof",
